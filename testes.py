@@ -3670,6 +3670,185 @@ class TesteKitPC(unittest.TestCase):
             servidor.HOST.motor = None
 
 
+class TesteShow(unittest.TestCase):
+    """O show de 06/12/2026 (set/show.yaml -> show.py). Nada abre porta: o que
+    se prova de mesa e que a fonte compila, que os gerados estao em dia com
+    ela e que TODA escrita que o Play faria passa no portao. Que soa certo,
+    so o Luan diz (DOMINGO.md)."""
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import yaml  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("sem PyYAML (o CI instala; aqui: pip3 install pyyaml)")
+        import show
+        cls.show = show
+        cls.fonte = show.carregar()
+        cls.pats, cls.songs, cls.presets = show.validar_tudo(cls.fonte)
+
+    def test_a_fonte_compila_inteira(self):
+        self.assertEqual(len(self.pats), 13)                 # 12 do show + o TESTE
+        self.assertEqual(len(self.songs), 13)
+        self.assertEqual(len(self.presets), 22)
+        self.assertEqual([p["slot"] for p in self.pats if p["nome"] != "TESTE"],
+                         [f"1-{n:02d}" for n in range(1, 13)])
+
+    def test_os_gerados_estao_em_dia_com_o_yaml(self):
+        # quem muda o show.yaml roda `python3 show.py tudo` antes do commit
+        sh = self.show
+        meta = self.fonte["show"]
+        quer = {ritmos_mod().SHOW_JSON: sh.json_ritmos(self.pats)}
+        h, m = sh.gerar_grades(self.pats, meta)
+        quer[os.path.join(sh.SAIDA, "grades.html")], quer[os.path.join(sh.SAIDA, "grades.md")] = h, m
+        h, m = sh.gerar_folha(self.pats, self.songs, self.presets, meta, self.fonte["kits"])
+        quer[os.path.join(sh.SAIDA, "folha.html")], quer[os.path.join(sh.SAIDA, "folha.md")] = h, m
+        quer[os.path.join(sh.SAIDA, "sub37.md")] = sh.gerar_sub37_md(self.presets, meta)
+        for p in self.pats:
+            quer[os.path.join(sh.SAIDA, "escritas", f"{p['slot']}-{p['nome']}.txt")] = sh.texto_escritas(p)[0]
+        for caminho, texto in quer.items():
+            with self.subTest(arquivo=os.path.relpath(caminho, AQUI)):
+                with open(caminho, encoding="utf-8") as f:
+                    self.assertEqual(f.read(), texto, "rode: python3 show.py tudo")
+
+    def test_a_aba_ritmos_recebe_o_show(self):
+        import ritmos
+        show_ids = [r["id"] for r in ritmos.RITMOS if r["id"].startswith(self.show.ID_PREFIXO)]
+        self.assertEqual(len(show_ids), 13)
+        self.assertEqual(ritmos.RITMOS[0]["estilo"], "SHOW")    # o grupo no topo da aba
+        self.assertEqual(ritmos.carregar_show(os.path.join(AQUI, "nao-existe.json")), [])
+
+    def test_toda_escrita_do_show_passa_no_portao(self):
+        # texto_escritas confere no portao contra um pattern vazio e contra um
+        # cheio de outra coisa; aqui, tambem o desfazer (o Restaurar)
+        import ritmos
+        total = 0
+        for p in self.pats:
+            _txt, n = self.show.texto_escritas(p)
+            total += n
+            lidos = {v: {tr: [0] * 131 for tr in range(10)} for v in ritmos.expandir(p["ritmo"])}
+            # o cabecalho INIT (chain A): um cabecalho todo zero teria a chain 0,
+            # que nenhum pattern tem e o portao recusa (minimo 1)
+            es = ritmos.escritas_do_ritmo(p["ritmo"], p["x"], lidos, self.show._cab_vazio())
+            for e in ritmos.desfazer(es):
+                self.assertTrue(conexao_serial.escrita_permitida(e.bloco, e.x, e.y, e.indice, e.valor), e)
+        self.assertGreater(total, 1500)
+
+    def test_last_trk_liga_o_proprio_e_desliga_os_outros(self):
+        import ritmos
+        p2 = next(p for p in self.pats if p["nome"] == "P2")["ritmo"]   # RS 12, LT 7, HT 10
+        lidos = {v: {tr: [0] * 131 for tr in range(10)} for v in ritmos.expandir(p2)}
+        cab = [0] * 248
+        cab[campos.CAB_TRK_SW + 6] = 1                       # o CH tinha FIRST/LAST proprio
+        cab[campos.CAB_FIRST_TRK + 4] = 3                    # e o RS comecava no step 4
+        quer = {e.indice - campos.INI_CAB: e.valor
+                for e in ritmos.escritas_do_ritmo(p2, 2, lidos, cab) if e.bloco == campos.CAB}
+        self.assertEqual(quer[campos.CAB_LAST_TRK + 4], 11)
+        self.assertEqual(quer[campos.CAB_LAST_TRK + 2], 6)
+        self.assertEqual(quer[campos.CAB_LAST_TRK + 3], 9)
+        self.assertEqual(quer[campos.CAB_FIRST_TRK + 4], 0)
+        for t in (2, 3, 4):
+            self.assertEqual(quer[campos.CAB_TRK_SW + t], 1)
+        self.assertEqual(quer[campos.CAB_TRK_SW + 6], 0)
+        r = dict(p2, last_trk={"RS": 3})                     # o RS toca no 4, 7, 10
+        with self.assertRaises(ValueError):
+            ritmos.validar(r)
+        with self.assertRaises(ValueError):
+            ritmos.validar(dict(p2, last_trk={"MT": 8}))
+
+    def test_heranca_das_irmas(self):
+        por = {p["nome"]: p["ritmo"] for p in self.pats}
+        for var, linhas in por["P1b"]["variacoes"].items():
+            self.assertNotIn("CC", linhas, var)              # P1 sem shaker
+        self.assertIn("CC", por["P1"]["variacoes"]["A"])
+        self.assertNotIn("CH", por["P4b"]["variacoes"]["C"])
+        self.assertEqual(por["P1b"]["bpm"], 122)
+        self.assertEqual(por["P1b"]["last_trk"], {"RS": 12})  # herdado
+        self.assertNotIn("CC", por["P6b"]["variacoes"]["D"])  # sem crash
+
+    def test_linha_campos_por_char_e_erros(self):
+        sh = self.show
+        l = sh.compilar_linha({"grade": "x.g.|....|....|...g", "prob": {"g": 60}, "sub": {1: "1/2"}}, "t")
+        self.assertEqual(l[0], {"vel": 80, "sub": "1/2"})
+        self.assertEqual(l[2], {"vel": 30, "prob": 60})
+        self.assertEqual(l[15], {"vel": 30, "prob": 60})
+        self.assertIsNone(l[1])
+        self.assertEqual(sh.compilar_linha({"grade": "x" * 16, "prob": 50}, "t")[5]["prob"], 50)
+        for ruim in ("x" * 15, "x" * 15 + "z", {"grade": "x" + "." * 15, "prob": {2: 50}},
+                     {"grade": "x" * 16, "cor": 1}):
+            with self.assertRaises(sh.ErroShow):
+                sh.compilar_linha(ruim, "t")
+        self.assertEqual((sh.x_do_slot("1-01"), sh.x_do_slot("2-01"), sh.x_do_slot("8-16")), (0, 16, 127))
+        with self.assertRaises(sh.ErroShow):
+            sh.x_do_slot("9-01")
+
+    def test_set_cabe_em_tres_horas_e_tem_tres_trocas_de_kit(self):
+        total, kit_antes, trocas = 0.0, None, 0
+        for so in self.songs:
+            if so.get("seguranca"):
+                continue
+            total += self.show.plano_da_song(so)[1]
+            k = so["_pat"]["kit_id"]
+            trocas += kit_antes is not None and k != kit_antes
+            kit_antes = k
+        self.assertLessEqual(total, 3 * 3600)
+        self.assertGreater(total, 2.5 * 3600)
+        self.assertEqual(trocas, 3)
+
+    def test_sub37_passos_e_a_entrada_com_porta_falsa(self):
+        sh = self.show
+        self.assertEqual(sh._passos_sub37("F2 ~ . C4", "t"),
+                         [("nota", 41, "F2"), ("tie",), ("rest",), ("nota", 60, "C4")])
+        for ruim in (". ~ F2", "~ F2", "H2", "F1", "C6", " ".join(["F2"] * 65)):
+            with self.assertRaises(sh.ErroShow):
+                sh._passos_sub37(ruim, "t")
+
+        class Porta:
+            def __init__(self): self.msgs = []
+            def send_bytes(self, b): self.msgs.append(list(b))
+        porta, perguntas = Porta(), []
+        s = dict(self.presets["16-04"])                      # C3 . Eb3 C3 . G2 Bb2
+        sh.entrar_sub37(s, 1, porta, entrada=perguntas.append, dormir=lambda t: None, log=lambda *a: None)
+        self.assertEqual(porta.msgs[:2], [[0x90, 48, 100], [0x80, 48, 0]])
+        self.assertEqual(len(porta.msgs), 2 * 5)             # 5 notas
+        self.assertEqual(len(perguntas), 2 + 2)              # pronto, 2 rests, salvou
+        porta2 = Porta()
+        sh.entrar_sub37(s, 1, porta2, dry=True, entrada=perguntas.append, log=lambda *a: None)
+        self.assertEqual(porta2.msgs, [])                    # o dry-run nao manda nada
+
+    def test_backup_do_sub37_quadros_e_restaurar_so_com_sim(self):
+        sh = self.show
+        dados = bytes([0xF0, 0x04, 0x01, 0xF7, 0xF0, 0x7E, 0xF7])
+        self.assertEqual(sh.quadros_sysex(dados), [dados[:4], dados[4:]])
+        for ruim in (bytes([0x90, 0x40]), bytes([0xF0, 0x01])):
+            with self.assertRaises(sh.ErroShow):
+                sh.quadros_sysex(ruim)
+
+        class Porta:
+            def __init__(self): self.msgs = []
+            def send_bytes(self, b): self.msgs.append(bytes(b))
+        with tempfile.TemporaryDirectory() as d:
+            arq = os.path.join(d, "b.syx")
+            with open(arq, "wb") as f:
+                f.write(dados)
+            p = Porta()
+            self.assertEqual(sh.restaurar_sub37(arq, p, sim=False, log=lambda *a: None), 0)
+            self.assertEqual(p.msgs, [])                     # sem --sim nada sai
+            self.assertEqual(sh.restaurar_sub37(arq, p, sim=True, dormir=lambda t: None,
+                                                log=lambda *a: None), 2)
+            self.assertEqual(p.msgs, [dados[:4], dados[4:]])
+
+    def test_a_copia_do_agente_leva_o_show(self):
+        import subprocess, instalar_agente
+        self.assertEqual(instalar_agente.o_que_atualizar(["set/gerado/ritmos_show.json"]), "tudo")
+        self.assertIsNone(instalar_agente.o_que_atualizar(["set/show.yaml", "show.py", "DOMINGO.md"]))
+        with tempfile.TemporaryDirectory() as d:
+            instalar_agente.copiar_projeto(d)
+            r = subprocess.run([sys.executable, "-c", "import ritmos; print(sum(r['estilo'] == 'SHOW' "
+                                "for r in ritmos.RITMOS))"], cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.stdout.strip(), "13", r.stderr[-300:])
+
+
 class TesteSintaxe(unittest.TestCase):
     def test_todo_py_compila(self):
         with tempfile.TemporaryDirectory() as tmp:

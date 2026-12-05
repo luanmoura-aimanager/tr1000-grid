@@ -25,6 +25,11 @@ Formato de um ritmo (biblioteca.RITMOS):
                cabecalho. Padrao: todas as A..H definidas
     mix        opcional (os dub): {id do parametros.py: valor}, so os SENDS
                (rvb/dly dos tracks e o delay.rvb_send)
+    last_trk   opcional: {track: n} - o track anda sozinho com LAST n (FIRST
+               1), a polimetria do cabecalho ([84/95/106 + track], medidos
+               pelo painel na c5/c5c). Vale para o pattern inteiro (todas as
+               variacoes); os steps depois do n tem que ser pausa. Os tracks
+               fora dele perdem o FIRST/LAST proprio, como antes
 
 Uma linha e:
     string     um char por step: X 127 (o lugar do accent, que NAO e
@@ -39,9 +44,17 @@ Uma linha e:
 """
 from collections import namedtuple
 
+import json, os
+
 import campos
 import parametros
 import tr1000_serial as ts
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+# Os patterns do show (set/show.yaml -> show.py ritmos): entram na aba como
+# mais um estilo, e o Play os escreve pelo mesmo caminho. Opcional: sem o
+# arquivo, a aba tem so a biblioteca
+SHOW_JSON = os.path.join(AQUI, "set", "gerado", "ritmos_show.json")
 
 TRACKS = ts.TRACKS_SERIAL                       # BD SD LT HT RS HC CH OH CC RC (sem MT)
 VARIACOES = ts.VARIACOES_SERIAL                 # A..H, Fill 1..4
@@ -168,6 +181,11 @@ def last_de(r):
     return r.get("last", 16)
 
 
+def last_trk_de(r):
+    """{indice do track: LAST (1-based)} dos tracks com FIRST/LAST proprio."""
+    return {TRACKS.index(t): n for t, n in r.get("last_trk", {}).items()}
+
+
 def scale_de(r):
     return campos.SCALES.index(r.get("scale", "16th"))
 
@@ -203,7 +221,7 @@ def validar(r):
         if chave not in r:
             raise ValueError(f"{r.get('id', '?')}: falta {chave!r}")
     conhecidas = {"id", "nome", "estilo", "bpm", "kit", "scale", "last", "fonte", "obs",
-                  "variacoes", "chain", "mix"}
+                  "variacoes", "chain", "mix", "last_trk"}
     sobra = set(r) - conhecidas
     if sobra:
         raise ValueError(f"{r['id']}: chaves desconhecidas {sorted(sobra)}")
@@ -236,6 +254,16 @@ def validar(r):
     for v, g in grade.items():
         if not any(p for ps in g.values() for p in ps):
             raise ValueError(f"{r['id']} {VARIACOES[v]}: variacao vazia")
+    for nome_t, n in r.get("last_trk", {}).items():
+        if nome_t not in TRACKS:
+            raise ValueError(f"{r['id']}: last_trk do track {nome_t!r}")
+        if not isinstance(n, int) or not 1 <= n <= campos.N_STEPS:
+            raise ValueError(f"{r['id']}: last_trk {nome_t} = {n!r} fora de 1..16")
+        tr = TRACKS.index(nome_t)
+        for v, g in grade.items():
+            if any(g[tr][n:]):
+                raise ValueError(f"{r['id']} {VARIACOES[v]}: {nome_t} toca depois do "
+                                 f"seu LAST {n}")
     for id, valor in r.get("mix", {}).items():
         if not (id.endswith((".rvb", ".dly")) or id == "delay.rvb_send") or id not in parametros.TABELA:
             raise ValueError(f"{r['id']}: mix {id!r} (so os sends)")
@@ -304,8 +332,13 @@ def escritas_do_ritmo(r, x, lidos_por_var, cab, grade=None):
         quer[campos.CAB_LAST_VAR + v] = last - 1
     if "Fill 1" in r["variacoes"]:
         quer[campos.CAB_FILL] = 0
+    proprio = last_trk_de(r)
     for t in range(len(TRACKS)):
-        if cab[campos.CAB_TRK_SW + t]:
+        if t in proprio:                        # a polimetria: FIRST 1, LAST n, a chave
+            quer[campos.CAB_FIRST_TRK + t] = 0
+            quer[campos.CAB_LAST_TRK + t] = proprio[t] - 1
+            quer[campos.CAB_TRK_SW + t] = 1
+        elif cab[campos.CAB_TRK_SW + t]:
             quer[campos.CAB_TRK_SW + t] = 0     # o FIRST/LAST proprio do track sai
     for pos in sorted(quer):
         if cab[pos] != quer[pos]:
@@ -354,6 +387,7 @@ def para_pagina(r):
         "kit": r["kit"], "kit_n": KIT_POR_NOME[r["kit"]], "scale": r.get("scale", "16th"),
         "last": last, "fonte": r["fonte"], "obs": r.get("obs", ""),
         "chain": chain_de(r), "mix": bool(r.get("mix")),
+        "last_trk": dict(r.get("last_trk", {})),
         "variacoes": {VARIACOES[v]: ["".join(_char(p) for p in g[tr][:last]) for tr in range(len(TRACKS))]
                       for v, g in expandir(r).items()},
     }
@@ -378,9 +412,20 @@ def preview(r):
     return "\n".join(linhas)
 
 
+def carregar_show(caminho=SHOW_JSON):
+    """Os patterns do show, gerados do set/show.yaml (show.py ritmos). Lista
+    vazia se o arquivo nao existe. JSON nao tem tupla nem chave int: o show.py
+    escreve as linhas na forma de lista, que o linha() ja aceita."""
+    if not os.path.exists(caminho):
+        return []
+    with open(caminho, encoding="utf-8") as f:
+        return json.load(f)["ritmos"]
+
+
 def _carregar():
     import biblioteca
-    return biblioteca.RITMOS
+    # o show primeiro: na aba, o estilo dele aparece no topo
+    return carregar_show() + biblioteca.RITMOS
 
 
 RITMOS = _carregar()

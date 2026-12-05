@@ -80,6 +80,13 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
   pedaços, depois da foto da sessão, e guarda um diário para o **Restaurar**, a primeira
   restauração do projeto (decisão do Luan, 13/10/2026). Um valor antigo que o portão
   recusa não volta: o Restaurar avisa.
+- **O show de 06/12/2026** (`set/show.yaml` → `show.py`, REFERENCIA 7.11) entra na aba
+  Ritmos como o estilo SHOW (`set/gerado/ritmos_show.json`) e é escrito **pelo mesmo
+  Play**: nenhuma escrita nova na serial. O `last_trk` (LAST por track) usa os índices do
+  cabeçalho que a regra já aceita. O `show.py` não abre a serial; ele só manda bytes ao
+  **Sub 37** (`sub37`: notas em step record; `sub37-restaurar --sim`: o backup dele), e só
+  com o Luan rodando. Mudou o `show.yaml`? Rode `python3 show.py tudo`: o `TesteShow`
+  confere que os gerados estão em dia.
 - **A aba Guia** (`abas/guia.mjs` + `guia_textos.mjs`) é só simulação dos Launchpads: não
   escreve nem lê a máquina, não importa o `rede.mjs` (`TesteGuia`). Os textos dela ficam em
   `{pt, en}` no `guia_textos.mjs`, fora do dicionário do `i18n.mjs`.

@@ -42,6 +42,9 @@ ARQUIVOS = ("servidor.py", "campos.py", "conexao_serial.py", "controladoras.py",
             "espiao.py", "launchpad.py", "motor.py", "parametros.py", "portas.py",
             "roland.py", "tocando.py", "tr1000.py", "tr1000_serial.py",
             "ritmos.py", "biblioteca.py")
+# dados (nao .py) que o servidor le: os patterns do show na aba Ritmos
+# (set/show.yaml -> show.py ritmos). Sem eles a aba so perde o estilo SHOW
+DADOS = ("set/gerado/ritmos_show.json",)
 
 
 def copiar_projeto(destino, so_web=False):
@@ -51,6 +54,11 @@ def copiar_projeto(destino, so_web=False):
     if not so_web:
         for nome in ARQUIVOS:
             shutil.copy2(os.path.join(AQUI, nome), os.path.join(destino, nome))
+        for rel in DADOS:
+            orig = os.path.join(AQUI, rel)
+            if os.path.exists(orig):
+                os.makedirs(os.path.dirname(os.path.join(destino, rel)), exist_ok=True)
+                shutil.copy2(orig, os.path.join(destino, rel))
         os.makedirs(os.path.join(destino, "mapas"), exist_ok=True)
         mapa = os.path.join(AQUI, "mapas", "controladoras.json")
         if os.path.exists(mapa):
@@ -69,7 +77,7 @@ def o_que_atualizar(mudados):
     uma captura de referencia: o agente reinicia), "web" (so a pagina: Cmd+R
     basta, o motor continua ligado) ou None (nada que a copia leve)."""
     import conexao_serial as cs
-    copia = set(ARQUIVOS) | {"mapas/controladoras.json"} | {
+    copia = set(ARQUIVOS) | set(DADOS) | {"mapas/controladoras.json"} | {
         os.path.relpath(c, AQUI) for c in cs.CAPTURAS_DE_REFERENCIA}
     mudados = [m.strip() for m in mudados if m.strip()]
     if any(m in copia for m in mudados):

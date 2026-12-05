@@ -1,0 +1,145 @@
+# 1-02 · P1b Dub minimal (irmã do P1)  ->  pattern 1-02 (x 1), kit 001 Dub Techno Kit
+# 138 escritas contra um pattern INIT presumido (o Play escreve so a diferenca;
+# o DIRECTION so entra se algum track nao estiver em FWD). Todas passaram no
+# portao (conexao_serial.conferir_pacote). Nada aqui foi mandado a maquina.
+# tempo estimado do Play: ~3 s de escrita (+ a foto e as leituras)
+#
+#    n  onde                                    valor                 | pacote (hex)
+     1  A      BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 E1 04 3C 50 0A 00
+     2  A      BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 E2 04 3C 50 0A 00
+     3  A      BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 F1 04 3C 50 0A 00
+     4  A      BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 F2 04 3C 50 0A 00
+     5  A      BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 01 05 3C 50 0A 00
+     6  A      BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 02 05 3C 50 0A 00
+     7  A      BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 11 05 3C 50 0A 00
+     8  A      BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 76 00 01 00 00 00 12 05 3C 50 0A 00
+     9  B      BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 E1 04 3C 50 0A 00
+    10  B      BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 E2 04 3C 50 0A 00
+    11  B      BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 F1 04 3C 50 0A 00
+    12  B      BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 F2 04 3C 50 0A 00
+    13  B      BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 01 05 3C 50 0A 00
+    14  B      BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 02 05 3C 50 0A 00
+    15  B      BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 11 05 3C 50 0A 00
+    16  B      BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 00 00 12 05 3C 50 0A 00
+    17  B      RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 04 00 E9 04 3C 50 0A 00
+    18  B      RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 04 00 F5 04 3C 50 0A 00
+    19  B      RS step  7 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 04 00 F9 04 3C 50 0A 00
+    20  B      RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 04 00 09 05 3C 50 0A 00
+    21  B      OH step  3 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 07 00 E9 04 3C 32 0A 00
+    22  B      OH step  7 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 07 00 F9 04 3C 32 0A 00
+    23  B      OH step 11 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 07 00 09 05 3C 32 0A 00
+    24  B      OH step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 79 00 01 00 07 00 19 05 3C 32 0A 00
+    25  C      BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 E1 04 3C 50 0A 00
+    26  C      BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 E2 04 3C 50 0A 00
+    27  C      BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 F1 04 3C 50 0A 00
+    28  C      BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 F2 04 3C 50 0A 00
+    29  C      BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 01 05 3C 50 0A 00
+    30  C      BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 02 05 3C 50 0A 00
+    31  C      BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 11 05 3C 50 0A 00
+    32  C      BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 00 00 12 05 3C 50 0A 00
+    33  C      LT step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 02 00 19 05 3C 32 0A 00
+    34  C      LT step 15 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 02 00 1A 05 3C 32 0A 00
+    35  C      LT step 15 CYCLE                  1/2                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 02 00 51 05 01 00 00 00
+    36  C      RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 04 00 E9 04 3C 50 0A 00
+    37  C      RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 04 00 F5 04 3C 50 0A 00
+    38  C      RS step  7 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 04 00 F9 04 3C 50 0A 00
+    39  C      RS step 10 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 04 00 05 05 3C 32 0A 00
+    40  C      RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 04 00 09 05 3C 50 0A 00
+    41  C      HC step  5 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 05 00 F1 04 3C 32 0A 00
+    42  C      HC step  5 PROB                   80                    | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 05 00 25 05 50 00 00 00
+    43  C      HC step 13 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 05 00 11 05 3C 32 0A 00
+    44  C      HC step 13 PROB                   80                    | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 05 00 2D 05 50 00 00 00
+    45  C      OH step  3 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 07 00 E9 04 3C 32 0A 00
+    46  C      OH step  7 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 07 00 F9 04 3C 32 0A 00
+    47  C      OH step 11 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 07 00 09 05 3C 32 0A 00
+    48  C      OH step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7C 00 01 00 07 00 19 05 3C 32 0A 00
+    49  D      BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 E1 04 3C 50 0A 00
+    50  D      BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 E2 04 3C 50 0A 00
+    51  D      BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 F1 04 3C 50 0A 00
+    52  D      BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 F2 04 3C 50 0A 00
+    53  D      BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 01 05 3C 50 0A 00
+    54  D      BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 02 05 3C 50 0A 00
+    55  D      BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 11 05 3C 50 0A 00
+    56  D      BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 12 05 3C 50 0A 00
+    57  D      BD step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 19 05 3C 32 0A 00
+    58  D      BD step 15 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 00 00 1A 05 3C 32 0A 00
+    59  D      LT step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 02 00 19 05 3C 32 0A 00
+    60  D      LT step 15 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 02 00 1A 05 3C 32 0A 00
+    61  D      LT step 15 CYCLE                  1/2                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 02 00 51 05 01 00 00 00
+    62  D      RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 04 00 E9 04 3C 50 0A 00
+    63  D      RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 04 00 F5 04 3C 50 0A 00
+    64  D      RS step  7 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 04 00 F9 04 3C 50 0A 00
+    65  D      RS step 10 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 04 00 05 05 3C 32 0A 00
+    66  D      RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 04 00 09 05 3C 50 0A 00
+    67  D      HC step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 05 00 F1 04 3C 50 0A 00
+    68  D      HC step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 05 00 11 05 3C 50 0A 00
+    69  D      OH step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 07 00 E9 04 3C 50 0A 00
+    70  D      OH step  7 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 07 00 F9 04 3C 50 0A 00
+    71  D      OH step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 07 00 09 05 3C 50 0A 00
+    72  D      OH step 15 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 7F 00 01 00 07 00 19 05 3C 50 0A 00
+    73  E      LT step 11 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 02 00 09 05 3C 32 0A 00
+    74  E      LT step 11 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 02 00 0A 05 3C 32 0A 00
+    75  E      LT step 11 CYCLE                  1/2                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 02 00 4D 05 01 00 00 00
+    76  E      RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 04 00 E9 04 3C 50 0A 00
+    77  E      RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 04 00 F5 04 3C 50 0A 00
+    78  E      RS step  7 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 04 00 F9 04 3C 32 0A 00
+    79  E      RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 04 00 09 05 3C 50 0A 00
+    80  E      HC step 13 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 05 00 11 05 3C 32 0A 00
+    81  E      HC step 13 PROB                   50                    | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 05 00 2D 05 32 00 00 00
+    82  E      OH step  3 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 07 00 E9 04 3C 32 0A 00
+    83  E      OH step  7 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 07 00 F9 04 3C 32 0A 00
+    84  E      OH step 11 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 07 00 09 05 3C 32 0A 00
+    85  E      OH step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 82 00 01 00 07 00 19 05 3C 32 0A 00
+    86  F      BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 E1 04 3C 50 0A 00
+    87  F      BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 E2 04 3C 50 0A 00
+    88  F      BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 F1 04 3C 50 0A 00
+    89  F      BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 F2 04 3C 50 0A 00
+    90  F      BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 01 05 3C 50 0A 00
+    91  F      BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 02 05 3C 50 0A 00
+    92  F      BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 11 05 3C 50 0A 00
+    93  F      BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 00 00 12 05 3C 50 0A 00
+    94  F      RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 04 00 E9 04 3C 50 0A 00
+    95  F      RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 04 00 F5 04 3C 50 0A 00
+    96  F      RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 04 00 09 05 3C 50 0A 00
+    97  F      OH step  3 layer A                nota vel 30           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 07 00 E9 04 3C 1E 0A 00
+    98  F      OH step  7 layer A                nota vel 30           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 07 00 F9 04 3C 1E 0A 00
+    99  F      OH step 11 layer A                nota vel 30           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 07 00 09 05 3C 1E 0A 00
+   100  F      OH step 15 layer A                nota vel 30           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 85 00 01 00 07 00 19 05 3C 1E 0A 00
+   101  Fill 1 BD step  1 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 E1 04 3C 50 0A 00
+   102  Fill 1 BD step  1 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 E2 04 3C 50 0A 00
+   103  Fill 1 BD step  5 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 F1 04 3C 50 0A 00
+   104  Fill 1 BD step  5 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 F2 04 3C 50 0A 00
+   105  Fill 1 BD step  9 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 01 05 3C 50 0A 00
+   106  Fill 1 BD step  9 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 02 05 3C 50 0A 00
+   107  Fill 1 BD step 13 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 11 05 3C 50 0A 00
+   108  Fill 1 BD step 13 layer B                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 00 00 12 05 3C 50 0A 00
+   109  Fill 1 LT step 11 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 09 05 3C 32 0A 00
+   110  Fill 1 LT step 11 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 0A 05 3C 32 0A 00
+   111  Fill 1 LT step 13 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 11 05 3C 32 0A 00
+   112  Fill 1 LT step 13 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 12 05 3C 32 0A 00
+   113  Fill 1 LT step 15 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 19 05 3C 32 0A 00
+   114  Fill 1 LT step 15 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 1A 05 3C 32 0A 00
+   115  Fill 1 LT step 16 layer A                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 1D 05 3C 32 0A 00
+   116  Fill 1 LT step 16 layer B                nota vel 50           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 1E 05 3C 32 0A 00
+   117  Fill 1 LT step 16 SUB                    1/2                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 02 00 40 05 01 00 00 00
+   118  Fill 1 RS step  3 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 04 00 E9 04 3C 50 0A 00
+   119  Fill 1 RS step  6 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 04 00 F5 04 3C 50 0A 00
+   120  Fill 1 RS step 11 layer A                nota vel 80           | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 8E 00 01 00 04 00 09 05 3C 50 0A 00
+   121  cabecalho LAST track RS                  step 12               | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 74 00 01 00 00 00 3F 04 0B 00 00 00
+   122  cabecalho FIRST/LAST proprio RS          liga                  | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 74 00 01 00 00 00 4A 04 01 00 00 00
+   123  cabecalho tempo x100                     12200                 | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 74 00 01 00 00 00 EC 03 A8 2F 00 00
+   124  bloco 3 tempo atual x100                 12200                 | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 03 00 00 00 00 00 94 00 A8 2F 00 00
+   125  kit 001 rs.dly                           650                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 04 00 2E 02 8A 02 00 00
+   126  kit 001 rs.rvb                           450                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 04 00 2D 02 C2 01 00 00
+   127  kit 001 oh.dly                           300                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 07 00 2E 02 2C 01 00 00
+   128  kit 001 oh.rvb                           350                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 07 00 2D 02 5E 01 00 00
+   129  kit 001 cc.dly                           250                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 08 00 2E 02 FA 00 00 00
+   130  kit 001 cc.rvb                           200                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 08 00 2D 02 C8 00 00 00
+   131  kit 001 hc.dly                           350                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 05 00 2E 02 5E 01 00 00
+   132  kit 001 hc.rvb                           500                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 05 00 2D 02 F4 01 00 00
+   133  kit 001 lt.dly                           550                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 02 00 2E 02 26 02 00 00
+   134  kit 001 lt.rvb                           400                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 02 00 2D 02 90 01 00 00
+   135  kit 001 ch.dly                           150                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 06 00 2E 02 96 00 00 00
+   136  kit 001 bd.rvb                           60                    | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 00 00 2D 02 3C 00 00 00
+   137  kit 001 bd.dly                           0                     | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 0D 00 00 00 00 00 2E 02 00 00 00 00
+   138  kit 001 delay.rvb_send                   450                   | 15 08 41 F2 01 00 00 00 C0 88 06 2D 0D 00 00 00 01 06 00 00 00 00 00 6A 09 C2 01 00 00

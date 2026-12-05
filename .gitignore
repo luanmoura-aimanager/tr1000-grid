@@ -15,3 +15,6 @@ __pycache__/
 # pequenas SAO versionadas, como os .mmon; as grandes (backup) ficam locais e
 # sao listadas na REFERENCIA com tamanho e hash.
 espiao/*.dylib
+
+# Os backups do Sub 37 (show.py sub37-dump): dados do Luan, ficam so locais
+set/backup/
