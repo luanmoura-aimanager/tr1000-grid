@@ -1,11 +1,12 @@
-# set/show.yaml — A FONTE DA VERDADE do show TR-1000 + Sub 37 (set de até 3 h)
+# set/show.yaml — A FONTE DA VERDADE do show TR-1000 + Sub 37 + GM-800 (set de até 3 h)
 #
 # Tudo o mais é GERADO daqui pelo show.py (`python3 show.py tudo`):
 #   set/gerado/ritmos_show.json   os patterns, no formato da aba Ritmos (o ▶ Play escreve)
 #   set/saida/grades.html|.md     as grades imprimíveis (fallback TR-REC manual)
 #   set/saida/escritas/*.txt      cada escrita serial que o Play faria, conferida no portão
-#   set/saida/folha.html|.md      a folha do show (songs, seções, tempos, presets)
+#   set/saida/folha.html|.md      a folha do show (songs, seções, tempos, presets, cenas)
 #   set/saida/sub37.md            os presets do Sub 37 (passos + ponto de partida do patch)
+#   set/saida/gm800.html|.md      a ficha das cenas do GM-800 (montar à mão)
 # Edite AQUI e rode de novo; nunca edite os gerados à mão.
 #
 # ── Como se escreve uma linha de bateria ─────────────────────────────────────
@@ -25,7 +26,7 @@
 #
 # ── Herança (para não digitar a mesma bateria duas vezes) ─────────────────────
 #   variação  `de: B`   = começa como a B deste pattern e troca só os tracks citados
-#   pattern   `base: P1` = começa com todas as variações do P1 (as irmãs)
+#   pattern   `base: S1` = começa com todas as variações do S1 (a irmã)
 #             `todas: {CC: null}` = aplica nas variações todas, antes das citadas
 #
 # ── O que é MEDIDO e o que NÃO é (REFERENCIA 3, 7.6, 7.10) ────────────────────
@@ -33,73 +34,101 @@
 #   tempo, sends: escritos por nós e OUVIDOS (F1–F4).
 #   CYCLE e o LAST POR TRACK (last_trk): o portão aceita, a tela já escreveu, mas
 #   NINGUÉM OUVIU ainda — são o teste T6 do DOMINGO.md.
+#   SHUFFLE: NÃO é gravável pela serial (biblioteca.py). O `shuffle:` de cada
+#   pattern é um passo de PAINEL (PTN SETTING > Shuffle, RM p.26) antes do WRITE.
 #   O número de kit = Program Change: medido em 15/10 só que muda o kit tocando.
 
 show:
-  nome: "Show TR-1000 + Sub 37"
+  nome: "Show TR-1000 + Sub 37 + GM-800"
   data: "2026-12-06 (montagem) — show em seguida"
-  projeto: 16                 # escrever só num projeto vazio (DOMINGO.md, passo 2)
-  tom: "Fá menor"
+  projeto: 16                 # escrever só num projeto vazio (DOMINGO.md, T0)
+  tom: "Fá menor (techno) · Ré, Lá e Fá menor (synthwave)"
   estilo_aba: "SHOW"          # o grupo na aba Ritmos do Controller
   sub37_canal: 1              # o Sub 37 recebe no canal 1 (padrão de fábrica)
   sub37_porta: "Sub 37"       # trecho do nome da porta USB MIDI do Sub 37 (show.py sub37)
+  # O áudio entra todo pelo EXTERNAL IN da TR-1000, em Mono (RM p.49): duas
+  # entradas mono, o mesmo knob EXT IN, o balanço fixo no Mono1/Mono2 Level.
+  ext_in:
+    modo: Mono
+    mono1: "Sub 37 AUDIO OUT → jack L (MONO 1)"
+    mono2: "GM-800 OUTPUT R/MONO → jack R (MONO 2)"
+    mono1_level: 100          # ponto de partida; o balanço é o bloco das 15h15
+    mono2_level: 80
+    side_chain: "SOURCE = BD; SC DEPTH alto nos kits de techno (001, 012), leve no 057"
+  midi:
+    - "TR-1000 MIDI OUT 1 → Sub 37 MIDI IN (clock; o Sub 37 com ARP SYNC ON)"
+    - "TR-1000 MIDI OUT 2 (MIDI Out 2 = MIDI) → GM-800 MIDI IN (clock: Sync Clock = MIDI(AUTO))"
+    - "A TR-1000 é o master: Tempo Sync / CLOCK SRC = INT"
 
-# As seções de toda song (sobrescreva por song com `secoes:`). alvo_min = quanto
-# tempo ficar no WAIT para a song dar ~15 min; LOOP é contado em compassos de 16 steps.
+# As seções de cada mundo (a song escolhe pelo `mundo` do pattern; sobrescreva
+# por song com `secoes:`). alvo_min = quanto ficar no WAIT para a song dar ~15
+# min; LOOP é contado em compassos de 16 steps.
 template_secoes:
-  - {var: A,        modo: "LOOP 16x", papel: "Intro"}
-  - {var: B,        modo: "LOOP 32x", papel: "Groove — o Sub 37 entra"}
-  - {var: C,        modo: WAIT,       papel: "Principal — improviso longo", alvo_min: 7}
-  - {var: E,        modo: WAIT,       papel: "Break dub — sends; cue no fone", alvo_min: 3}
-  - {var: "Fill 1", modo: "LOOP 1x",  papel: "Virada"}
-  - {var: D,        modo: "LOOP 32x", papel: "Drop / pico"}
-  - {var: F,        modo: WAIT,       papel: "Saída (B reduzido) — transição", alvo_min: 2}
+  techno:
+    - {var: A,        modo: "LOOP 16x", papel: "Intro"}
+    - {var: B,        modo: "LOOP 32x", papel: "Groove — o Sub 37 entra"}
+    - {var: C,        modo: WAIT,       papel: "Principal — improviso longo", alvo_min: 7}
+    - {var: E,        modo: WAIT,       papel: "Break dub — sends; cue no fone", alvo_min: 3}
+    - {var: "Fill 1", modo: "LOOP 1x",  papel: "Virada"}
+    - {var: D,        modo: "LOOP 32x", papel: "Drop / pico"}
+    - {var: F,        modo: WAIT,       papel: "Saída (B reduzido) — transição", alvo_min: 2}
+  synth:
+    - {var: A,        modo: WAIT,       papel: "Intro — só bateria; gravar/conferir o baixo no fone", alvo_min: 2.5}
+    - {var: B,        modo: "LOOP 16x", papel: "Verso — o baixo entra; pad do GM-800"}
+    - {var: "Fill 1", modo: "LOOP 1x",  papel: "Virada de tom"}
+    - {var: C,        modo: "LOOP 16x", papel: "Refrão — lead/melodia do GM-800"}
+    - {var: E,        modo: WAIT,       papel: "Ponte — pad sozinho ou com perc leve", alvo_min: 3}
+    - {var: D,        modo: WAIT,       papel: "Solo livre do GM-800", alvo_min: 5.5}
+    - {var: B,        modo: WAIT,       papel: "Saída — B, e a ponte de pad para a próxima", alvo_min: 2}
 
 # ── Os kits ──────────────────────────────────────────────────────────────────
-# Três kits, para o set ter só TRÊS trocas de kit (cada troca corta o som de
-# todas as fontes, manual RM p.16). n = o número do kit no painel (001..128) = o
-# kit de FÁBRICA de mesmo número no projeto 1, de onde se importa se o projeto
-# 16 vier sem eles (DOMINGO.md, passo 2). O nome é o da lista 0c da máquina.
+# TRÊS kits e QUATRO trocas no set, todas num STOP de ponte de pad (cada troca
+# corta o som de todas as fontes, manual RM p.16; agora o GM-800 também passa
+# pela TR). O darksynth (S3) usa o kit do T3 de propósito: os dois a 128, e a
+# passagem half-time do song 5 para o 6 fica sem corte.
+# n = o número do kit no painel (001..128) = o kit de FÁBRICA de mesmo número no
+# projeto 1, de onde se importa se o projeto 16 vier sem eles (DOMINGO.md, T0).
 # trocas: INST da GEN/INST List (manuals/TR-1000_GEN_INST_List). prioridade 1 =
 # a grade depende dela; 2 = melhora o timbre, faça se sobrar tempo.
 # mix: os SENDS que o ▶ Play escreve (0..1000), iguais em todo pattern do kit.
 kits:
-  K1:
+  KS:
+    n: 57
+    nome: "707 Kit 1"
+    papel: "synthwave: songs 1, 2, 7, 8 e 12"
+    trocas:
+      SD: {inst: "Snare & Syn.Clap", prioridade: 1,
+           porque: "caixa no layer A + clap no layer B = a caixa gated; RVB send alto, AMP DECAY curto"}
+      CC: {inst: "727 Maracas-Ca", prioridade: 1, porque: "o shaker do S1, S4 e S1b mora no CC"}
+      RS: {inst: "Lo-Fi Rim", prioridade: 2, porque: "o rim lo-fi do chillwave"}
+      LT: {inst: "Analog Tom", prioridade: 2, porque: "as viradas de tom (TUNE baixo)"}
+      HT: {inst: "Analog Tom", prioridade: 2, porque: "o mesmo tom, TUNE alto"}
+    mix: {sd.rvb: 750, sd.dly: 0, hc.rvb: 500, rs.rvb: 400, rs.dly: 300, cc.rvb: 200,
+          lt.rvb: 450, ht.rvb: 450, oh.rvb: 250, rc.rvb: 200, ch.dly: 0, bd.rvb: 40, bd.dly: 0,
+          delay.rvb_send: 300}
+  KD:
     n: 1
     nome: "Dub Techno Kit"
-    papel: "dub: songs 1, 2, 12 e 13"
+    papel: "dub / minimal / hipnótico + o darksynth: songs 3 a 6 e 13"
     trocas:
-      CC: {inst: "8X Maracas", prioridade: 1, porque: "o shaker do P1 mora no CC"}
-      BD: {inst: "TR-808-1000 BD", prioridade: 2, porque: "808 analógico; DECAY curto (~10h)"}
+      CC: {inst: "8X Maracas", prioridade: 1, porque: "o shaker do T1 mora no CC"}
+      RC: {inst: "TR-909-1000 RC", prioridade: 1, porque: "o ride 909 do T3"}
+      BD: {inst: "TR-808-1000 BD", prioridade: 2, porque: "808 fundo; no T3 DECAY curto e TUNE alto"}
       RS: {inst: "TR-808-1000 RS", prioridade: 2}
-      OH: {inst: "TR-808-1000 OH", prioridade: 2, porque: "aberto suave"}
-      LT: {inst: "808 Low Tom", prioridade: 2, porque: "o tom dub do E e do fill"}
-      HC: {inst: "808 Clap + Rim", prioridade: 2}
-    mix: {rs.dly: 650, rs.rvb: 450, oh.dly: 300, oh.rvb: 350, cc.dly: 250, cc.rvb: 200,
-          hc.dly: 350, hc.rvb: 500, lt.dly: 550, lt.rvb: 400, ch.dly: 150,
-          bd.rvb: 60, bd.dly: 0, delay.rvb_send: 450}
-  K2:
-    n: 15
-    nome: "Deep Techno Kit"
-    papel: "minimal / hipnótico: songs 3 a 6"
-    trocas:
-      BD: {inst: "TR-909-1000 BD", prioridade: 2, porque: "909 analógico; seco no song 3 (DECAY baixo)"}
-      RS: {inst: "TR-909-1000 RS", prioridade: 2, porque: "o click"}
-      LT: {inst: "FM Spread Tom", prioridade: 2, porque: "toms FM do song 4"}
-      HT: {inst: "FM Bend Tom 1", prioridade: 2}
-      RC: {inst: "TR-909-1000 RC", prioridade: 2, porque: "o ride constante do song 5"}
-      CH: {inst: "TR-909-1000 CH", prioridade: 2}
-    mix: {rs.dly: 350, rs.rvb: 250, lt.dly: 300, ht.dly: 250, hc.rvb: 300, oh.rvb: 200,
-          rc.rvb: 150, cc.rvb: 300, bd.rvb: 0, bd.dly: 0, delay.rvb_send: 250}
-  K3:
+      SD: {inst: "Snare & DistClap", prioridade: 2, porque: "a caixa enorme do darksynth (S3)"}
+      LT: {inst: "808 Low Tom", prioridade: 2, porque: "o tom dub e os toms do S3"}
+      HT: {inst: "808 High Tom", prioridade: 2}
+    mix: {rs.dly: 600, rs.rvb: 400, oh.dly: 300, oh.rvb: 350, cc.dly: 250, cc.rvb: 200,
+          hc.dly: 300, hc.rvb: 450, lt.dly: 500, lt.rvb: 400, ht.dly: 250, ht.rvb: 350,
+          sd.rvb: 450, ch.dly: 150, rc.rvb: 150, bd.rvb: 60, bd.dly: 0, delay.rvb_send: 400}
+  KH:
     n: 12
     nome: "HardTechnoKit"
-    papel: "pesado / trance / acid / industrial: songs 7 a 11"
+    papel: "pesado / trance / acid: songs 9 a 11"
     trocas:
-      BD: {inst: "TR-909-1000 BD", prioridade: 2, porque: "o DRIVE vem do ANALOG FX, só nos songs 7 e 10"}
-      RS: {inst: "FM Dirty Hi Perc", prioridade: 2, porque: "os metais FM do song 8"}
+      BD: {inst: "TR-909-1000 BD", prioridade: 2, porque: "o DRIVE vem do ANALOG FX, só no song 9"}
       HC: {inst: "Noise + 909 Clap", prioridade: 2, porque: "clap industrial"}
-      LT: {inst: "Industrial LoTom", prioridade: 2, porque: "o rumble do song 7"}
+      LT: {inst: "Industrial LoTom", prioridade: 2, porque: "o rumble do song 9"}
       SD: {inst: "9X Drive Snare", prioridade: 2}
       RC: {inst: "9X Ride Cymbal", prioridade: 2}
     mix: {hc.rvb: 350, rs.dly: 250, rs.rvb: 200, sd.rvb: 300, lt.rvb: 450, lt.dly: 150,
@@ -107,14 +136,87 @@ kits:
 
 # ── Os patterns ───────────────────────────────────────────────────────────────
 # slot = onde gravar no projeto 16 (o song n usa o pattern 1-0n). Variações:
-# A intro · B groove · C cheia · D pico · E break · F saída (B reduzido) · Fill 1.
+# A intro · B groove/verso · C principal/refrão · D pico/solo · E break/ponte ·
+# F saída (B reduzido, só no techno) · Fill 1 (virada).
 # chain "A": em modo pattern a máquina toca só a A; as songs escolhem a variação.
+# shuffle: PAINEL (PTN SETTING > Shuffle) — não vai pela serial.
 padroes:
-  P1:
-    nome: "Dub abertura"
+  S1:
+    nome: "Chillwave de abertura"
+    mundo: synth
     slot: "1-01"
+    bpm: 88
+    tom: "Ré menor"
+    kit: KS
+    shuffle: 30                  # swing lo-fi; half-time: kick no 1, caixa/rim no 9
+    variacoes:
+      A:
+        BD: "x...|....|....|..o."
+        RS: "....|....|x...|...."
+        CC: {grade: "g.o.|g.o.|g.o.|g.og", prob: {g: 70}}
+      B:
+        de: A
+        CH: {grade: "o.g.|o.g.|o.g.|o.g.", prob: {g: 60}}
+      C:
+        de: B
+        RS: null
+        SD: "....|....|x...|...."
+        BD: "x...|....|..o.|..o."
+        OH: "....|....|....|..g."
+      D:
+        de: C
+        RC: {grade: "o...|o...|o...|o...", prob: {o: 80}}
+        LT: "....|....|....|.o.."
+      E:
+        RS: "....|....|x...|...."
+        CC: {grade: "g.o.|g.o.|g.o.|g.og", prob: {g: 50}}
+        LT: {grade: "....|....|....|..g.", prob: {g: 60}}
+      "Fill 1":
+        BD: "x...|....|....|...."
+        RS: "....|....|x...|...."
+        HT: "....|....|o.o.|...."
+        LT: "....|....|....|o.oo"
+
+  S2:
+    nome: "Synthwave noturno"
+    mundo: synth
+    slot: "1-02"
+    bpm: 100
+    tom: "Lá menor"
+    kit: KS
+    variacoes:
+      A:
+        BD: "x...|....|x...|...."
+        SD: "....|x...|....|x..."
+        CH: "x.x.|x.x.|x.x.|x.x."
+      B:
+        de: A
+        CH: "xoXo|xoXo|xoXo|xoXo"      # 16 avos com o "accent" na contra (X = 127)
+      C:
+        de: B
+        BD: "x...|....|x.o.|...."
+        OH: "....|....|....|..o."
+        CC: {grade: "g.g.|g.g.|g.g.|g.g.", prob: {g: 70}}
+      D:
+        de: C
+        RC: "o.o.|o.o.|o.o.|o.o."
+        SD: "....|x...|....|x..o"
+      E:
+        SD: "....|....|....|o..."
+        CH: {grade: "x.x.|x.x.|x.x.|x.x.", prob: {x: 70}}
+        CC: {grade: "g.g.|g.g.|g.g.|g.g.", prob: {g: 60}}
+      "Fill 1":
+        BD: "x...|....|x...|...."
+        SD: "....|x...|....|...."
+        HT: "....|....|x.x.|...."
+        LT: "....|....|....|x.xX"
+
+  T1:
+    nome: "Dub techno"
+    mundo: techno
+    slot: "1-03"
     bpm: 120
-    kit: K1
+    kit: KD
     last_trk: {RS: 12}           # o rim gira em 12 contra os 16 (3 compassos de 4)
     variacoes:
       A:
@@ -148,27 +250,12 @@ padroes:
         RS: "..x.|.x..|..x.|...."
         LT: {grade: "....|....|..o.|o.oo", sub: {16: "1/2"}}
 
-  P1b:
-    base: P1
-    nome: "Dub minimal (irmã do P1)"
-    slot: "1-02"
-    bpm: 122
-    todas: {CC: null}            # sem shaker
-    variacoes:
-      B:
-        RS: "..x.|.xx.|..x.|...."           # mais rim
-      C:
-        RS: "..x.|.xx.|.ox.|...."
-      D:
-        RS: "..x.|.xx.|.ox.|...."
-      E:
-        RS: "..x.|.xo.|..x.|...."
-
-  P2:
+  T2:
     nome: "Minimal hipnótico"
-    slot: "1-03"
+    mundo: techno
+    slot: "1-04"
     bpm: 124
-    kit: K2
+    kit: KD
     last_trk: {RS: 12, LT: 7, HT: 10}   # três ciclos diferentes contra os 16
     variacoes:
       A:
@@ -201,48 +288,12 @@ padroes:
         RS: "x..o|..x.|.o..|...."
         SD: {grade: "....|....|..o.|oxxX", sub: {15: "1/2", 16: "1/2"}}
 
-  P3:
-    nome: "Alternativo quebrado"
-    slot: "1-04"
-    bpm: 126
-    tom: "Dó menor"
-    kit: K2
-    last_trk: {RC: 12}           # 3 contra 4: o ride de 3 em 3 num ciclo de 12
-    variacoes:
-      A:
-        BD: "x...|..x.|..x.|.x.."
-        RC: "o..o|..o.|.o..|...."
-      B:
-        de: A
-        LT: "...o|....|.o..|..o."
-        HT: "....|.o..|....|o..."
-        HC: {grade: "....|x...|....|x...", sub: {13: "Flam"}}
-      C:
-        de: B
-        CH: {grade: "o.o.|o.o.|o.o.|o.o.", start: {3: 12, 7: 12, 11: 12, 15: 12}}
-        RS: "..x.|....|...x|...."
-      D:
-        de: C
-        SD: {grade: "....|x...|....|x..x", sub: {5: "Flam"}}
-        OH: "....|....|....|..x."
-      E:
-        LT: "...o|....|.o..|..o."
-        HT: "....|.o..|....|o..."
-        RC: "o..o|..o.|.o..|...."
-        CH: {grade: "o.o.|o.o.|o.o.|o.o.", prob: {o: 50}}
-      F:
-        de: B
-        HC: null
-      "Fill 1":
-        BD: "x...|..x.|....|...."
-        LT: {grade: "....|....|o.o.|oooo", sub: {13: "1/2"}}
-        HT: "....|....|.o.o|...."
-
-  P4:
+  T3:
     nome: "Techno hipnótico"
+    mundo: techno
     slot: "1-05"
     bpm: 128
-    kit: K2
+    kit: KD
     last_trk: {RS: 10}
     variacoes:
       A:
@@ -275,34 +326,118 @@ padroes:
         BD: "x...|x...|x...|x..."
         SD: {grade: "....|....|o.o.|oxXX", sub: {15: "1/2", 16: "1/2"}}
 
-  P4b:
-    base: P4
-    nome: "Hipnótico profundo (irmã do P4)"
+  S3:
+    nome: "Darksynth em half-time"
+    mundo: synth
     slot: "1-06"
     bpm: 128
-    variacoes:                   # menos hats, ride na frente
+    kit: KD                      # o mesmo kit e BPM do T3: o half-time entra sem corte
+    variacoes:
+      A:
+        BD: "x...|....|..o.|...."
+        SD: "....|....|X...|...."
+        CH: "x.x.|x.x.|x.x.|x.x."
       B:
-        CH: "..o.|..o.|..o.|..o."
-        RC: "X.x.|X.x.|X.x.|X.x."
+        de: A
+        CH: "xoxo|xoxo|xoxo|xoxo"
+        HC: "....|....|x...|...."
       C:
-        CH: null
-        RC: "X.x.|X.x.|X.x.|X.x."
+        de: B
+        BD: "x...|..o.|....|x..."
+        LT: "....|....|....|..o."
+        HT: "....|....|....|o..."
       D:
-        CH: null
-        RC: "X.x.|X.x.|X.x.|X.xx"
-      F:
-        CH: null
+        de: C
+        OH: "..x.|..x.|..x.|..x."
+        SD: "....|....|X...|...o"
+      E:
+        SD: "....|....|X...|...."
+        LT: {grade: "o...|....|....|..o.", prob: {o: 70}}
+        CH: {grade: "x.x.|x.x.|x.x.|x.x.", prob: {x: 60}}
+      "Fill 1":
+        BD: "x...|....|....|...."
+        SD: "....|....|X...|...."
+        HT: "....|..o.|o.o.|...."
+        LT: "....|....|....|oxxX"
 
-  P5:
-    nome: "Techno pesado"
+  S4:
+    nome: "Chillsynth"
+    mundo: synth
     slot: "1-07"
+    bpm: 108
+    tom: "Lá menor"
+    kit: KS
+    shuffle: 20
+    variacoes:
+      A:
+        BD: "x...|....|x.o.|...."
+        SD: "....|x...|....|x..."
+        CH: "x.o.|x.o.|x.o.|x.o."
+      B:
+        de: A
+        CC: {grade: "..g.|..g.|..g.|..g.", prob: {g: 70}}
+        RS: "....|....|....|..o."
+      C:
+        de: B
+        OH: "....|....|....|..o."
+        CH: "xoxo|xoxo|xoxo|xoxo"
+      D:
+        de: C
+        RC: "x.o.|x.o.|x.o.|x.o."
+      E:
+        CH: {grade: "x.o.|x.o.|x.o.|x.o.", prob: {o: 50}}
+        CC: "..g.|..g.|..g.|..g."
+        RS: "....|..o.|....|..o."
+      "Fill 1":
+        BD: "x...|....|x...|...."
+        SD: "....|x...|....|...."
+        HT: "....|....|o.o.|...."
+        LT: "....|....|....|o.ox"
+
+  S5:
+    nome: "Outrun"
+    mundo: synth
+    slot: "1-08"
+    bpm: 116
+    kit: KS
+    variacoes:
+      A:
+        BD: "x...|x...|x...|x..."
+        SD: "....|x...|....|x..."
+        CH: "..x.|..x.|..x.|..x."
+      B:
+        de: A
+        CH: "xoXo|xoXo|xoXo|xoXo"
+      C:
+        de: B
+        CH: "xo.o|xo.o|xo.o|xo.o"     # abre o lugar do OH (choke)
+        OH: "..o.|..o.|..o.|..o."
+        LT: "....|....|....|...o"
+      D:
+        de: C
+        RC: "x.x.|x.x.|x.x.|x.x."
+        SD: "....|x...|....|x..o"
+      E:
+        SD: "....|....|....|x..."
+        CH: "x.x.|x.x.|x.x.|x.x."
+        LT: {grade: "....|....|..o.|....", prob: {o: 60}}
+      "Fill 1":
+        BD: "x...|x...|x...|...."
+        SD: "....|x...|....|...."
+        HT: "....|....|x.x.|...."
+        LT: "....|....|....|x.x."
+
+  T4:
+    nome: "Techno pesado"
+    mundo: techno
+    slot: "1-09"
     bpm: 132
-    kit: K3
+    kit: KH
     last_trk: {RS: 12}
     variacoes:
       A:
         BD: "x...|x...|x...|x..."
-        LT: "..g.|..g.|..g.|..g."     # o rumble (com o LT RVB alto do K3)
+        LT: "..g.|..g.|..g.|..g."     # o rumble (com o LT RVB alto do KH)
       B:
         de: A
         CH: "..x.|..x.|..x.|..x."
@@ -329,11 +464,12 @@ padroes:
         BD: "x...|x...|x...|...."
         SD: "....|oooo|xxxx|XXXX"
 
-  P6:
+  T5:
     nome: "Pico com trance"
-    slot: "1-08"
+    mundo: techno
+    slot: "1-10"
     bpm: 134
-    kit: K3
+    kit: KH
     variacoes:
       A:
         BD: "x...|x...|x...|x..."
@@ -363,11 +499,12 @@ padroes:
         BD: "x...|x...|x...|...."
         SD: {grade: "....|....|oooo|xxXX", sub: {15: "1/2", 16: "1/2"}}
 
-  P7:
+  T6:
     nome: "Acid escuro"
-    slot: "1-09"
+    mundo: techno
+    slot: "1-11"
     bpm: 132
-    kit: K3
+    kit: KH
     variacoes:
       A:
         BD: "x...|x...|x...|x..."
@@ -394,84 +531,13 @@ padroes:
         BD: "x...|x...|x...|x..."
         HC: {grade: "....|....|..o.|oxXX", sub: {16: "1/2"}}
 
-  P8:
-    nome: "Industrial / 2º pico"
-    slot: "1-10"
-    bpm: 134
-    kit: K3
-    last_trk: {RS: 7, LT: 10}
-    variacoes:
-      A:
-        BD: "x...|x...|x...|x..."
-        RS: "x..x|..x.|....|...."
-      B:
-        de: A
-        HC: "....|x...|....|x..."
-        CH: "..x.|..x.|..x.|..x."
-      C:
-        de: B
-        SD: {grade: "...o|....|..o.|.o..", prob: {o: 70}}
-        LT: "o...|.o..|o...|...."
-      D:
-        de: C
-        CH: "x...|x...|x...|x..."
-        OH: "..x.|..x.|..x.|..x."
-        HC: {grade: "....|X...|....|X...", sub: {5: "Flam", 13: "Flam"}}
-      E:
-        RS: "x..x|..x.|....|...."
-        SD: {grade: "...o|....|..o.|.o..", prob: {o: 50}}
-        LT: "o...|.o..|o...|...."
-        CH: {grade: "..x.|..x.|..x.|..x.", prob: {x: 60}}
-      F:
-        de: B
-        HC: null
-      "Fill 1":
-        BD: "x...|x...|x...|...."
-        SD: {grade: "....|....|xxxx|XXXX", sub: {13: "1/2", 14: "1/2", 15: "1/2", 16: "1/2"}}
-
-  P6b:
-    base: P6
-    nome: "Trance hipnótico (irmã do P6)"
-    slot: "1-11"
-    bpm: 134
-    todas: {CC: null}            # sem crash
-    variacoes:                   # perc seca
-      B:
-        RS: "..x.|....|..x.|.x.."
-      C:
-        RS: "..x.|....|..x.|.x.."
-      D:
-        RS: "..x.|..x.|..x.|.x.."
-
-  P9:
-    nome: "Dub de descida"
+  # A irmã: a mesma bateria do S1, outro preset do Sub 37 e outra ordem de
+  # variações (as seções da song 12).
+  S1b:
+    base: S1
+    nome: "Chillwave de fechamento (irmã do S1)"
     slot: "1-12"
-    bpm: 124
-    kit: K1
-    last_trk: {RS: 12}
-    variacoes:
-      A:
-        BD: "x...|x...|x...|x..."
-        RS: "....|..x.|...x|...."
-      B:
-        de: A
-        OH: "..g.|..g.|..g.|..g."
-      C:
-        de: B
-        CH: {grade: "g..g|g..g|g..g|g..g", prob: {g: 50}}
-        LT: {grade: "....|....|....|..o.", cycle: {15: "1/4"}}
-      D:
-        de: C
-        HC: {grade: "....|....|....|o...", prob: {o: 60}}
-      E:
-        RS: "....|..x.|...x|...."
-        OH: "..g.|..g.|..g.|..g."
-        LT: {grade: "....|....|....|..o.", cycle: {15: "1/2"}}
-      F:
-        de: A
-      "Fill 1":
-        BD: "x...|x...|x...|...."
-        LT: "....|....|..o.|o.o."
+    bpm: 90
 
   # O caso mínimo do DOMINGO.md (teste T1): só o BD, 4 steps, na A (a B é
   # igual porque a aba exige 2 variações). Escreve no pattern da tela.
@@ -479,7 +545,7 @@ padroes:
     nome: "TESTE 4 steps (só BD)"
     slot: "1-16"
     bpm: 120
-    kit: K1
+    kit: KD
     sem_mix: true
     variacoes:
       A:
@@ -489,114 +555,180 @@ padroes:
 
 # ── As songs ──────────────────────────────────────────────────────────────────
 # sub37: [principal (banco 16), alternativo (banco 15)]. Song n -> preset 16-n.
-# dicas: o que fazer em cada seção (pela variação). Sem `secoes`, usa o template.
+# gm800: a cena da ficha (null = o GM-800 calado, EV-5 no zero).
+# transicao = como se ENTRA nesta song:
+#   inicio    a primeira
+#   pad       PONTE DE PAD: o pad do GM-800 segura; STOP, troca de song (BPM e
+#             kit novos), START. Toda troca de kit cai numa destas.
+#   half-time mesmo BPM e kit: troca de song tocando, a bateria cai pela metade
+#   direta    techno → techno no mesmo kit: troca de song tocando
+# O MUTE do Sub 37 (o fone dele depende do MASTER VOLUME, então o mute é na TR):
+#   GM-800 calado → abaixar o knob EXT IN;  GM-800 tocando → Mono1 Level = 0.
+# dicas: o que fazer em cada seção (pela variação). Sem `secoes`, usa o template do mundo.
 songs:
   - n: 1
-    nome: "Dub techno de abertura"
-    padrao: P1
+    nome: "Chillwave de abertura"
+    padrao: S1
     sub37: ["16-01", "15-01"]
+    gm800: G01
+    transicao: inicio
     dicas:
-      A: "Só BD + shaker. EXT IN fechado; o Sub 37 no fone, conferindo o preset 16-01."
-      B: "Abrir o EXT IN devagar: o acorde no delay do EXT IN."
-      C: "CUTOFF do Sub 37 bem devagar; jogar o DLY do RS (knob do track); MORPH leve."
-      E: "Tirar o acorde, deixar o delay voltar. Trocar para o 15-01 no fone e reabrir."
-      D: "Tudo aberto; o acorde volta com o filtro mais aberto."
-      F: "Fechar o filtro do Sub 37; preparar o 16-02 (mesmo kit: sem corte)."
+      A: "Só bateria (WAIT). EXT IN fechado; o 16-01 no fone. GM-800 com o EV-5 no zero."
+      B: "Verso: abrir o EXT IN (o baixo entra), depois o pad pelo EV-5. Na saída (o último B): cena G02 no GM-800, Mono1 Level = 0, e o pad dela (CTL2 = HOLD) segura a ponte para o song 2."
+      "Fill 1": "Virada de tom; CTL1 liga o lead para o refrão."
+      C: "Refrão: lead 977 Delayed Lead (parte 2)."
+      E: "Ponte: pad sozinho com o shaker; trocar o Sub 37 para o 15-01 no fone (Mono1 Level = 0 enquanto isso)."
+      D: "Solo livre do GM-800; o Sub 37 volta (Mono1 Level de volta)."
   - n: 2
-    nome: "Dub minimal"
-    padrao: P1b
-    sub37: ["16-02"]
+    nome: "Synthwave noturno"
+    padrao: S2
+    sub37: ["16-02", "15-02"]
+    gm800: G02
+    transicao: pad
     dicas:
-      C: "Baixo de 1 nota (o SUB OSC) + quinta: brincar com o MIXER (SUB OSC x OSC2)."
-      E: "Rim no delay; Sub 37 só o sub."
-      F: "TROCA DE KIT no próximo song (K1 -> K2): deixar o Sub 37 segurando a nota longa por cima do corte."
+      A: "Entrou pela ponte de pad (88 → 100), já na cena G02. Só bateria; o 16-02 no fone, com Mono1 Level = 0 enquanto o pad toca."
+      B: "Verso: Mono1 Level de volta, as oitavas entram; cordas 998 JP8 Strings 1. Saída: cena G03 (262 PWM Warm Pad), Mono1 = 0; o pad dela leva para o song 3 (TROCA DE KIT, 120)."
+      "Fill 1": "Virada de tom; CTL1 liga o lead."
+      C: "Refrão: lead 936 Jupiter Lead 1."
+      E: "Cordas + perc leve; o 15-02 no fone."
+      D: "Solo."
   - n: 3
-    nome: "Minimal hipnótico"
-    padrao: P2
+    nome: "Dub techno"
+    padrao: T1
     sub37: ["16-03", "15-03"]
+    gm800: G03
+    transicao: pad
     dicas:
-      A: "Kit novo (K2). Kick seco: DECAY do BD baixo."
-      C: "O RS (12), o LT (7) e o HT (10) giram sozinhos: deixar rodar; mexer só no filtro."
-      E: "15-03 no fone (pulso esparso) e entrar com ele."
+      A: "TROCA DE KIT (057 → 001) e 120 BPM: o pad 262 PWM Warm Pad segurou o corte. Só BD + shaker; o acorde 16-03 no fone (Mono1 Level = 0)."
+      B: "Mono1 Level de volta: o acorde no delay do EXT IN. O pad do GM-800 some devagar (EV-5). Daqui em diante, GM-800 calado: o mute do Sub 37 é o knob EXT IN."
+      C: "CUTOFF do Sub 37 bem devagar; jogar o DLY do RS (knob do track); MORPH leve."
+      E: "Break dub: knob EXT IN baixo, trocar para o 15-03 no fone, reabrir."
+      D: "Tudo aberto; o acorde volta com o filtro mais aberto."
+      F: "Fechar o filtro do Sub 37. O song 4 é no mesmo kit: troca direta, tocando."
   - n: 4
-    nome: "Alternativo quebrado"
-    padrao: P3
-    tom: "Dó menor"
+    nome: "Minimal hipnótico"
+    padrao: T2
     sub37: ["16-04", "15-04"]
+    gm800: null
+    transicao: direta
     dicas:
-      C: "A linha de 7 steps contra o ride de 12: não corrigir, é a ideia."
-      E: "Toms no delay; trocar para a linha de 5 (15-04)."
+      A: "Kick seco: DECAY do BD baixo."
+      C: "O RS (12), o LT (7) e o HT (10) giram sozinhos: deixar rodar; mexer só no filtro."
+      E: "15-04 no fone (pulso esparso) e entrar com ele."
+      F: "Troca direta para o song 5 (128)."
   - n: 5
     nome: "Techno hipnótico"
-    padrao: P4
+    padrao: T3
     sub37: ["16-05", "15-05"]
+    gm800: G05
+    transicao: direta
     dicas:
-      C: "RESONANCE alta, CUTOFF girando devagar; GLIDE curto."
+      A: "Ride 909 (a troca de INST do RC no kit 001). BD com DECAY curto e TUNE alto, lembrando o 909."
+      C: "RESONANCE alta, CUTOFF girando devagar; GLIDE curto. Textura opcional: 1037 Bowed Glass, EV-5 baixo (o mute do Sub 37 vira o Mono1 Level enquanto ele toca)."
       E: "Sequência de 32 (15-05) no fone."
       D: "Abrir tudo; ride na frente."
+      F: "Saída para o HALF-TIME: o song 6 tem o mesmo BPM e kit. Troca tocando, sem stop; a cena G06 entra junto."
   - n: 6
-    nome: "Hipnótico profundo"
-    padrao: P4b
-    sub37: ["16-06"]
+    nome: "Darksynth em half-time"
+    padrao: S3
+    sub37: ["16-06", "15-06"]
+    gm800: G06
+    transicao: half-time
     dicas:
-      C: "Drone + pulso de 8 avos: o LFO no filtro faz o trabalho."
-      F: "TROCA DE KIT no próximo song (K2 -> K3): segurar o pulso por cima do corte."
+      A: "Half-time: a bateria cai pela metade no mesmo 128. O 16-06 (distorcido) no fone; brass 247 80s Syn Brass 1 pode entrar já (Mono1 Level = 0 enquanto confere o baixo)."
+      B: "Verso: Mono1 Level de volta, MULTIDRIVE. Saída: cena G07 (269 D-50 Heaven Pad), Mono1 = 0; o pad dela segura a ponte para o song 7 (TROCA DE KIT, 108)."
+      "Fill 1": "Toms; CTL1 liga o lead."
+      C: "Refrão: lead 241 Hoover Hard Lead."
+      E: "Caixa enorme e toms; o 15-06 no fone."
+      D: "Solo agressivo."
   - n: 7
-    nome: "Techno pesado"
-    padrao: P5
+    nome: "Chillsynth"
+    padrao: S4
     sub37: ["16-07", "15-07"]
+    gm800: G07
+    transicao: pad
     dicas:
-      A: "Kit novo (K3). ANALOG FX: DRIVE ligado no BD (ROUTING do BD em ANALOG FX)."
-      B: "Side chain do EXT IN com fonte BD, fundo: o baixo respira com o kick."
-      C: "MULTIDRIVE do Sub 37; contratempo pesado."
-      F: "Desligar o DRIVE do BD antes do song 8 (o 8 quer o kick limpo)."
+      A: "TROCA DE KIT (001 → 057) e 108 BPM: o pad 269 D-50 Heaven Pad segurou o corte. Só bateria com swing; o 16-07 no fone."
+      B: "Verso: Mono1 Level de volta; o baixo melódico. Saída: cena G08 (305 Juno Saw Poly), Mono1 = 0; o pad dela leva para o song 8 (mesmo kit, 116)."
+      "Fill 1": "Virada; CTL1 liga o lead."
+      C: "Refrão: solos com 190 GR-300 Saw Lead."
+      E: "Pad + shaker; o 15-07 no fone."
+      D: "Solo."
   - n: 8
-    nome: "Pico com trance"
-    padrao: P6
+    nome: "Outrun"
+    padrao: S5
     sub37: ["16-08", "15-08"]
+    gm800: G08
+    transicao: pad
     dicas:
-      C: "Crash a cada 8 compassos (CYCLE 1/8 — conferir de ouvido, T6)."
-      E: "Trocar para o lead (15-08) no fone; entra no drop."
-      D: "Crash no 1º compasso do drop (CYCLE 1st Only)."
+      A: "Ponte de pad (108 → 116, mesmo kit). Four-on-the-floor; o 16-08 no fone."
+      B: "Verso: as oitavas rolantes; 305 Juno Saw Poly nos acordes. Saída: Mono1 = 0; o pad da G08 segura a ponte para o song 9 (TROCA DE KIT, 132), que não tem GM-800."
+      "Fill 1": "Virada de tom; CTL1 liga o lead."
+      C: "Refrão: lead 188 Classic Saw Lead."
+      E: "Acordes + perc leve; o 15-08 no fone."
+      D: "Solo."
   - n: 9
-    nome: "Acid escuro"
-    padrao: P7
+    nome: "Techno pesado"
+    padrao: T4
     sub37: ["16-09", "15-09"]
+    gm800: null
+    transicao: pad
+    dicas:
+      A: "TROCA DE KIT (057 → 012) e 132 BPM: o pad do song 8 faz a ponte e some (EV-5 no zero). ANALOG FX: DRIVE no BD (ROUTING do BD em ANALOG FX)."
+      B: "Side chain do EXT IN com fonte BD, fundo: o baixo respira com o kick. GM-800 calado: o mute do Sub 37 é o knob EXT IN."
+      C: "MULTIDRIVE do Sub 37; contratempo pesado."
+      F: "Desligar o DRIVE do BD antes do song 10 (o 10 quer o kick limpo). Troca direta."
+  - n: 10
+    nome: "Pico com trance"
+    padrao: T5
+    sub37: ["16-10", "15-10"]
+    gm800: G10
+    transicao: direta
+    dicas:
+      C: "Crash a cada 8 compassos (CYCLE 1/8 — conferir de ouvido, T6). O momento de fusão: 1024 Trance Saws (Mono1 Level passa a ser o mute)."
+      E: "Trocar para o lead (15-10) no fone; entra no drop."
+      D: "Crash no 1º compasso do drop (CYCLE 1st Only)."
+      F: "As Trance Saws saem pelo EV-5. Troca direta para o song 11."
+  - n: 11
+    nome: "Acid escuro"
+    padrao: T6
+    sub37: ["16-11", "15-11"]
+    gm800: null
+    transicao: direta
     dicas:
       C: "Acid: RESONANCE alta, EG AMT, MULTIDRIVE; ACCENT com a velocity do teclado se quiser."
-      E: "Hats com PROB: a variação não repete; segunda linha (15-09)."
-  - n: 10
-    nome: "Industrial / 2º pico"
-    padrao: P8
-    sub37: ["16-10", "15-10"]
-    dicas:
-      A: "DRIVE do ANALOG FX de volta no BD."
-      C: "RS em 7 e LT em 10 contra o kick: polimetria industrial."
-      F: "Desligar o DRIVE antes do song 11."
-  - n: 11
-    nome: "Trance hipnótico"
-    padrao: P6b
-    sub37: ["16-11"]
-    dicas:
-      C: "Arpejo de 64 (4 compassos): CUTOFF e GLIDE são o show."
-      F: "TROCA DE KIT no próximo song (K3 -> K1): o arpejo segura o corte; depois ir fechando."
+      E: "Hats com PROB: a variação não repete; segunda linha (15-11)."
+      F: "Saída: o pad do GM-800 (cena 12, 1005 Voyager) entra por cima para a ponte; Mono1 Level = 0. O song 12 troca kit e BPM (90)."
   - n: 12
-    nome: "Dub de descida"
-    padrao: P9
-    sub37: ["16-12", "15-12"]
+    nome: "Chillwave de fechamento"
+    padrao: S1b
+    sub37: ["16-12"]
+    gm800: G12
+    transicao: pad
+    secoes:                      # outra ordem de variações que a do S1
+      - {var: A,        modo: WAIT,       papel: "Intro — só bateria; o baixo no fone", alvo_min: 2.5}
+      - {var: C,        modo: "LOOP 16x", papel: "Refrão primeiro — o baixo e o pad entram"}
+      - {var: B,        modo: "LOOP 16x", papel: "Verso — menos bateria"}
+      - {var: D,        modo: WAIT,       papel: "Solo livre do GM-800", alvo_min: 5.5}
+      - {var: "Fill 1", modo: "LOOP 1x",  papel: "Virada de tom"}
+      - {var: E,        modo: WAIT,       papel: "Ponte — pad e shaker", alvo_min: 3}
+      - {var: A,        modo: WAIT,       papel: "Fim — a bateria sozinha some; o pad fecha", alvo_min: 2}
     dicas:
-      A: "Kit novo (K1). Tudo mais lento (124): o acorde desce."
-      E: "Espaço: quase só delay."
-      F: "Fim do set: deixar o delay morrer, ou ir para o 13."
+      A: "TROCA DE KIT (012 → 057) e 90 BPM: o pad 1005 Voyager segurou. No fim do set: deixar o pad e o reverb morrerem."
+      C: "Mono1 Level de volta: o 16-12 entra direto no refrão."
+      B: "Verso: lead 965 Solo Vox (ou 977 Delayed Lead)."
+      D: "O último solo."
+      E: "Pad sozinho; Sub 37 fechando o filtro."
   - n: 13
     nome: "Loop de segurança"
-    padrao: P1
+    padrao: T1
     seguranca: true
     sub37: ["16-13"]
+    gm800: G13
     secoes:
       - {var: E, modo: WAIT, papel: "Dub ambiente — segurança (problema, troca de cabo, intervalo)"}
     dicas:
-      E: "Drone longo no Sub 37 (ou segurar Fá com o LATCH). É para o que der errado."
+      E: "Drone longo no Sub 37 (ou segurar Fá com o LATCH) e pad livre no GM-800. É para o que der errado."
 
 # ── O Sub 37 ──────────────────────────────────────────────────────────────────
 # Os passos: uma nota (C4 = 60 = Dó central; bemóis Db Eb Gb Ab Bb), '.' rest,
@@ -608,6 +740,30 @@ songs:
 # ligadas por tie; o "ratchet" é escrito com rate 1/32 e notas repetidas.
 # prioridade 1 = banco 16 (grava primeiro); 2 = banco 15 (se sobrar tempo).
 patches:
+  baixo_redondo: &baixo_redondo
+    osc1: "TRIANGLE (WAVE 9h), 16'"
+    osc2: "SQUARE, 16', baixo no mixer"
+    mixer: "OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0"
+    filtro: "-24 dB, CUTOFF 9h30, RES 8h, EG AMT 11h, KB AMT 12h"
+    env_filtro: "A 11h, D 13h, S 12h, R 12h"
+    env_amp: "A 11h (ataque lento), D 14h, S 15h, R 12h"
+    glide: "ON, LEGATO, RATE 10h (os ties deslizam)"
+  oitavas: &oitavas
+    osc1: "SAW, 16'"
+    osc2: "SQUARE, 16', detune leve"
+    mixer: "OSC1 13h, OSC2 12h, SUB OSC 10h"
+    filtro: "-24 dB, CUTOFF 11h, RES 10h, EG AMT 13h"
+    env_filtro: "A 0, D 10h, S 9h, R 9h"
+    env_amp: "A 0, D 11h, S 12h, R 9h"
+    glide: "OFF"
+  dist16: &dist16
+    osc1: "SAW, 16'"
+    osc2: "SQUARE, 16', detune 12h30"
+    mixer: "OSC1 15h, OSC2 14h, SUB OSC 12h, NOISE 9h"
+    filtro: "-24 dB, CUTOFF 11h, RES 11h, EG AMT 13h, MULTIDRIVE 15h"
+    env_filtro: "A 0, D 10h, S 10h, R 9h"
+    env_amp: "A 0, D 12h, S 14h, R 9h"
+    glide: "OFF"
   dub_acorde: &dub_acorde
     osc1: "SAW, 8'"
     osc2: "SAW, 8', FREQ +3 semitons (Dó toca Dó+Mib = 5ª e 7ª menor de Fá; afinar de ouvido)"
@@ -634,30 +790,38 @@ patches:
     glide: "ON, LEGATO, RATE 9h"
 
 sub37:
-  - {preset: "16-01", nome: "DUB CORDA 1", song: 1, prioridade: 1, rate: "1/16",
+  # song 1 — chillwave, Ré menor: baixo redondo, 1–2 notas por compasso (Dm Bb F A)
+  - {preset: "16-01", nome: "CHILL REDONDO 1", song: 1, prioridade: 1, rate: "1/4",
+     passos: "D2 ~ ~ A2 | Bb2 ~ ~ ~ | F2 ~ ~ C3 | A2 ~ ~ ~",
+     patch: *baixo_redondo,
+     obs: "rate 1/4: 4 passos por compasso, 4 compassos. Os ties pedem o LATCH/TIE."}
+  - {preset: "15-01", nome: "CHILL REDONDO 2", song: 1, prioridade: 2, rate: "1/4",
+     passos: "D2 ~ ~ ~ | C3 ~ Bb2 ~ | F2 ~ ~ ~ | A2 ~ E2 ~",
+     patch: *baixo_redondo}
+  # song 2 — synthwave noturno, Lá menor: oitavas em 8 avos (Am F C G)
+  - {preset: "16-02", nome: "OITAVAS 8", song: 2, prioridade: 1, rate: "1/8",
+     passos: "A2 A3 A2 A3 A2 A3 A2 A3 | F2 F3 F2 F3 F2 F3 F2 F3 | C3 C4 C3 C4 C3 C4 C3 C4 | G2 G3 G2 G3 G2 G3 G2 G3",
+     patch: *oitavas,
+     obs: "Sem rest nem tie: entra de uma vez."}
+  - {preset: "15-02", nome: "OITAVAS 8 B", song: 2, prioridade: 2, rate: "1/8",
+     passos: "A2 A3 A2 A3 A2 A3 G2 G3 | F2 F3 F2 F3 F2 F3 E2 E3 | C3 C4 C3 C4 C3 C4 D3 D4 | G2 G3 G2 G3 E2 E3 G2 G3",
+     patch: *oitavas}
+  # song 3 — dub techno, Fá menor
+  - {preset: "16-03", nome: "DUB CORDA 1", song: 3, prioridade: 1, rate: "1/16",
      passos: ". . C4 ~ | . . . . | . . C4 . | . . . . | . . C4 ~ | . . . . | . . . . | . . C4 .",
      patch: *dub_acorde,
      obs: "No lugar do DUO MODE: um oscilador a +3 semitons dá as duas notas com o seq mono."}
-  - {preset: "15-01", nome: "DUB CORDA 2", song: 1, prioridade: 2, rate: "1/16",
+  - {preset: "15-03", nome: "DUB CORDA 2", song: 3, prioridade: 2, rate: "1/16",
      passos: ". . C4 ~ | . . . . | . . Bb3 . | . . . . | . . C4 ~ | . . . . | . . Ab3 ~ | . . . .",
      patch: *dub_acorde}
-  - {preset: "16-02", nome: "DUB QUINTA + SUB", song: 2, prioridade: 1, rate: "1/16",
-     passos: ". . F3 ~ | . . . . | . . F3 . | . . Eb3 . | . . F3 ~ | . . . . | . . Ab3 . | . . . .",
-     patch: {<<: *dub_acorde, osc2: "SAW, 8', FREQ +7 semitons (quinta)",
-             mixer: "OSC1 10h, OSC2 9h, SUB OSC 13h (o baixo de 1 nota)"}}
-  - {preset: "16-03", nome: "BAIXO ROLANTE", song: 3, prioridade: 1, rate: "1/16",
+  # song 4 — minimal hipnótico
+  - {preset: "16-04", nome: "BAIXO ROLANTE", song: 4, prioridade: 1, rate: "1/16",
      passos: ". F2 F2 . | . F2 F2 F3 | . F2 F2 . | . F2 Ab2 F2",
      patch: *baixo_seco}
-  - {preset: "15-03", nome: "PULSO ESPARSO", song: 3, prioridade: 2, rate: "1/16",
+  - {preset: "15-04", nome: "PULSO ESPARSO", song: 4, prioridade: 2, rate: "1/16",
      passos: ". F2 . F2 | . F2 . F2 | . F2 . Eb2 | . F2 . F2",
      patch: *baixo_seco}
-  - {preset: "16-04", nome: "LINHA 7", song: 4, prioridade: 1, rate: "1/16",
-     passos: "C3 . Eb3 C3 . G2 Bb2",
-     patch: {<<: *baixo_seco, filtro: "-24 dB, CUTOFF 11h, RES 12h, EG AMT 13h"},
-     obs: "7 steps contra os 16 da TR: a linha anda sozinha (Dó menor)."}
-  - {preset: "15-04", nome: "LINHA 5", song: 4, prioridade: 2, rate: "1/16",
-     passos: "C3 . G2 . Eb3",
-     patch: *baixo_seco}
+  # song 5 — techno hipnótico: sequência 16 avos com glide
   - {preset: "16-05", nome: "SEQ GLIDE", song: 5, prioridade: 1, rate: "1/16",
      passos: "F2 F3 Ab2 F2 | C3 F2 Eb3 F2 | F2 F3 Ab2 F2 | Db3 F2 C3 Ab2",
      patch: {<<: *acid, filtro: "-24 dB, CUTOFF 10h, RES 14h, EG AMT 13h, MULTIDRIVE 10h",
@@ -666,54 +830,189 @@ sub37:
   - {preset: "15-05", nome: "SEQ GLIDE 32", song: 5, prioridade: 2, rate: "1/16",
      passos: "F2 F3 Ab2 F2 | C3 F2 Eb3 F2 | F2 F3 Ab2 F2 | Db3 F2 C3 Ab2 | F2 F3 Ab2 F2 | C3 F2 Eb3 F2 | Bb2 F3 Ab2 F2 | C3 ~ Eb3 F3",
      patch: {<<: *acid, glide: "ON, sempre, RATE 8h"}}
-  - {preset: "16-06", nome: "DRONE PULSO 8", song: 6, prioridade: 1, rate: "1/8",
-     passos: "F2 F2 F2 F2 | F2 F2 Eb2 F2",
-     patch: {<<: *baixo_seco, env_amp: "A 0, D 13h, S 13h, R 14h (a cauda vira drone)",
-             lfo: "LFO1 TRI lento -> CUTOFF, AMOUNT 10h"}}
-  - {preset: "16-07", nome: "BAIXO DIST CONTRA", song: 7, prioridade: 1, rate: "1/16",
+  # song 6 — darksynth half-time, Fá menor: 16 avos distorcido (Fm Db Eb C)
+  - {preset: "16-06", nome: "DARK 16 DIST", song: 6, prioridade: 1, rate: "1/16",
+     passos: "F2 F2 F3 F2 F2 F2 Eb3 F2 F2 F2 F3 F2 F2 F2 C3 F2 | Db2 Db2 Db3 Db2 Db2 Db2 C3 Db2 Db2 Db2 Db3 Db2 Db2 Db2 Ab2 Db2 | Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Db3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Bb2 Eb2 | C2 C2 C3 C2 C2 C2 Bb2 C2 C2 C2 C3 C2 E2 E2 G2 C3",
+     patch: *dist16,
+     obs: "64 passos, 4 compassos, sem rest nem tie. A bateria em meio tempo, o baixo em 16 avos."}
+  - {preset: "15-06", nome: "DARK PULSO", song: 6, prioridade: 2, rate: "1/16",
+     passos: "F2 . F2 F3 | . F2 Ab2 . | F2 . F2 F3 | . C3 Bb2 Ab2",
+     patch: *dist16}
+  # song 7 — chillsynth, Lá menor: baixo melódico simples
+  - {preset: "16-07", nome: "CHILLSYNTH MELÓDICO", song: 7, prioridade: 1, rate: "1/8",
+     passos: "A2 ~ A2 C3 E3 ~ C3 A2 | F2 ~ F2 A2 C3 ~ A2 F2 | C3 ~ C3 E3 G3 ~ E3 C3 | G2 ~ G2 B2 D3 ~ B2 G2",
+     patch: {<<: *baixo_redondo, env_amp: "A 9h (mais rápido que o chill), D 13h, S 14h, R 11h"}}
+  - {preset: "15-07", nome: "CHILLSYNTH SIMPLES", song: 7, prioridade: 2, rate: "1/8",
+     passos: "A2 ~ ~ ~ A2 ~ G2 ~ | F2 ~ ~ ~ F2 ~ E2 ~",
+     patch: *baixo_redondo}
+  # song 8 — outrun, Fá menor: oitavas em 16 avos, rolante (Fm Db Eb C)
+  - {preset: "16-08", nome: "OUTRUN OITAVAS 16", song: 8, prioridade: 1, rate: "1/16",
+     passos: "F2 F3 F2 F3 F2 F3 F2 F3 F2 F3 F2 F3 F2 F3 F2 F3 | Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 | Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 | C2 C3 C2 C3 C2 C3 C2 C3 C2 C3 C2 C3 C2 C3 C2 C3",
+     patch: *oitavas,
+     obs: "64 passos sem rest nem tie."}
+  - {preset: "15-08", nome: "OUTRUN PULSO 16", song: 8, prioridade: 2, rate: "1/16",
+     passos: "F2 F2 F2 F3 F2 F2 F2 F3 F2 F2 F2 F3 F2 F2 F2 F3 | Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3 | Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3 | C2 C2 C2 C3 C2 C2 C2 C3 C2 C2 C2 C3 C2 C2 C2 C3",
+     patch: *oitavas}
+  # song 9 — techno pesado: baixo distorcido no contratempo
+  - {preset: "16-09", nome: "BAIXO DIST CONTRA", song: 9, prioridade: 1, rate: "1/16",
      passos: ". . F2 . | . . F2 . | . . F2 . | . . F2 .",
      patch: {<<: *baixo_seco, filtro: "-24 dB, CUTOFF 11h, RES 10h, EG AMT 13h, MULTIDRIVE 15h"},
      obs: "O side chain do EXT IN (fonte BD, fundo) faz o baixo respirar."}
-  - {preset: "15-07", nome: "BAIXO DIST 2", song: 7, prioridade: 2, rate: "1/16",
+  - {preset: "15-09", nome: "BAIXO DIST 2", song: 9, prioridade: 2, rate: "1/16",
      passos: ". . F2 F2 | . . F2 . | . . F2 F2 | . . Eb2 .",
      patch: {<<: *baixo_seco, filtro: "-24 dB, CUTOFF 11h, RES 10h, EG AMT 13h, MULTIDRIVE 15h"}}
-  - {preset: "16-08", nome: "ROLANTE 3/TEMPO", song: 8, prioridade: 1, rate: "1/16",
+  # song 10 — pico com trance: baixo rolante 3 notas por tempo
+  - {preset: "16-10", nome: "ROLANTE 3/TEMPO", song: 10, prioridade: 1, rate: "1/16",
      passos: ". F2 F2 F2 | . F2 F2 F2 | . F2 F2 F2 | . Ab2 F2 Eb2",
      patch: *baixo_seco}
-  - {preset: "15-08", nome: "LEAD GATE GLIDE", song: 8, prioridade: 2, rate: "1/16",
+  - {preset: "15-10", nome: "LEAD GATE GLIDE", song: 10, prioridade: 2, rate: "1/16",
      passos: "C4 ~ . Eb4 | ~ . F4 . | Ab4 ~ G4 ~ | F4 . Eb4 . | C4 ~ . Eb4 | ~ . F4 . | G4 ~ Ab4 ~ | Bb4 ~ C5 .",
      patch: {osc1: "SAW, 8'", osc2: "SAW, 4', detune leve", mixer: "OSC1 12h, OSC2 11h",
              filtro: "-12 dB, CUTOFF 12h, RES 11h, EG AMT 12h", env_filtro: "A 0, D 12h, S 12h, R 10h",
              env_amp: "A 0, D 12h, S 15h, R 10h", glide: "ON, LEGATO, RATE 10h"},
      obs: "O gate vem dos rests; o glide, dos ties entre notas diferentes (conferir de ouvido)."}
-  - {preset: "16-09", nome: "ACID 1", song: 9, prioridade: 1, rate: "1/16",
+  # song 11 — acid escuro: TIE + GLIDE
+  - {preset: "16-11", nome: "ACID 1", song: 11, prioridade: 1, rate: "1/16",
      passos: "F2 F2 ~ F3 | . Ab2 F2 ~ | Eb3 . F2 C3 | F2 ~ Db3 F2",
      patch: *acid}
-  - {preset: "15-09", nome: "ACID 2", song: 9, prioridade: 2, rate: "1/16",
+  - {preset: "15-11", nome: "ACID 2", song: 11, prioridade: 2, rate: "1/16",
      passos: "F2 . F3 ~ | Eb3 F2 . Ab2 | ~ F2 C3 . | F2 Db3 ~ C3",
      patch: *acid}
-  - {preset: "16-10", nome: "SERRILHADO", song: 10, prioridade: 1, rate: "1/32",
-     passos: ". . F2 . F2 . F2 . | . . F2 . F2 F2 F2 . | . . F2 . F2 . F2 F2 | . . Eb2 . F2 F2 F2 .",
-     patch: {<<: *baixo_seco, osc1: "SAW, 16'", osc2: "SAW, 16', detune 12h30",
-             filtro: "-24 dB, CUTOFF 11h, RES 11h, EG AMT 14h, MULTIDRIVE 14h"},
-     obs: "rate 1/32: cada semicolcheia = 2 steps; 'F2 F2' = o ratchet, 'F2 .' = nota curta."}
-  - {preset: "15-10", nome: "SERRILHADO 2", song: 10, prioridade: 2, rate: "1/32",
-     passos: ". . F2 . F2 F2 F2 . | . . F2 . F2 . Ab2 . | . . F2 F2 F2 . F2 . | . . C3 . F2 F2 Eb2 .",
-     patch: {<<: *baixo_seco, osc1: "SAW, 16'", filtro: "-24 dB, CUTOFF 11h, RES 11h, EG AMT 14h, MULTIDRIVE 14h"}}
-  - {preset: "16-11", nome: "ARPEJO 64", song: 11, prioridade: 1, rate: "1/16",
-     passos: "F3 Ab3 C4 Eb4 G4 Eb4 C4 Ab3 F3 Ab3 C4 Eb4 G4 Eb4 C4 Ab3 | Db3 F3 Ab3 C4 Eb4 C4 Ab3 F3 Db3 F3 Ab3 C4 Eb4 C4 Ab3 F3 | Eb3 G3 Bb3 Db4 F4 Db4 Bb3 G3 Eb3 G3 Bb3 Db4 F4 Db4 Bb3 G3 | C3 Eb3 G3 Bb3 C4 Bb3 G3 Eb3 C3 Eb3 G3 Bb3 C4 Bb3 G3 Eb3",
-     patch: {osc1: "SAW, 8'", osc2: "SQUARE, 8', detune leve", mixer: "OSC1 12h, OSC2 11h, SUB 9h",
-             filtro: "-24 dB, CUTOFF 11h, RES 12h, EG AMT 12h", env_filtro: "A 0, D 11h, S 10h, R 10h",
-             env_amp: "A 0, D 12h, S 13h, R 11h", glide: "ON, sempre, RATE 7h (só um toque)"},
-     obs: "Fm9 -> Db -> Eb7 -> Cm7, 4 compassos, sem rest nem tie: entra de uma vez."}
-  - {preset: "16-12", nome: "DUB DESCIDA", song: 12, prioridade: 1, rate: "1/16",
-     passos: ". . C4 ~ | . . . . | . . Bb3 . | . . . . | . . Ab3 ~ | . . . . | . . G3 . | . . F3 ~",
-     patch: *dub_acorde}
-  - {preset: "15-12", nome: "DUB ESPAÇO", song: 12, prioridade: 2, rate: "1/16",
-     passos: ". . . . | . . C4 ~ | ~ . . . | . . . . | . . . . | . . Ab3 ~ | ~ . . . | . . . .",
-     patch: *dub_acorde}
+  # song 12 — chillwave de fechamento (irmã): outro baixo redondo
+  - {preset: "16-12", nome: "CHILL REDONDO FIM", song: 12, prioridade: 1, rate: "1/4",
+     passos: "D2 ~ F2 ~ | G2 ~ ~ ~ | Bb2 ~ A2 ~ | D2 ~ ~ ~",
+     patch: {<<: *baixo_redondo, filtro: "-24 dB, CUTOFF 9h, RES 8h, EG AMT 10h (mais escuro)"}}
+  # song 13 — segurança
   - {preset: "16-13", nome: "DRONE LONGO", song: 13, prioridade: 1, rate: "1/4",
      passos: "F2 ~ ~ ~ ~ ~ ~ ~",
      patch: {<<: *baixo_seco, env_amp: "A 13h, D 15h, S 17h, R 15h",
              lfo: "LFO1 TRI muito lento -> CUTOFF, AMOUNT 11h"},
      obs: "Alternativa sem sequência: segurar Fá com o LATCH do arpejador."}
+
+# ── O GM-800 (tocado ao vivo) ─────────────────────────────────────────────────
+# Este projeto NÃO tem nada do GM-800 (nem SysEx, nem editor): as cenas são
+# montadas À MÃO pela ficha (`python3 show.py gm800`). Os números dos tones são
+# os sugeridos da Sound List oficial — o PDF dela não está em manuals/:
+# CONFERIR cada número no GM-800 antes de salvar a cena.
+# Padrão de toda cena: parte 1 = pad, parte 2 = lead (CTL1 liga/desliga),
+# CTL2 = HOLD do pad ou liga/desliga o delay, EV-5 no EXP = volume.
+gm800:
+  geral:
+    midi: "TR-1000 MIDI OUT 2 → GM-800 MIDI IN. Sync Clock = MIDI(AUTO): os delays com sync seguem o BPM da TR."
+    pc: "O GM-800 NÃO pode trocar de cena pelo PC que a TR manda (Pattern Ch. 10, Kit Ch. 1): Rx Program Change OFF, ou o canal dele no 16."
+    backup: "Antes de mexer: backup do GM-800 no pendrive. As cenas do show num bloco livre (anote o número aqui)."
+    nivel: "OUTPUT LEVEL do GM-800 com o pad uns 6 dB abaixo do Sub 37; o balanço fino é o Mono2 Level da TR (bloco das 15h15)."
+    exp: "EV-5 no EXP, função VOLUME (todas as partes). É o fader ao vivo do GM-800."
+  cenas:
+    - id: G01
+      nome: "SHOW01 CHILL"
+      songs: [1]
+      tom: "Ré menor"
+      acordes: "Dm · Bb · F · A (o mesmo ciclo do 16-01)"
+      partes:
+        - {papel: pad, tone: 1001, nome: "JUNO Str", alt: "995 Warm Pad"}
+        - {papel: lead, tone: 977, nome: "Delayed Lead"}
+      ctl2: "HOLD do pad"
+      reverb: "HALL longo, mix 35%"
+      delay: "1/8 pontuada, sync, FB 35% (no lead)"
+    - id: G02
+      nome: "SHOW02 NOITE"
+      songs: [2]
+      tom: "Lá menor"
+      acordes: "Am · F · C · G"
+      partes:
+        - {papel: pad, tone: 998, nome: "JP8 Strings 1"}
+        - {papel: lead, tone: 936, nome: "Jupiter Lead 1"}
+      ctl2: "HOLD das cordas"
+      reverb: "HALL, mix 30%"
+      delay: "1/8 pontuada, sync, FB 30%"
+    - id: G03
+      nome: "SHOW03 DUB PAD"
+      songs: [3]
+      tom: "Fá menor"
+      acordes: "Fm (segurar) — é a ponte de entrada do dub"
+      partes:
+        - {papel: pad, tone: 262, nome: "PWM Warm Pad"}
+      ctl2: "HOLD do pad (segura a troca de kit)"
+      reverb: "HALL longo, mix 40%"
+      delay: "1/4, sync, FB 45% (dub)"
+      obs: "Só na ponte de entrada do song 3; depois some pelo EV-5."
+    - id: G05
+      nome: "SHOW05 GLASS"
+      songs: [5]
+      tom: "Fá menor"
+      acordes: "Fm · Db (notas longas, textura)"
+      partes:
+        - {papel: pad, tone: 1037, nome: "Bowed Glass"}
+      ctl2: "liga/desliga o delay"
+      reverb: "PLATE, mix 30%"
+      delay: "1/8 pontuada, sync, FB 40%"
+      obs: "Opcional: textura baixa por cima do techno hipnótico."
+    - id: G06
+      nome: "SHOW06 DARK"
+      songs: [6]
+      tom: "Fá menor"
+      acordes: "Fm · Db · Eb · C (o ciclo do 16-06)"
+      partes:
+        - {papel: pad, tone: 247, nome: "80s Syn Brass 1"}
+        - {papel: lead, tone: 241, nome: "Hoover Hard Lead"}
+      ctl2: "liga/desliga o delay"
+      reverb: "ROOM grande, mix 25%"
+      delay: "1/8, sync, FB 25%"
+    - id: G07
+      nome: "SHOW07 CHILLSYN"
+      songs: [7]
+      tom: "Lá menor"
+      acordes: "Am · F · C · G (o ciclo do 16-07)"
+      partes:
+        - {papel: pad, tone: 269, nome: "D-50 Heaven Pad"}
+        - {papel: lead, tone: 190, nome: "GR-300 Saw Lead"}
+      ctl2: "HOLD do pad"
+      reverb: "HALL, mix 35%"
+      delay: "1/8 pontuada, sync, FB 35%"
+    - id: G08
+      nome: "SHOW08 OUTRUN"
+      songs: [8]
+      tom: "Fá menor"
+      acordes: "Fm · Db · Eb · C (o ciclo do 16-08)"
+      partes:
+        - {papel: pad, tone: 305, nome: "Juno Saw Poly"}
+        - {papel: lead, tone: 188, nome: "Classic Saw Lead"}
+      ctl2: "liga/desliga o delay"
+      reverb: "HALL, mix 25%"
+      delay: "1/8 pontuada, sync, FB 30%"
+      obs: "O pad desta cena é a ponte para o song 9 (troca de kit): sai pelo EV-5 depois do START."
+    - id: G10
+      nome: "SHOW10 TRANCE"
+      songs: [10]
+      tom: "Fá menor"
+      acordes: "Fm · Db · Eb · Cm (stabs no contratempo ou acordes longos)"
+      partes:
+        - {papel: pad, tone: 1024, nome: "Trance Saws"}
+      ctl2: "liga/desliga o delay"
+      reverb: "HALL, mix 25%"
+      delay: "1/8 pontuada, sync, FB 35%"
+      obs: "O momento de fusão synthwave × techno."
+    - id: G12
+      nome: "SHOW12 FECHA"
+      songs: [12]
+      tom: "Ré menor"
+      acordes: "Dm · Gm · Bb · A (o ciclo do 16-12)"
+      partes:
+        - {papel: pad, tone: 1005, nome: "Voyager"}
+        - {papel: lead, tone: 965, nome: "Solo Vox", alt: "977 Delayed Lead"}
+      ctl2: "HOLD do pad"
+      reverb: "HALL longo, mix 40%"
+      delay: "1/4, sync, FB 35%"
+      obs: "Entra por cima do fim do song 11, para a ponte de pad."
+    - id: G13
+      nome: "SHOW13 SEGURA"
+      songs: [13]
+      tom: "Fá menor"
+      acordes: "livre (Fm)"
+      partes:
+        - {papel: pad, tone: 995, nome: "Warm Pad"}
+      ctl2: "HOLD do pad"
+      reverb: "HALL longo, mix 45%"
+      delay: "1/4, sync, FB 40%"
+      obs: "A cena de segurança: pad livre por cima do dub ambiente."

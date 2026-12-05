@@ -3,6 +3,11 @@
 Esta auditoria responde à Tarefa 0 do `PROMPT-SHOW-TECHNO.md` com o que está nos arquivos
 deste projeto. Os números de seção são da `REFERENCIA.md`. Feita **offline**, sem hardware.
 
+**Revisão de 05/12, à tarde:** o show passou a ser TR-1000 + Sub 37 + **GM-800**, meio
+techno e meio synthwave. Os dois synths entram no EXT IN em Mono. Os níveis L0–L4, o
+checksum e a decisão A não mudam. O que entrou foi a seção 5 (o GM-800) e a seção 6 (o que
+o synthwave pede e a serial não faz).
+
 ## 1. Origem: não existe mapeamento SysEx
 
 A premissa do prompt tem um erro: **este projeto não tem, nem nunca teve, um mapa SysEx
@@ -71,7 +76,7 @@ REFERENCIA 3.1). É o teste **T1.5** do domingo.
 
 Como **L1 está comprovado**, a bateria vai pela serial:
 
-- **Hoje:** os 12 patterns entram no formato da aba Ritmos
+- **Hoje:** os 12 patterns (T1–T6, S1–S5 e a irmã S1b) entram no formato da aba Ritmos
   (`set/gerado/ritmos_show.json`, gerado do `set/show.yaml`).
 - **Domingo:** o Luan aperta o **▶ Play** do TR-1000 Controller, um pattern por vez, e
   grava com o **WRITE do painel**.
@@ -86,7 +91,7 @@ escrita nunca testado, e o projeto tem **um dono só da serial** (REFERENCIA 7.8
 | confirma por RQ1 | o `03` de cada escrita + a releitura do pattern a cada 0,5 s, que a tela mostra |
 | para no primeiro erro | `_escrever_diario`: para na primeira recusada, sem repetir |
 | backup antes | a **foto da sessão** antes de escrever; o **Restaurar** devolve |
-| validação de endereço | toda escrita passa pelo portão (`conexao_serial.conferir_pacote`); o `show.py escritas` passa as 2401 no portão hoje, offline: nenhuma recusada |
+| validação de endereço | toda escrita passa pelo portão (`conexao_serial.conferir_pacote`); o `show.py escritas` passa as 2420 no portão hoje, offline: nenhuma recusada |
 
 **Fallback B (as grades):** `set/saida/grades.html` / `.md`, uma página por pattern, com a
 lista de steps no jeito do TR-REC. Ficam prontas para o caso de a serial falhar no T1.
@@ -97,7 +102,43 @@ lista de steps no jeito do TR-REC. Ficam prontas para o caso de a serial falhar 
 | `gen_tr1000_syx` | `python3 show.py escritas`: o log de cada pacote, conferido no portão. Sem `.syx`, pelo item 1 |
 | `send_tr1000` | aba **Ritmos → SHOW → ▶ Play** no Controller |
 | `sub37_step_entry` | `python3 show.py sub37 --preset 16-01` |
+| `gen_gm800_scenes` | `python3 show.py gm800`: a ficha das cenas (seção 5) |
 | `gen_show_sheet` | `python3 show.py folha` |
 | (backup do Sub 37) | `python3 show.py sub37-dump` / `sub37-restaurar` |
 
 Todos aceitam `--dry-run`.
+
+## 5. GM-800: as cenas não se montam por software aqui
+
+**O projeto não tem nada do GM-800:** nem SysEx, nem captura, nem editor. Um `grep` por
+"GM-800"/"GM800" no código só acha o `show.yaml` e o `show.py`. Por isso:
+
+- **As cenas são montadas à mão**, pela ficha `set/saida/gm800.html` / `.md` (`python3 show.py
+  gm800`). São 10 cenas, uma página cada:
+  - parte 1 = pad, parte 2 = lead;
+  - CTL1 liga/desliga a parte 2, CTL2 = HOLD do pad ou o delay, EV-5 = volume;
+  - reverb, delay e os acordes da song.
+- **O BOSS Tone Studio** do GM-800, se estiver instalado no Mac, pode encurtar a montagem.
+  **Não verificado:** nada no projeto diz que ele existe ou o que ele faz.
+- **Os números dos tones** são os que o prompt sugere, da Sound List oficial. O PDF não está
+  em `manuals/`, então **nenhum número foi conferido**. A ficha tem uma coluna "conferido"
+  para marcar na tela do GM-800.
+- **O Program Change:** a TR manda PC no Pattern Ch. 10 (pattern) e no Kit Ch. 1 (kit,
+  REFERENCIA 7.10), e o MIDI OUT 2 leva isso ao GM-800. O GM-800 fica com o **Rx Program
+  Change OFF**, ou com o canal dele no 16. O nome exato do menu não foi conferido.
+
+## 6. O que o synthwave pede e a serial não faz (conferido no manual, RM)
+
+| pedido | o que há | como fica |
+|---|---|---|
+| swing | Shuffle por pattern (PTN SETTING, p.26), por track (p.19) e no master (TEMPO, p.18) | **não é gravável** (`biblioteca.py`): `shuffle:` no `show.yaml` vira um passo de painel antes do WRITE |
+| caixa gated + clap no layer B | não há reverb "gated"; existe o INST **"Snare & Syn.Clap"** (caixa no layer A, clap no B) | troca de INST do SD no kit 057 (prioridade 1); RVB send alto (o Play escreve) + REVERB TIME curto e AMP DECAY curto no painel |
+| lo-fi (BIT RDCT) | o BIT RDCT só existe num GEN de **sample** (p.65) | só pega se o INST escolhido for de sample; senão, um MFX de lo-fi (não verificado) |
+| LinnDrum | não está na GEN/INST List | 707 (kit 057 "707 Kit 1") e os INSTs 808/909 |
+| EXT IN em 2× mono | Ext In Mode = Mono, Mono1 Level, Mono2 Level (p.49, SOUND) | o mute do Sub 37 com o GM-800 tocando é o Mono1 Level = 0. O menu exato (SYSTEM ou PROJECT) fica para conferir |
+| MIDI para o GM-800 | MIDI Out 2 = MIDI / DIN SYNC / THRU (p.47) | MIDI Out 2 = MIDI; o clock vai junto |
+
+**A troca de kit e o GM-800:** a troca de kit corta todas as fontes (p.16). Agora o pad do
+GM-800 também passa pela TR. Por isso as 4 trocas do set caem numa **ponte de pad** (o
+stop entre BPMs), e o `show.py` recusa uma troca de kit em outra transição. Se o corte pegar
+o EXT IN (teste T5), a ponte tem um buraco na troca.

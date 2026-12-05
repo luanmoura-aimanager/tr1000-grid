@@ -85,8 +85,10 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
   Play**: nenhuma escrita nova na serial. O `last_trk` (LAST por track) usa os índices do
   cabeçalho que a regra já aceita. O `show.py` não abre a serial; ele só manda bytes ao
   **Sub 37** (`sub37`: notas em step record; `sub37-restaurar --sim`: o backup dele), e só
-  com o Luan rodando. Mudou o `show.yaml`? Rode `python3 show.py tudo`: o `TesteShow`
-  confere que os gerados estão em dia.
+  com o Luan rodando. **O GM-800 não recebe nada do `show.py`:** as cenas são uma ficha
+  para montar à mão. O `shuffle:` dos patterns é de painel, porque não é gravável. Mudou o
+  `show.yaml`? Rode `python3 show.py tudo`: o `TesteShow` confere que os gerados estão em
+  dia.
 - **A aba Guia** (`abas/guia.mjs` + `guia_textos.mjs`) é só simulação dos Launchpads: não
   escreve nem lê a máquina, não importa o `rede.mjs` (`TesteGuia`). Os textos dela ficam em
   `{pt, en}` no `guia_textos.mjs`, fora do dicionário do `i18n.mjs`.

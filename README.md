@@ -76,8 +76,9 @@ No Safari, abra `http://127.0.0.1:8734/` e use **Arquivo › Adicionar ao Dock**
   - **chuva / ambiente:** solta só a serial; os Launchpads fazem ondas, e um toque solta
     mais uma. As ondas são as do TR-8S Controller.
 - **Roteiros de teste:** `ROTEIRO-F3.md` (passou em 12/10), `ROTEIRO-F4.md` e `ROTEIRO-F5.md`.
-- **O show de 06/12/2026:** `set/show.yaml` (a fonte) → `python3 show.py tudo` (grades,
-  folha, presets do Sub 37, o estilo SHOW da aba Ritmos). O roteiro do dia é o
+- **O show de 06/12/2026** (TR-1000 + Sub 37 + GM-800, techno e synthwave): `set/show.yaml`
+  (a fonte) → `python3 show.py tudo` (grades, folha, presets do Sub 37, a ficha das cenas
+  do GM-800, o estilo SHOW da aba Ritmos). O roteiro do dia é o
   `DOMINGO.md`; a auditoria, o `set/AUDITORIA.md`.
 - **Atualização:** o hook `post-merge` (ligado pelo `instalar_hooks.py`) atualiza sozinho a
   cópia que o LaunchAgent roda, sempre que a `main` recebe um merge ou um pull. Se mudou

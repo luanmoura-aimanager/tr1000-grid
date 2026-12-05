@@ -1,8 +1,43 @@
-# Show TR-1000 + Sub 37 — os presets do Sub 37
+# Show TR-1000 + Sub 37 + GM-800 — os presets do Sub 37
 
-Gerado de `set/show.yaml`. Banco 16 = prioridade 1 (song n → preset 16-n); banco 15 = os alternativos (prioridade 2). Notas com C4 = 60 = Dó central. Patch = ponto de partida, ajustar de ouvido. Entrada: `python3 show.py sub37 --preset 16-01` (DOMINGO.md, bloco 14:00).
+Gerado de `set/show.yaml`. Banco 16 = prioridade 1 (song n → preset 16-n); banco 15 = os alternativos (prioridade 2). Notas com C4 = 60 = Dó central. Patch = ponto de partida, ajustar de ouvido. Entrada: `python3 show.py sub37 --preset 16-01` (DOMINGO.md, bloco das 13h30).
 
-## 16-01 · DUB CORDA 1 (song 1, prioridade 1)
+## 16-01 · CHILL REDONDO 1 (song 1, prioridade 1)
+
+rate 1/4 · 16 passos · 0 rest(s) · 10 tie(s)
+
+```
+  1: D2  ~   ~   A2  Bb2 ~   ~   ~   F2  ~   ~   C3  A2  ~   ~   ~  
+```
+
+- **osc1**: TRIANGLE (WAVE 9h), 16'
+- **osc2**: SQUARE, 16', baixo no mixer
+- **mixer**: OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0
+- **filtro**: -24 dB, CUTOFF 9h30, RES 8h, EG AMT 11h, KB AMT 12h
+- **env_filtro**: A 11h, D 13h, S 12h, R 12h
+- **env_amp**: A 11h (ataque lento), D 14h, S 15h, R 12h
+- **glide**: ON, LEGATO, RATE 10h (os ties deslizam)
+- *rate 1/4: 4 passos por compasso, 4 compassos. Os ties pedem o LATCH/TIE.*
+
+## 16-02 · OITAVAS 8 (song 2, prioridade 1)
+
+rate 1/8 · 32 passos · 0 rest(s) · 0 tie(s)
+
+```
+  1: A2  A3  A2  A3  A2  A3  A2  A3  F2  F3  F2  F3  F2  F3  F2  F3 
+ 17: C3  C4  C3  C4  C3  C4  C3  C4  G2  G3  G2  G3  G2  G3  G2  G3 
+```
+
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune leve
+- **mixer**: OSC1 13h, OSC2 12h, SUB OSC 10h
+- **filtro**: -24 dB, CUTOFF 11h, RES 10h, EG AMT 13h
+- **env_filtro**: A 0, D 10h, S 9h, R 9h
+- **env_amp**: A 0, D 11h, S 12h, R 9h
+- **glide**: OFF
+- *Sem rest nem tie: entra de uma vez.*
+
+## 16-03 · DUB CORDA 1 (song 3, prioridade 1)
 
 rate 1/16 · 32 passos · 26 rest(s) · 2 tie(s)
 
@@ -20,24 +55,7 @@ rate 1/16 · 32 passos · 26 rest(s) · 2 tie(s)
 - **glide**: OFF
 - *No lugar do DUO MODE: um oscilador a +3 semitons dá as duas notas com o seq mono.*
 
-## 16-02 · DUB QUINTA + SUB (song 2, prioridade 1)
-
-rate 1/16 · 32 passos · 25 rest(s) · 2 tie(s)
-
-```
-  1: .   .   F3  ~   .   .   .   .   .   .   F3  .   .   .   Eb3 .  
- 17: .   .   F3  ~   .   .   .   .   .   .   Ab3 .   .   .   .   .  
-```
-
-- **osc1**: SAW, 8'
-- **osc2**: SAW, 8', FREQ +7 semitons (quinta)
-- **mixer**: OSC1 10h, OSC2 9h, SUB OSC 13h (o baixo de 1 nota)
-- **filtro**: -24 dB, CUTOFF 10h, RES 9h, EG AMT 13h, KB AMT 12h
-- **env_filtro**: A 0, D 11h, S 0, R 10h
-- **env_amp**: A 0, D 11h, S 0, R 11h (curto: o delay do EXT IN faz o resto)
-- **glide**: OFF
-
-## 16-03 · BAIXO ROLANTE (song 3, prioridade 1)
+## 16-04 · BAIXO ROLANTE (song 4, prioridade 1)
 
 rate 1/16 · 16 passos · 6 rest(s) · 0 tie(s)
 
@@ -52,23 +70,6 @@ rate 1/16 · 16 passos · 6 rest(s) · 0 tie(s)
 - **env_filtro**: A 0, D 10h, S 9h, R 9h
 - **env_amp**: A 0, D 12h, S 13h, R 9h
 - **glide**: OFF
-
-## 16-04 · LINHA 7 (song 4, prioridade 1)
-
-rate 1/16 · 7 passos · 2 rest(s) · 0 tie(s)
-
-```
-  1: C3  .   Eb3 C3  .   G2  Bb2
-```
-
-- **osc1**: SQUARE->SAW (12h), 16'
-- **osc2**: SAW, 16', FREQ 0 (detune leve)
-- **mixer**: OSC1 13h, OSC2 11h, SUB OSC 12h
-- **filtro**: -24 dB, CUTOFF 11h, RES 12h, EG AMT 13h
-- **env_filtro**: A 0, D 10h, S 9h, R 9h
-- **env_amp**: A 0, D 12h, S 13h, R 9h
-- **glide**: OFF
-- *7 steps contra os 16 da TR: a linha anda sozinha (Dó menor).*
 
 ## 16-05 · SEQ GLIDE (song 5, prioridade 1)
 
@@ -87,24 +88,64 @@ rate 1/16 · 16 passos · 0 rest(s) · 0 tie(s)
 - **glide**: ON, sempre (não só legato), RATE 8h
 - *Glide em todas as notas: GLIDE ON fora do LEGATO.*
 
-## 16-06 · DRONE PULSO 8 (song 6, prioridade 1)
+## 16-06 · DARK 16 DIST (song 6, prioridade 1)
 
-rate 1/8 · 8 passos · 0 rest(s) · 0 tie(s)
+rate 1/16 · 64 passos · 0 rest(s) · 0 tie(s)
 
 ```
-  1: F2  F2  F2  F2  F2  F2  Eb2 F2 
+  1: F2  F2  F3  F2  F2  F2  Eb3 F2  F2  F2  F3  F2  F2  F2  C3  F2 
+ 17: Db2 Db2 Db3 Db2 Db2 Db2 C3  Db2 Db2 Db2 Db3 Db2 Db2 Db2 Ab2 Db2
+ 33: Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Db3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Bb2 Eb2
+ 49: C2  C2  C3  C2  C2  C2  Bb2 C2  C2  C2  C3  C2  E2  E2  G2  C3 
 ```
 
-- **osc1**: SQUARE->SAW (12h), 16'
-- **osc2**: SAW, 16', FREQ 0 (detune leve)
-- **mixer**: OSC1 13h, OSC2 11h, SUB OSC 12h
-- **filtro**: -24 dB, CUTOFF 10h, RES 10h, EG AMT 14h, MULTIDRIVE 10h
-- **env_filtro**: A 0, D 10h, S 9h, R 9h
-- **env_amp**: A 0, D 13h, S 13h, R 14h (a cauda vira drone)
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune 12h30
+- **mixer**: OSC1 15h, OSC2 14h, SUB OSC 12h, NOISE 9h
+- **filtro**: -24 dB, CUTOFF 11h, RES 11h, EG AMT 13h, MULTIDRIVE 15h
+- **env_filtro**: A 0, D 10h, S 10h, R 9h
+- **env_amp**: A 0, D 12h, S 14h, R 9h
 - **glide**: OFF
-- **lfo**: LFO1 TRI lento -> CUTOFF, AMOUNT 10h
+- *64 passos, 4 compassos, sem rest nem tie. A bateria em meio tempo, o baixo em 16 avos.*
 
-## 16-07 · BAIXO DIST CONTRA (song 7, prioridade 1)
+## 16-07 · CHILLSYNTH MELÓDICO (song 7, prioridade 1)
+
+rate 1/8 · 32 passos · 0 rest(s) · 8 tie(s)
+
+```
+  1: A2  ~   A2  C3  E3  ~   C3  A2  F2  ~   F2  A2  C3  ~   A2  F2 
+ 17: C3  ~   C3  E3  G3  ~   E3  C3  G2  ~   G2  B2  D3  ~   B2  G2 
+```
+
+- **osc1**: TRIANGLE (WAVE 9h), 16'
+- **osc2**: SQUARE, 16', baixo no mixer
+- **mixer**: OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0
+- **filtro**: -24 dB, CUTOFF 9h30, RES 8h, EG AMT 11h, KB AMT 12h
+- **env_filtro**: A 11h, D 13h, S 12h, R 12h
+- **env_amp**: A 9h (mais rápido que o chill), D 13h, S 14h, R 11h
+- **glide**: ON, LEGATO, RATE 10h (os ties deslizam)
+
+## 16-08 · OUTRUN OITAVAS 16 (song 8, prioridade 1)
+
+rate 1/16 · 64 passos · 0 rest(s) · 0 tie(s)
+
+```
+  1: F2  F3  F2  F3  F2  F3  F2  F3  F2  F3  F2  F3  F2  F3  F2  F3 
+ 17: Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3 Db2 Db3
+ 33: Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3 Eb2 Eb3
+ 49: C2  C3  C2  C3  C2  C3  C2  C3  C2  C3  C2  C3  C2  C3  C2  C3 
+```
+
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune leve
+- **mixer**: OSC1 13h, OSC2 12h, SUB OSC 10h
+- **filtro**: -24 dB, CUTOFF 11h, RES 10h, EG AMT 13h
+- **env_filtro**: A 0, D 10h, S 9h, R 9h
+- **env_amp**: A 0, D 11h, S 12h, R 9h
+- **glide**: OFF
+- *64 passos sem rest nem tie.*
+
+## 16-09 · BAIXO DIST CONTRA (song 9, prioridade 1)
 
 rate 1/16 · 16 passos · 12 rest(s) · 0 tie(s)
 
@@ -121,7 +162,7 @@ rate 1/16 · 16 passos · 12 rest(s) · 0 tie(s)
 - **glide**: OFF
 - *O side chain do EXT IN (fonte BD, fundo) faz o baixo respirar.*
 
-## 16-08 · ROLANTE 3/TEMPO (song 8, prioridade 1)
+## 16-10 · ROLANTE 3/TEMPO (song 10, prioridade 1)
 
 rate 1/16 · 16 passos · 4 rest(s) · 0 tie(s)
 
@@ -137,7 +178,7 @@ rate 1/16 · 16 passos · 4 rest(s) · 0 tie(s)
 - **env_amp**: A 0, D 12h, S 13h, R 9h
 - **glide**: OFF
 
-## 16-09 · ACID 1 (song 9, prioridade 1)
+## 16-11 · ACID 1 (song 11, prioridade 1)
 
 rate 1/16 · 16 passos · 2 rest(s) · 3 tie(s)
 
@@ -153,60 +194,21 @@ rate 1/16 · 16 passos · 2 rest(s) · 3 tie(s)
 - **env_amp**: A 0, D 13h, S 14h, R 9h
 - **glide**: ON, LEGATO, RATE 9h
 
-## 16-10 · SERRILHADO (song 10, prioridade 1)
+## 16-12 · CHILL REDONDO FIM (song 12, prioridade 1)
 
-rate 1/32 · 32 passos · 17 rest(s) · 0 tie(s)
-
-```
-  1: .   .   F2  .   F2  .   F2  .   .   .   F2  .   F2  F2  F2  .  
- 17: .   .   F2  .   F2  .   F2  F2  .   .   Eb2 .   F2  F2  F2  .  
-```
-
-- **osc1**: SAW, 16'
-- **osc2**: SAW, 16', detune 12h30
-- **mixer**: OSC1 13h, OSC2 11h, SUB OSC 12h
-- **filtro**: -24 dB, CUTOFF 11h, RES 11h, EG AMT 14h, MULTIDRIVE 14h
-- **env_filtro**: A 0, D 10h, S 9h, R 9h
-- **env_amp**: A 0, D 12h, S 13h, R 9h
-- **glide**: OFF
-- *rate 1/32: cada semicolcheia = 2 steps; 'F2 F2' = o ratchet, 'F2 .' = nota curta.*
-
-## 16-11 · ARPEJO 64 (song 11, prioridade 1)
-
-rate 1/16 · 64 passos · 0 rest(s) · 0 tie(s)
+rate 1/4 · 16 passos · 0 rest(s) · 10 tie(s)
 
 ```
-  1: F3  Ab3 C4  Eb4 G4  Eb4 C4  Ab3 F3  Ab3 C4  Eb4 G4  Eb4 C4  Ab3
- 17: Db3 F3  Ab3 C4  Eb4 C4  Ab3 F3  Db3 F3  Ab3 C4  Eb4 C4  Ab3 F3 
- 33: Eb3 G3  Bb3 Db4 F4  Db4 Bb3 G3  Eb3 G3  Bb3 Db4 F4  Db4 Bb3 G3 
- 49: C3  Eb3 G3  Bb3 C4  Bb3 G3  Eb3 C3  Eb3 G3  Bb3 C4  Bb3 G3  Eb3
+  1: D2  ~   F2  ~   G2  ~   ~   ~   Bb2 ~   A2  ~   D2  ~   ~   ~  
 ```
 
-- **osc1**: SAW, 8'
-- **osc2**: SQUARE, 8', detune leve
-- **mixer**: OSC1 12h, OSC2 11h, SUB 9h
-- **filtro**: -24 dB, CUTOFF 11h, RES 12h, EG AMT 12h
-- **env_filtro**: A 0, D 11h, S 10h, R 10h
-- **env_amp**: A 0, D 12h, S 13h, R 11h
-- **glide**: ON, sempre, RATE 7h (só um toque)
-- *Fm9 -> Db -> Eb7 -> Cm7, 4 compassos, sem rest nem tie: entra de uma vez.*
-
-## 16-12 · DUB DESCIDA (song 12, prioridade 1)
-
-rate 1/16 · 32 passos · 24 rest(s) · 3 tie(s)
-
-```
-  1: .   .   C4  ~   .   .   .   .   .   .   Bb3 .   .   .   .   .  
- 17: .   .   Ab3 ~   .   .   .   .   .   .   G3  .   .   .   F3  ~  
-```
-
-- **osc1**: SAW, 8'
-- **osc2**: SAW, 8', FREQ +3 semitons (Dó toca Dó+Mib = 5ª e 7ª menor de Fá; afinar de ouvido)
-- **mixer**: OSC1 10h, OSC2 10h, SUB OSC 0, NOISE 0
-- **filtro**: -24 dB, CUTOFF 10h, RES 9h, EG AMT 13h, KB AMT 12h
-- **env_filtro**: A 0, D 11h, S 0, R 10h
-- **env_amp**: A 0, D 11h, S 0, R 11h (curto: o delay do EXT IN faz o resto)
-- **glide**: OFF
+- **osc1**: TRIANGLE (WAVE 9h), 16'
+- **osc2**: SQUARE, 16', baixo no mixer
+- **mixer**: OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0
+- **filtro**: -24 dB, CUTOFF 9h, RES 8h, EG AMT 10h (mais escuro)
+- **env_filtro**: A 11h, D 13h, S 12h, R 12h
+- **env_amp**: A 11h (ataque lento), D 14h, S 15h, R 12h
+- **glide**: ON, LEGATO, RATE 10h (os ties deslizam)
 
 ## 16-13 · DRONE LONGO (song 13, prioridade 1)
 
@@ -226,7 +228,40 @@ rate 1/4 · 8 passos · 0 rest(s) · 7 tie(s)
 - **lfo**: LFO1 TRI muito lento -> CUTOFF, AMOUNT 11h
 - *Alternativa sem sequência: segurar Fá com o LATCH do arpejador.*
 
-## 15-01 · DUB CORDA 2 (song 1, prioridade 2)
+## 15-01 · CHILL REDONDO 2 (song 1, prioridade 2)
+
+rate 1/4 · 16 passos · 0 rest(s) · 10 tie(s)
+
+```
+  1: D2  ~   ~   ~   C3  ~   Bb2 ~   F2  ~   ~   ~   A2  ~   E2  ~  
+```
+
+- **osc1**: TRIANGLE (WAVE 9h), 16'
+- **osc2**: SQUARE, 16', baixo no mixer
+- **mixer**: OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0
+- **filtro**: -24 dB, CUTOFF 9h30, RES 8h, EG AMT 11h, KB AMT 12h
+- **env_filtro**: A 11h, D 13h, S 12h, R 12h
+- **env_amp**: A 11h (ataque lento), D 14h, S 15h, R 12h
+- **glide**: ON, LEGATO, RATE 10h (os ties deslizam)
+
+## 15-02 · OITAVAS 8 B (song 2, prioridade 2)
+
+rate 1/8 · 32 passos · 0 rest(s) · 0 tie(s)
+
+```
+  1: A2  A3  A2  A3  A2  A3  G2  G3  F2  F3  F2  F3  F2  F3  E2  E3 
+ 17: C3  C4  C3  C4  C3  C4  D3  D4  G2  G3  G2  G3  E2  E3  G2  G3 
+```
+
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune leve
+- **mixer**: OSC1 13h, OSC2 12h, SUB OSC 10h
+- **filtro**: -24 dB, CUTOFF 11h, RES 10h, EG AMT 13h
+- **env_filtro**: A 0, D 10h, S 9h, R 9h
+- **env_amp**: A 0, D 11h, S 12h, R 9h
+- **glide**: OFF
+
+## 15-03 · DUB CORDA 2 (song 3, prioridade 2)
 
 rate 1/16 · 32 passos · 25 rest(s) · 3 tie(s)
 
@@ -243,28 +278,12 @@ rate 1/16 · 32 passos · 25 rest(s) · 3 tie(s)
 - **env_amp**: A 0, D 11h, S 0, R 11h (curto: o delay do EXT IN faz o resto)
 - **glide**: OFF
 
-## 15-03 · PULSO ESPARSO (song 3, prioridade 2)
+## 15-04 · PULSO ESPARSO (song 4, prioridade 2)
 
 rate 1/16 · 16 passos · 8 rest(s) · 0 tie(s)
 
 ```
   1: .   F2  .   F2  .   F2  .   F2  .   F2  .   Eb2 .   F2  .   F2 
-```
-
-- **osc1**: SQUARE->SAW (12h), 16'
-- **osc2**: SAW, 16', FREQ 0 (detune leve)
-- **mixer**: OSC1 13h, OSC2 11h, SUB OSC 12h
-- **filtro**: -24 dB, CUTOFF 10h, RES 10h, EG AMT 14h, MULTIDRIVE 10h
-- **env_filtro**: A 0, D 10h, S 9h, R 9h
-- **env_amp**: A 0, D 12h, S 13h, R 9h
-- **glide**: OFF
-
-## 15-04 · LINHA 5 (song 4, prioridade 2)
-
-rate 1/16 · 5 passos · 2 rest(s) · 0 tie(s)
-
-```
-  1: C3  .   G2  .   Eb3
 ```
 
 - **osc1**: SQUARE->SAW (12h), 16'
@@ -292,7 +311,58 @@ rate 1/16 · 32 passos · 0 rest(s) · 1 tie(s)
 - **env_amp**: A 0, D 13h, S 14h, R 9h
 - **glide**: ON, sempre, RATE 8h
 
-## 15-07 · BAIXO DIST 2 (song 7, prioridade 2)
+## 15-06 · DARK PULSO (song 6, prioridade 2)
+
+rate 1/16 · 16 passos · 5 rest(s) · 0 tie(s)
+
+```
+  1: F2  .   F2  F3  .   F2  Ab2 .   F2  .   F2  F3  .   C3  Bb2 Ab2
+```
+
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune 12h30
+- **mixer**: OSC1 15h, OSC2 14h, SUB OSC 12h, NOISE 9h
+- **filtro**: -24 dB, CUTOFF 11h, RES 11h, EG AMT 13h, MULTIDRIVE 15h
+- **env_filtro**: A 0, D 10h, S 10h, R 9h
+- **env_amp**: A 0, D 12h, S 14h, R 9h
+- **glide**: OFF
+
+## 15-07 · CHILLSYNTH SIMPLES (song 7, prioridade 2)
+
+rate 1/8 · 16 passos · 0 rest(s) · 10 tie(s)
+
+```
+  1: A2  ~   ~   ~   A2  ~   G2  ~   F2  ~   ~   ~   F2  ~   E2  ~  
+```
+
+- **osc1**: TRIANGLE (WAVE 9h), 16'
+- **osc2**: SQUARE, 16', baixo no mixer
+- **mixer**: OSC1 14h, OSC2 9h, SUB OSC 12h, NOISE 0
+- **filtro**: -24 dB, CUTOFF 9h30, RES 8h, EG AMT 11h, KB AMT 12h
+- **env_filtro**: A 11h, D 13h, S 12h, R 12h
+- **env_amp**: A 11h (ataque lento), D 14h, S 15h, R 12h
+- **glide**: ON, LEGATO, RATE 10h (os ties deslizam)
+
+## 15-08 · OUTRUN PULSO 16 (song 8, prioridade 2)
+
+rate 1/16 · 64 passos · 0 rest(s) · 0 tie(s)
+
+```
+  1: F2  F2  F2  F3  F2  F2  F2  F3  F2  F2  F2  F3  F2  F2  F2  F3 
+ 17: Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3 Db2 Db2 Db2 Db3
+ 33: Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3 Eb2 Eb2 Eb2 Eb3
+ 49: C2  C2  C2  C3  C2  C2  C2  C3  C2  C2  C2  C3  C2  C2  C2  C3 
+```
+
+- **osc1**: SAW, 16'
+- **osc2**: SQUARE, 16', detune leve
+- **mixer**: OSC1 13h, OSC2 12h, SUB OSC 10h
+- **filtro**: -24 dB, CUTOFF 11h, RES 10h, EG AMT 13h
+- **env_filtro**: A 0, D 10h, S 9h, R 9h
+- **env_amp**: A 0, D 11h, S 12h, R 9h
+- **glide**: OFF
+
+## 15-09 · BAIXO DIST 2 (song 9, prioridade 2)
 
 rate 1/16 · 16 passos · 10 rest(s) · 0 tie(s)
 
@@ -308,7 +378,7 @@ rate 1/16 · 16 passos · 10 rest(s) · 0 tie(s)
 - **env_amp**: A 0, D 12h, S 13h, R 9h
 - **glide**: OFF
 
-## 15-08 · LEAD GATE GLIDE (song 8, prioridade 2)
+## 15-10 · LEAD GATE GLIDE (song 10, prioridade 2)
 
 rate 1/16 · 32 passos · 9 rest(s) · 9 tie(s)
 
@@ -326,7 +396,7 @@ rate 1/16 · 32 passos · 9 rest(s) · 9 tie(s)
 - **glide**: ON, LEGATO, RATE 10h
 - *O gate vem dos rests; o glide, dos ties entre notas diferentes (conferir de ouvido).*
 
-## 15-09 · ACID 2 (song 9, prioridade 2)
+## 15-11 · ACID 2 (song 11, prioridade 2)
 
 rate 1/16 · 16 passos · 3 rest(s) · 3 tie(s)
 
@@ -341,38 +411,4 @@ rate 1/16 · 16 passos · 3 rest(s) · 3 tie(s)
 - **env_filtro**: A 0, D 10h, S 0, R 9h
 - **env_amp**: A 0, D 13h, S 14h, R 9h
 - **glide**: ON, LEGATO, RATE 9h
-
-## 15-10 · SERRILHADO 2 (song 10, prioridade 2)
-
-rate 1/32 · 32 passos · 17 rest(s) · 0 tie(s)
-
-```
-  1: .   .   F2  .   F2  F2  F2  .   .   .   F2  .   F2  .   Ab2 .  
- 17: .   .   F2  F2  F2  .   F2  .   .   .   C3  .   F2  F2  Eb2 .  
-```
-
-- **osc1**: SAW, 16'
-- **osc2**: SAW, 16', FREQ 0 (detune leve)
-- **mixer**: OSC1 13h, OSC2 11h, SUB OSC 12h
-- **filtro**: -24 dB, CUTOFF 11h, RES 11h, EG AMT 14h, MULTIDRIVE 14h
-- **env_filtro**: A 0, D 10h, S 9h, R 9h
-- **env_amp**: A 0, D 12h, S 13h, R 9h
-- **glide**: OFF
-
-## 15-12 · DUB ESPAÇO (song 12, prioridade 2)
-
-rate 1/16 · 32 passos · 26 rest(s) · 4 tie(s)
-
-```
-  1: .   .   .   .   .   .   C4  ~   ~   .   .   .   .   .   .   .  
- 17: .   .   .   .   .   .   Ab3 ~   ~   .   .   .   .   .   .   .  
-```
-
-- **osc1**: SAW, 8'
-- **osc2**: SAW, 8', FREQ +3 semitons (Dó toca Dó+Mib = 5ª e 7ª menor de Fá; afinar de ouvido)
-- **mixer**: OSC1 10h, OSC2 10h, SUB OSC 0, NOISE 0
-- **filtro**: -24 dB, CUTOFF 10h, RES 9h, EG AMT 13h, KB AMT 12h
-- **env_filtro**: A 0, D 11h, S 0, R 10h
-- **env_amp**: A 0, D 11h, S 0, R 11h (curto: o delay do EXT IN faz o resto)
-- **glide**: OFF
 

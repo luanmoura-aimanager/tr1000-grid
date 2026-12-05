@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-show.py - o show TR-1000 + Sub 37 a partir de UMA fonte (set/show.yaml)
+show.py - o show TR-1000 + Sub 37 + GM-800 a partir de UMA fonte (set/show.yaml)
 
     python3 show.py validar                 confere o show.yaml inteiro
-    python3 show.py tudo [--dry-run]        ritmos + grades + escritas + folha + sub37.md
+    python3 show.py tudo [--dry-run]        ritmos + grades + escritas + folha + sub37.md + gm800
     python3 show.py ritmos   [--dry-run]    set/gerado/ritmos_show.json (a aba Ritmos le)
     python3 show.py grades   [--dry-run]    set/saida/grades.html e .md (imprimir)
     python3 show.py escritas [--dry-run]    set/saida/escritas/*.txt (cada pacote, no portao)
     python3 show.py folha    [--dry-run]    set/saida/folha.html e .md, set/saida/sub37.md
+    python3 show.py gm800    [--dry-run]    set/saida/gm800.html e .md (a ficha das cenas)
     python3 show.py sub37 --preset 16-01 [--dry-run] [--porta TRECHO] [--indice N]
     python3 show.py sub37 --todos [--prioridade 1] [--dry-run]
     python3 show.py sub37-dump [--saida ARQ.syx] [--segundos 90]    backup (so escuta)
@@ -26,6 +27,11 @@ e so para o Sub 37 (notas em step record; o SysEx do proprio backup dele), e
 SO com o Luan rodando (o agente nunca roda). O `sub37-dump` so escuta. As
 portas abrem por indice do rtmidi (portas.py, armadilha 3 do CLAUDE.md), por
 trecho do nome.
+
+O GM-800 nao recebe nada daqui: o projeto nao tem SysEx nem editor dele, e as
+cenas sao montadas a mao pela ficha (`gm800`). O SHUFFLE dos patterns tambem
+nao vai pela serial (nao e gravavel, biblioteca.py): e um passo de painel que
+as grades e a folha lembram.
 """
 import argparse, copy, html, json, os, sys, time
 
@@ -47,6 +53,9 @@ NOTAS = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#
 NOTA_MIN, NOTA_MAX = 36, 72                     # C2..C5 (o show.yaml explica)
 MAX_PASSOS_SUB37 = 64
 ESPERA_ESCRITA = 0.02                           # s por escrita (o 03 volta em 2-30 ms)
+MUNDOS = ("techno", "synth")
+TRANSICOES = ("inicio", "pad", "half-time", "direta")
+PAPEIS_GM800 = ("pad", "lead", "textura")
 
 
 class ErroShow(ValueError):
@@ -203,6 +212,12 @@ def compilar(show):
             raise ErroShow(f"{nome}: slot {p['slot']} ja e do {slots[p['slot']]}")
         slots[p["slot"]] = nome
         kit = kits[p["kit"]]
+        mundo = p.get("mundo")
+        if mundo is not None and mundo not in MUNDOS:
+            raise ErroShow(f"{nome}: mundo {mundo!r} ({', '.join(MUNDOS)})")
+        shuffle = p.get("shuffle", 0)
+        if isinstance(shuffle, bool) or not isinstance(shuffle, int) or not -100 <= shuffle <= 100:
+            raise ErroShow(f"{nome}: shuffle {shuffle!r} (inteiro -100..100; e de painel)")
         variacoes = {}
         for var, linhas in p["variacoes"].items():
             variacoes[var] = {tr: compilar_linha(spec, f"{nome} {var} {tr}")
@@ -217,7 +232,10 @@ def compilar(show):
             "last": 16,
             "fonte": "set/show.yaml (show.py ritmos)",
             "obs": (f"Grave no {p['slot']} do projeto {meta.get('projeto', '?')}, com o kit "
-                    f"{kit['n']:03d}; depois WRITE no painel (DOMINGO.md)."),
+                    f"{kit['n']:03d}; "
+                    + (f"Shuffle {shuffle:+d} no PTN SETTING (painel: nao vai pela serial); "
+                       if shuffle else "")
+                    + "depois WRITE no painel (DOMINGO.md)."),
             "variacoes": variacoes,
             "chain": "A",
         }
@@ -230,8 +248,8 @@ def compilar(show):
         except ValueError as e:
             raise ErroShow(str(e)) from None
         out.append({"nome": nome, "titulo": p["nome"], "slot": p["slot"], "x": x,
-                    "kit_id": p["kit"], "kit": kit, "tom": p.get("tom", meta.get("tom", "")),
-                    "bpm": p["bpm"], "ritmo": r})
+                    "kit_id": p["kit"], "kit": kit, "tom": p.get("tom", "Fá menor"),
+                    "bpm": p["bpm"], "mundo": mundo, "shuffle": shuffle, "ritmo": r})
     return out
 
 
@@ -262,8 +280,58 @@ def _passos_sub37(texto, onde):
     return out
 
 
+def cenas_gm800(show):
+    """As cenas do GM-800, conferidas. -> {id: cena}. Nada daqui vai ao GM-800:
+    e a ficha para montar a mao."""
+    cenas = {}
+    for c in (show.get("gm800") or {}).get("cenas") or []:
+        cid = c.get("id")
+        if not cid or cid in cenas:
+            raise ErroShow(f"GM-800: cena sem id ou repetida ({cid!r})")
+        partes = c.get("partes") or []
+        if not 1 <= len(partes) <= 4:
+            raise ErroShow(f"GM-800 {cid}: {len(partes)} partes (a cena tem 1..4)")
+        for i, pa in enumerate(partes, 1):
+            tone = pa.get("tone")
+            if isinstance(tone, bool) or not isinstance(tone, int) or not 1 <= tone <= 9999:
+                raise ErroShow(f"GM-800 {cid} parte {i}: tone {tone!r} (o numero da Sound List)")
+            if not pa.get("nome"):
+                raise ErroShow(f"GM-800 {cid} parte {i}: sem o nome do tone")
+            if pa.get("papel") not in PAPEIS_GM800:
+                raise ErroShow(f"GM-800 {cid} parte {i}: papel {pa.get('papel')!r} ({', '.join(PAPEIS_GM800)})")
+        if not c.get("songs"):
+            raise ErroShow(f"GM-800 {cid}: diga em que songs ela toca")
+        cenas[cid] = c
+    return cenas
+
+
+def _conferir_transicoes(songs):
+    """A ordem do set: toda troca de kit cai numa ponte de pad (o stop); o
+    half-time e a direta trocam de song tocando, no mesmo kit."""
+    antes = None
+    for so in songs:
+        if so.get("seguranca"):
+            continue
+        n, t, pat = so["n"], so.get("transicao"), so["_pat"]
+        if t not in TRANSICOES:
+            raise ErroShow(f"song {n}: transicao {t!r} ({', '.join(TRANSICOES)})")
+        if antes is None:
+            if t != "inicio":
+                raise ErroShow(f"song {n}: a primeira song entra por 'inicio', nao {t!r}")
+        else:
+            if t == "inicio":
+                raise ErroShow(f"song {n}: 'inicio' so na primeira song")
+            if pat["kit_id"] != antes["kit_id"] and t != "pad":
+                raise ErroShow(f"song {n}: troca o kit ({antes['kit_id']} -> {pat['kit_id']}) "
+                               f"numa transicao {t!r}; troca de kit so na ponte de pad")
+            if t == "half-time" and pat["bpm"] != antes["bpm"]:
+                raise ErroShow(f"song {n}: half-time pede o mesmo BPM ({antes['bpm']} -> {pat['bpm']})")
+        antes = pat
+
+
 def validar_tudo(show):
-    """Compila e confere songs e Sub 37. -> (patterns, songs, presets)."""
+    """Compila e confere songs, Sub 37 e GM-800. -> (patterns, songs, presets);
+    cada song leva _pat, _secoes e _cena (a do GM-800, ou None)."""
     pats = compilar(show)
     por_nome = {p["nome"]: p for p in pats}
     presets = {}
@@ -278,6 +346,7 @@ def validar_tudo(show):
             raise ErroShow(f"Sub 37 {pid}: rate {s.get('rate')!r}")
         s = dict(s, _passos=_passos_sub37(s.get("passos", ""), f"Sub 37 {pid}"))
         presets[pid] = s
+    cenas = cenas_gm800(show)
     songs, ns = [], set()
     template = show.get("template_secoes") or []
     for so in show.get("songs") or []:
@@ -288,7 +357,13 @@ def validar_tudo(show):
         if so.get("padrao") not in por_nome:
             raise ErroShow(f"song {n}: padrao {so.get('padrao')!r}")
         pat = por_nome[so["padrao"]]
-        secoes = so.get("secoes") or template
+        if isinstance(template, dict):          # um template por mundo
+            if not so.get("secoes") and pat["mundo"] not in template:
+                raise ErroShow(f"song {n}: o {pat['nome']} nao tem mundo com template")
+            padrao = template.get(pat["mundo"]) or []
+        else:
+            padrao = template
+        secoes = so.get("secoes") or padrao
         for sec in secoes:
             if sec["var"] not in pat["ritmo"]["variacoes"]:
                 raise ErroShow(f"song {n}: a variacao {sec['var']} nao existe no {pat['nome']}")
@@ -303,7 +378,15 @@ def validar_tudo(show):
         for var in so.get("dicas") or {}:
             if var not in pat["ritmo"]["variacoes"]:
                 raise ErroShow(f"song {n}: dica para a variacao {var}, que o pattern nao tem")
-        songs.append(dict(so, _pat=pat, _secoes=secoes))
+        cena = None
+        if so.get("gm800") is not None:
+            if so["gm800"] not in cenas:
+                raise ErroShow(f"song {n}: cena do GM-800 {so['gm800']!r} nao existe")
+            cena = cenas[so["gm800"]]
+            if n not in cena["songs"]:
+                raise ErroShow(f"song {n}: a cena {cena['id']} nao lista a song {n} em songs")
+        songs.append(dict(so, _pat=pat, _secoes=secoes, _cena=cena))
+    _conferir_transicoes(songs)
     return pats, songs, presets
 
 
@@ -529,7 +612,17 @@ def _pagina(titulo, corpo):
 LEGENDA = ("X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · "
            "g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · "
            "F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do "
-           "LAST do track (não toca)")
+           "LAST do track (não toca) · Shuffle = PTN SETTING no painel (não vai pela serial)")
+
+
+def _info_extra(p):
+    """O mundo e o shuffle (de painel), para o cabecalho da grade."""
+    partes = []
+    if p.get("mundo"):
+        partes.append({"techno": "TECHNO", "synth": "SYNTHWAVE"}[p["mundo"]])
+    if p.get("shuffle"):
+        partes.append(f"Shuffle {p['shuffle']:+d} (painel)")
+    return partes
 
 
 def grade_html(p):
@@ -537,7 +630,9 @@ def grade_html(p):
     last_trk = r.get("last_trk", {})
     partes = [f"<section class=\"pg\"><h2>{html.escape(p['slot'])} · {html.escape(p['nome'])} — "
               f"{html.escape(p['titulo'])}</h2>",
-              f"<p class=\"sub\">{r['bpm']} BPM · {html.escape(p['tom'])} · kit "
+              f"<p class=\"sub\">{' · '.join(f'<b>{html.escape(t)}</b>' for t in _info_extra(p))}"
+              + (" · " if _info_extra(p) else "")
+              + f"{r['bpm']} BPM · {html.escape(p['tom'])} · kit "
               f"{p['kit']['n']:03d} {html.escape(p['kit']['nome'])} · Scale 16th · LAST 16"
               + (" · <b>LAST por track:</b> " + ", ".join(f"{t} {n}" for t, n in last_trk.items())
                  if last_trk else "") + " · chain A</p>"]
@@ -574,7 +669,8 @@ def grade_md(p):
     r = p["ritmo"]
     last_trk = r.get("last_trk", {})
     out = [f"## {p['slot']} · {p['nome']} — {p['titulo']}", "",
-           f"{r['bpm']} BPM · {p['tom']} · kit {p['kit']['n']:03d} {p['kit']['nome']} · Scale 16th · LAST 16"
+           "".join(f"**{t}** · " for t in _info_extra(p))
+           + f"{r['bpm']} BPM · {p['tom']} · kit {p['kit']['n']:03d} {p['kit']['nome']} · Scale 16th · LAST 16"
            + (" · **LAST por track:** " + ", ".join(f"{t} {n}" for t, n in last_trk.items())
               if last_trk else "") + " · chain A", ""]
     for var, linhas in r["variacoes"].items():
@@ -598,7 +694,9 @@ def gerar_grades(pats, meta):
              "variação e track, os <i>fortes</i> com o step key e os <i>fracos</i> com SHIFT + step "
              "(TR-REC Mode = Normal; Normal Velocity 80, Weak 50 no PROJECT). O ACCENT é a linha "
              "de accent do painel. PROB/SUB/CYCLE/START e o LAST por track: os campos de cada "
-             "step (manual RM: TR-REC p.23, PROB e CYCLE p.24, FIRST/LAST p.20–21). Depois: WRITE.</div>"]
+             "step (manual RM: TR-REC p.23, PROB e CYCLE p.24, FIRST/LAST p.20–21). O <b>Shuffle</b> do "
+             "cabeçalho vai no PTN SETTING (p.26) nos dois pipelines: a serial não o escreve. "
+             "Depois: WRITE.</div>"]
     corpo += [grade_html(p) for p in pats]
     md = [f"# {meta.get('nome', 'Show')} — grades da bateria", "",
           f"Projeto {meta.get('projeto')} · gerado de `set/show.yaml` pelo `show.py` (não edite à mão).",
@@ -642,18 +740,46 @@ def plano_da_song(so):
 
 
 AJUSTES_TR = [
-    ("SYSTEM > MIDI", "Tx Edit Data = OFF (CC não mexe no Sub 37)"),
-    ("SYSTEM > MIDI", "TX Note = OFF"),
+    ("SYSTEM > MIDI", "Tx Edit Data = OFF (CC não mexe no Sub 37 nem no GM-800)"),
+    ("SYSTEM > MIDI", "TX Note = OFF (no fim da montagem: o Controller precisa dele ON até lá)"),
     ("SYSTEM > MIDI", "USB MIDI Through = OFF · Soft Through = OFF"),
-    ("SYSTEM > MIDI", "MIDI Out 1 = MIDI (o clock para o Sub 37)"),
-    ("SYSTEM > MIDI", "Tx Program Change = ON só se o teste T4 passar (senão OFF)"),
+    ("SYSTEM > MIDI", "MIDI Out 1 = MIDI (Sub 37) · MIDI Out 2 = MIDI (o clock do GM-800)"),
+    ("SYSTEM > MIDI", "Tx Program Change = ON só se o teste T3 passar (senão OFF)"),
     ("SYSTEM > GENERAL", "Auto Off = OFF"),
-    ("PROJECT", "Tempo Sync = INT · Tempo Source = Pattern · Kit Select = Pattern"),
-    ("PROJECT", "Track Sync = o que o teste T3 escolher"),
+    ("MENU > SOUND (RM p.49)", "Ext In Mode = Mono · Mono1 Level (Sub 37) e Mono2 Level (GM-800) = o balanço do bloco 15h15"),
+    ("PROJECT", "Tempo Sync / CLOCK SRC = INT · Tempo Source = Pattern · Kit Select = Pattern"),
+    ("PROJECT", "Track Sync = o que o teste T2 escolher"),
     ("PROJECT", "Start Song = 1"),
-    ("KIT > EXT IN", "Ext In Mode = Mono (L/MONO 1) · SC DEPTH do EXT IN alto, SIDE CHAIN SOURCE = BD"),
+    ("KIT > EXT IN (cada kit)", "SIDE CHAIN SOURCE = BD · SC DEPTH alto no 001 e no 012, leve no 057"),
+    ("PTN SETTING (cada pattern)", "Kit = o da folha · KIT Ref SW = ON · Shuffle = o da grade (S1 +30, S4 +20, S1b +30)"),
     ("Song (cada uma)", "SETTING: Tempo Source = PATTERN"),
+    ("GM-800", "Sync Clock = MIDI(AUTO) · Rx Program Change OFF (ou canal 16) · EV-5 = volume"),
 ]
+
+TRANSICOES_TXT = [
+    ("Ponte de pad",
+     "1) no último WAIT, com a TR tocando: a cena da PRÓXIMA song no GM-800 (se ela tiver uma) e o pad "
+     "dela entra; Mono1 Level = 0 (o Sub 37 sai); HOLD do pad (CTL2); 2) STOP na TR; 3) SONG + step key "
+     "da próxima (o BPM e o kit vêm com ela); 4) Sub 37: o preset novo, conferido no fone; 5) START no "
+     "tempo do pad. Mono1 Level de volta quando o baixo entra (B). Se trocar de cena cortar o pad "
+     "(conferir no bloco do GM-800), troque de cena antes do último WAIT."),
+    ("Half-time",
+     "No WAIT da saída, com a TR tocando: SONG + step key da próxima. Mesmo BPM e mesmo kit: a bateria "
+     "cai para meio tempo (kick no 1, caixa no 9) sem stop."),
+    ("Direta", "Techno → techno no mesmo kit: troca de song tocando, como o half-time."),
+    ("Mute do Sub 37",
+     "O fone do Sub 37 depende do MASTER VOLUME dele, então o mute para o público é na TR: GM-800 calado → "
+     "abaixar o knob EXT IN; GM-800 tocando → Mono1 Level = 0."),
+]
+
+NOMES_TRANSICAO = {"inicio": "início", "pad": "ponte de pad", "half-time": "half-time", "direta": "direta"}
+NOMES_MUNDO = {"techno": "techno", "synth": "synthwave", None: "—"}
+
+
+def _cena_txt(cena):
+    if not cena:
+        return "—"
+    return f"{cena['id']} " + " / ".join(f"{pa['tone']} {pa['nome']}" for pa in cena["partes"])
 
 
 def gerar_folha(pats, songs, presets, meta, kits):
@@ -666,49 +792,59 @@ def gerar_folha(pats, songs, presets, meta, kits):
         if not so.get("seguranca"):
             relogio += total
             kit_antes = kit
+    cols = ["#", "song", "mundo", "entra por", "início", "dura", "BPM", "tom", "pattern", "kit",
+            "Sub 37", "GM-800"]
     md = [f"# {meta.get('nome', 'Show')} — folha do show", "",
-          f"Projeto {meta.get('projeto')} · {meta.get('tom', '')} · gerado de `set/show.yaml` "
-          "(não edite à mão). Tempos dos WAIT = alvo; os LOOP são exatos.", "",
-          "| # | song | início | dura | BPM | tom | pattern | kit | Sub 37 |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          f"Projeto {meta.get('projeto')} · gerado de `set/show.yaml` (não edite à mão). Tempos dos "
+          "WAIT = alvo; os LOOP são exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas.", "",
+          "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     corpo = [f"<h1>{html.escape(meta.get('nome', 'Show'))} — folha do show</h1>",
-             f"<p class=\"sub\">Projeto {meta.get('projeto')} · {html.escape(meta.get('tom', ''))} · "
-             "tempos dos WAIT = alvo; os LOOP são exatos · gerado de set/show.yaml</p>",
-             "<table class=\"t\"><tr><th>#</th><th>song</th><th>início</th><th>dura</th><th>BPM</th>"
-             "<th>tom</th><th>pattern</th><th>kit</th><th>Sub 37</th></tr>"]
+             f"<p class=\"sub\">Projeto {meta.get('projeto')} · tempos dos WAIT = alvo; os LOOP são "
+             "exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas · gerado de set/show.yaml</p>",
+             "<table class=\"t\"><tr>" + "".join(f"<th>{html.escape(c)}</th>" for c in cols) + "</tr>"]
     for so, _l, total, ini, troca in tl:
         pat = so["_pat"]
         tom = so.get("tom", pat["tom"])
         sub = " / ".join(f"{pid} {presets[pid]['nome']}" for pid in so.get("sub37") or [])
         kit = f"{pat['kit']['n']:03d} {pat['kit']['nome']}" + (" ⚠ TROCA" if troca else "")
         inicio = "—" if so.get("seguranca") else _min(ini)
-        md.append(f"| {so['n']} | {so['nome']} | {inicio} | {_min(total)} | {pat['bpm']} | {tom} | "
-                  f"{pat['slot']} | {kit} | {sub} |")
-        corpo.append(f"<tr><td>{so['n']}</td><td>{html.escape(so['nome'])}</td><td>{inicio}</td>"
-                     f"<td>{_min(total)}</td><td>{pat['bpm']}</td><td>{html.escape(tom)}</td>"
-                     f"<td class=\"mono\">{pat['slot']}</td><td>{html.escape(kit)}</td>"
-                     f"<td>{html.escape(sub)}</td></tr>")
+        entra = "—" if so.get("seguranca") else NOMES_TRANSICAO[so["transicao"]]
+        cel = [str(so["n"]), so["nome"], NOMES_MUNDO[pat["mundo"]], entra, inicio, _min(total),
+               str(pat["bpm"]), tom, pat["slot"], kit, sub, _cena_txt(so["_cena"])]
+        md.append("| " + " | ".join(cel) + " |")
+        corpo.append("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in cel) + "</tr>")
     corpo.append("</table>")
     md += ["", f"**Total planejado (songs 1–12): {_min(relogio)}** — a song 13 é a de segurança.", ""]
     corpo.append(f"<p><b>Total planejado (songs 1–12): {_min(relogio)}</b> — a song 13 é a de "
                  "segurança.</p>")
     trocas = [so["n"] for so, *_r, troca in tl if troca]
     aviso = (f"Trocas de kit (cortam o som de todas as fontes, RM p.16): na entrada das songs "
-             f"{', '.join(map(str, trocas))}. O Sub 37 (EXT IN) segura a nota por cima do corte — "
-             "conferir no teste T5 se o EXT IN também corta.")
+             f"{', '.join(map(str, trocas))}, todas numa ponte de pad. O EXT IN leva o Sub 37 E o "
+             "GM-800: conferir no teste T5 se o corte pega o EXT IN. Se pegar, a ponte tem um buraco "
+             "na troca: troque de song em silêncio e recomece com o pad sozinho.")
     md += [f"> ⚠ {aviso}", ""]
     corpo.append(f"<div class=\"aviso\">⚠ {html.escape(aviso)}</div>")
-    plano_b = ("Se trocar de song tocando parar a máquina (teste T5): tocar em MODO PATTERN. "
+    plano_b = ("Se trocar de song tocando parar a máquina (teste T4): tocar em MODO PATTERN. "
                "Pattern = a coluna 'pattern'; variações à mão na ordem das seções; os LOOP viram "
-               "contagem de compassos.")
+               "contagem de compassos; o half-time e as diretas viram troca de pattern tocando.")
     md += [f"> Plano B: {plano_b}", ""]
     corpo.append(f"<div class=\"aviso\">Plano B: {html.escape(plano_b)}</div>")
+    md += ["## As transições e o mute", "", "| o quê | como |", "|---|---|"]
+    md += [f"| {a} | {b} |" for a, b in TRANSICOES_TXT]
+    md.append("")
+    corpo.append("<h2>As transições e o mute</h2><table class=\"t\">"
+                 + "".join(f"<tr><td><b>{html.escape(a)}</b></td><td>{html.escape(b)}</td></tr>"
+                           for a, b in TRANSICOES_TXT) + "</table>")
     for so, linhas, total, ini, troca in tl:
         pat = so["_pat"]
         cab = (f"Song {so['n']} — {so['nome']}")
-        info = (f"{pat['bpm']} BPM · {so.get('tom', pat['tom'])} · pattern {pat['slot']} "
-                f"({pat['nome']}) · kit {pat['kit']['n']:03d} {pat['kit']['nome']} · Sub 37: "
-                + ", ".join(so.get("sub37") or []) + f" · ~{_min(total)}")
+        info = (f"{NOMES_MUNDO[pat['mundo']]} · {pat['bpm']} BPM · {so.get('tom', pat['tom'])} · "
+                f"pattern {pat['slot']} ({pat['nome']}) · kit {pat['kit']['n']:03d} {pat['kit']['nome']}"
+                + (f" · Shuffle {pat['shuffle']:+d}" if pat.get("shuffle") else "")
+                + " · Sub 37: " + ", ".join(so.get("sub37") or [])
+                + f" · GM-800: {_cena_txt(so['_cena'])}"
+                + ("" if so.get("seguranca") else f" · entra por: {NOMES_TRANSICAO[so['transicao']]}")
+                + f" · ~{_min(total)}")
         md += [f"## {cab}", "", info + ("  ⚠ **TROCA DE KIT na entrada**" if troca else ""), "",
                "| # | var | modo | papel | quanto | o que fazer |", "|---|---|---|---|---|---|"]
         md += [f"| {i} | {v} | {m} | {pa} | {q} | {d} |" for i, v, m, pa, q, d in linhas]
@@ -722,9 +858,16 @@ def gerar_folha(pats, songs, presets, meta, kits):
                                f"<td>{html.escape(pa)}</td><td>{html.escape(q)}</td>"
                                f"<td>{html.escape(d)}</td></tr>" for i, v, m, pa, q, d in linhas)
                      + "</table></section>")
+    ext = meta.get("ext_in") or {}
+    setup = [f"EXT IN em {ext.get('modo', 'Mono')}: {ext.get('mono1', '')} · {ext.get('mono2', '')} · "
+             f"Mono1 Level {ext.get('mono1_level', '?')}% · Mono2 Level {ext.get('mono2_level', '?')}% "
+             "(ponto de partida)"] + list(meta.get("midi") or [])
+    md += ["## O setup", ""] + [f"- {l}" for l in setup] + [""]
+    corpo.append("<section><h2>O setup</h2><ul>" + "".join(f"<li>{html.escape(l)}</li>" for l in setup)
+                 + "</ul>")
     md += ["## Ajustes da TR-1000 para o show", "", "| onde | o quê |", "|---|---|"]
     md += [f"| {a} | {b} |" for a, b in AJUSTES_TR]
-    corpo.append("<section><h2>Ajustes da TR-1000 para o show</h2><table class=\"t\">"
+    corpo.append("<h2>Ajustes da TR-1000 para o show</h2><table class=\"t\">"
                  + "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td></tr>"
                            for a, b in AJUSTES_TR) + "</table>")
     md += ["", "## Os kits", ""]
@@ -745,7 +888,7 @@ def gerar_sub37_md(presets, meta):
            "Gerado de `set/show.yaml`. Banco 16 = prioridade 1 (song n → preset 16-n); banco 15 = "
            "os alternativos (prioridade 2). Notas com C4 = 60 = Dó central. Patch = ponto de "
            "partida, ajustar de ouvido. Entrada: `python3 show.py sub37 --preset 16-01` "
-           "(DOMINGO.md, bloco 14:00).", ""]
+           "(DOMINGO.md, bloco das 13h30).", ""]
     for pid in sorted(presets, key=lambda p: (presets[p].get("prioridade", 9), -int(p.split("-")[0]),
                                               int(p.split("-")[1]))):
         s = presets[pid]
@@ -766,6 +909,80 @@ def gerar_sub37_md(presets, meta):
             out.append(f"- *{s['obs']}*")
         out.append("")
     return "\n".join(out) + "\n"
+
+
+# ── a ficha das cenas do GM-800 (montar a mao) ────────────────
+MONTAR_CENA = [
+    "Escolha uma cena LIVRE do bloco do show (anote o número na ficha).",
+    "Parte 1 = o tone do pad, pelo número da Sound List (confira o nome na tela).",
+    "Parte 2 (se houver) = o tone do lead; nível dela uns 3 dB acima do pad.",
+    "CTL1 = liga/desliga a parte 2 · CTL2 = o da ficha (HOLD do pad ou o delay) · EXP (EV-5) = volume.",
+    "Reverb e delay da ficha; o delay com sync (Sync Clock = MIDI(AUTO) segue a TR).",
+    "Nome da cena = o da ficha; salve (WRITE) na cena livre.",
+]
+
+
+def gerar_gm800(cenas, songs, meta, geral):
+    """A ficha das cenas: uma pagina por cena. Os nomes dos menus do GM-800 nao
+    foram conferidos (o manual dele nao esta em manuals/)."""
+    por_cena = {}
+    for so in songs:
+        if so.get("_cena"):
+            por_cena.setdefault(so["_cena"]["id"], []).append(so)
+    titulo = f"{meta.get('nome', 'Show')} — cenas do GM-800"
+    aviso = ("Os números dos tones são os sugeridos da Sound List oficial e NÃO foram conferidos aqui "
+             "(o PDF não está no projeto): confira cada um na tela do GM-800 antes de salvar. Os "
+             "nomes dos menus do GM-800 também não foram conferidos.")
+    md = [f"# {titulo}", "", "Gerado de `set/show.yaml` (não edite à mão). Nada daqui vai ao GM-800 "
+          "por software: as cenas são montadas à mão.", "", f"> ⚠ {aviso}", ""]
+    corpo = [f"<h1>{html.escape(titulo)}</h1>",
+             "<p class=\"sub\">gerado de set/show.yaml · montar à mão: nada vai ao GM-800 por software</p>",
+             f"<div class=\"aviso\">⚠ {html.escape(aviso)}</div>"]
+    gerais = [(k, geral[k]) for k in ("midi", "pc", "exp", "nivel", "backup") if geral.get(k)]
+    md += ["## Antes das cenas", "", "| | |", "|---|---|"] + [f"| {k} | {v} |" for k, v in gerais] + [""]
+    corpo.append("<h2>Antes das cenas</h2><table class=\"t\">"
+                 + "".join(f"<tr><td><b>{html.escape(k)}</b></td><td>{html.escape(v)}</td></tr>"
+                           for k, v in gerais) + "</table>")
+    md += ["## Como montar uma cena", ""] + [f"{i}. {t}" for i, t in enumerate(MONTAR_CENA, 1)] + [""]
+    corpo.append("<h2>Como montar uma cena</h2><ol>"
+                 + "".join(f"<li>{html.escape(t)}</li>" for t in MONTAR_CENA) + "</ol>")
+    resumo = [(c["id"], c["nome"], ", ".join(str(n) for n in c["songs"]),
+               _cena_txt(c).split(" ", 1)[1]) for c in cenas.values()]
+    md += ["## As cenas", "", "| cena | nome | song(s) | tones |", "|---|---|---|---|"]
+    md += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in resumo] + [""]
+    corpo.append("<h2>As cenas</h2><table class=\"t\"><tr><th>cena</th><th>nome</th><th>song(s)</th>"
+                 "<th>tones</th></tr>" + "".join(f"<tr><td>{html.escape(a)}</td><td>{html.escape(b)}</td>"
+                                                 f"<td>{html.escape(c)}</td><td>{html.escape(d)}</td></tr>"
+                                                 for a, b, c, d in resumo) + "</table>")
+    for cid, c in cenas.items():
+        tem_lead = any(pa["papel"] == "lead" for pa in c["partes"])
+        usos = por_cena.get(cid, [])
+        onde = "; ".join(f"song {so['n']} {so['nome']} ({so['_pat']['bpm']} BPM)" for so in usos)
+        ctl = [("CTL1", "liga/desliga a parte 2 (lead)" if tem_lead else "livre (cena sem lead)"),
+               ("CTL2", c.get("ctl2", "HOLD do pad")), ("EXP (EV-5)", "volume (todas as partes)"),
+               ("reverb", c.get("reverb", "")), ("delay", c.get("delay", "")),
+               ("acordes", c.get("acordes", ""))]
+        if c.get("obs"):
+            ctl.append(("obs", c["obs"]))
+        cab = f"{cid} · {c['nome']} — {c.get('tom', '')}"
+        md += [f"## {cab}", "", f"Toca em: {onde or '—'}", "",
+               "| parte | papel | tone nº | nome | alternativa | conferido |", "|---|---|---|---|---|---|"]
+        md += [f"| {i} | {pa['papel']} | {pa['tone']} | {pa['nome']} | {pa.get('alt', '')} | ☐ |"
+               for i, pa in enumerate(c["partes"], 1)]
+        md += ["", "| | |", "|---|---|"] + [f"| {k} | {v} |" for k, v in ctl] + [""]
+        corpo.append(f"<section class=\"pg\"><h2>{html.escape(cab)}</h2>"
+                     f"<p class=\"sub\">Toca em: {html.escape(onde or '—')}</p>"
+                     "<table class=\"t\"><tr><th>parte</th><th>papel</th><th>tone nº</th><th>nome</th>"
+                     "<th>alternativa</th><th>conferido</th></tr>"
+                     + "".join(f"<tr><td>{i}</td><td>{html.escape(pa['papel'])}</td>"
+                               f"<td class=\"mono\">{pa['tone']}</td><td>{html.escape(pa['nome'])}</td>"
+                               f"<td>{html.escape(pa.get('alt', ''))}</td><td>☐</td></tr>"
+                               for i, pa in enumerate(c["partes"], 1))
+                     + "</table><table class=\"t\">"
+                     + "".join(f"<tr><td><b>{html.escape(k)}</b></td><td>{html.escape(v)}</td></tr>"
+                               for k, v in ctl)
+                     + "</table></section>")
+    return _pagina(titulo, "\n".join(corpo)), "\n".join(md) + "\n"
 
 
 # ── a entrada de passos do Sub 37 ─────────────────────────────
@@ -966,10 +1183,18 @@ def cmd_folha(show, dry, log=print):
     _gravar(os.path.join(SAIDA, "sub37.md"), gerar_sub37_md(presets, meta), dry, log)
 
 
+def cmd_gm800(show, dry, log=print):
+    _pats, songs, _presets = validar_tudo(show)
+    h, m = gerar_gm800(cenas_gm800(show), songs, show.get("show") or {},
+                       (show.get("gm800") or {}).get("geral") or {})
+    _gravar(os.path.join(SAIDA, "gm800.html"), h, dry, log)
+    _gravar(os.path.join(SAIDA, "gm800.md"), m, dry, log)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("comando", choices=("validar", "tudo", "ritmos", "grades", "escritas",
-                                        "folha", "sub37", "sub37-dump", "sub37-restaurar"))
+                                        "folha", "gm800", "sub37", "sub37-dump", "sub37-restaurar"))
     ap.add_argument("arquivo", nargs="?", help="sub37-restaurar: o .syx do backup")
     ap.add_argument("--dry-run", action="store_true", help="nao grava arquivo nem manda MIDI")
     ap.add_argument("--fonte", default=FONTE)
@@ -1001,10 +1226,13 @@ def main(argv=None):
         show = carregar(a.fonte)
         if a.comando == "validar":
             pats, songs, presets = validar_tudo(show)
-            print(f"ok: {len(pats)} patterns, {len(songs)} songs, {len(presets)} presets do Sub 37")
+            print(f"ok: {len(pats)} patterns, {len(songs)} songs, {len(presets)} presets do Sub 37, "
+                  f"{len(cenas_gm800(show))} cenas do GM-800")
             for p in pats:
-                print(f"  {p['slot']}  {p['nome']:<6} {p['ritmo']['bpm']:>5} BPM  kit "
-                      f"{p['kit']['n']:03d}  {', '.join(p['ritmo']['variacoes'])}")
+                print(f"  {p['slot']}  {p['nome']:<6} {NOMES_MUNDO[p['mundo']]:<9} {p['ritmo']['bpm']:>5} BPM"
+                      f"  kit {p['kit']['n']:03d}"
+                      + (f"  shuffle {p['shuffle']:+d}" if p["shuffle"] else "")
+                      + f"  {', '.join(p['ritmo']['variacoes'])}")
             return 0
         if a.comando in ("ritmos", "tudo"):
             cmd_ritmos(show, a.dry_run)
@@ -1014,6 +1242,8 @@ def main(argv=None):
             cmd_escritas(show, a.dry_run)
         if a.comando in ("folha", "tudo"):
             cmd_folha(show, a.dry_run)
+        if a.comando in ("gm800", "tudo"):
+            cmd_gm800(show, a.dry_run)
         if a.comando == "sub37":
             _pats, _songs, presets = validar_tudo(show)
             meta = show.get("show") or {}

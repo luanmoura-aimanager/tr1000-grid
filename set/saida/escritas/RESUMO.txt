@@ -1,18 +1,18 @@
 # Escritas que o Play faria, por pattern (contra um pattern INIT presumido)
 # todas conferidas no portao: nenhuma recusada
 
-1-01  P1       236 escritas  ~   5 s
-1-02  P1b      138 escritas  ~   3 s
-1-03  P2       208 escritas  ~   4 s
-1-04  P3       211 escritas  ~   4 s
-1-05  P4       234 escritas  ~   5 s
-1-06  P4b      191 escritas  ~   4 s
-1-07  P5       229 escritas  ~   5 s
-1-08  P6       188 escritas  ~   4 s
-1-09  P7       236 escritas  ~   5 s
-1-10  P8       181 escritas  ~   4 s
-1-11  P6b      190 escritas  ~   4 s
-1-12  P9       141 escritas  ~   3 s
+1-01  S1       177 escritas  ~   4 s
+1-02  S2       202 escritas  ~   4 s
+1-03  T1       240 escritas  ~   5 s
+1-04  T2       215 escritas  ~   4 s
+1-05  T3       241 escritas  ~   5 s
+1-06  S3       163 escritas  ~   3 s
+1-07  S4       175 escritas  ~   4 s
+1-08  S5       159 escritas  ~   3 s
+1-09  T4       229 escritas  ~   5 s
+1-10  T5       188 escritas  ~   4 s
+1-11  T6       236 escritas  ~   5 s
+1-12  S1b      177 escritas  ~   4 s
 1-16  TESTE     18 escritas  ~   0 s
 
-total 2401 escritas, ~48 s de escrita pura
+total 2420 escritas, ~48 s de escrita pura

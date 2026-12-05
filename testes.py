@@ -15,7 +15,7 @@ Na fase 0 o que se prova de mesa e pouco e e de proposito:
   - o portao da fase 0: cada comando do lp_tr1000.py roda contra portas
     falsas, e o unico SysEx que pode sair e o Identity Request
 """
-import contextlib, io, os, py_compile, sys, tempfile, time, unittest
+import contextlib, copy, io, os, py_compile, sys, tempfile, time, unittest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -3671,10 +3671,11 @@ class TesteKitPC(unittest.TestCase):
 
 
 class TesteShow(unittest.TestCase):
-    """O show de 06/12/2026 (set/show.yaml -> show.py). Nada abre porta: o que
-    se prova de mesa e que a fonte compila, que os gerados estao em dia com
-    ela e que TODA escrita que o Play faria passa no portao. Que soa certo,
-    so o Luan diz (DOMINGO.md)."""
+    """O show de 06/12/2026 (set/show.yaml -> show.py): synthwave + techno, o
+    Sub 37 e o GM-800 no EXT IN. Nada abre porta: o que se prova de mesa e que
+    a fonte compila, que os gerados estao em dia com ela, que TODA escrita que
+    o Play faria passa no portao e que a ordem do set so troca de kit numa
+    ponte de pad. Que soa certo, so o Luan diz (DOMINGO.md)."""
 
     @classmethod
     def setUpClass(cls):
@@ -3690,9 +3691,15 @@ class TesteShow(unittest.TestCase):
     def test_a_fonte_compila_inteira(self):
         self.assertEqual(len(self.pats), 13)                 # 12 do show + o TESTE
         self.assertEqual(len(self.songs), 13)
-        self.assertEqual(len(self.presets), 22)
+        self.assertEqual(len(self.presets), 24)              # 13 no banco 16, 11 no 15
+        self.assertEqual(sum(p.startswith("16-") for p in self.presets), 13)
+        self.assertEqual(len(self.show.cenas_gm800(self.fonte)), 10)
         self.assertEqual([p["slot"] for p in self.pats if p["nome"] != "TESTE"],
                          [f"1-{n:02d}" for n in range(1, 13)])
+        # o song n usa o pattern 1-0n, e os dois mundos meio a meio
+        for so in self.songs[:12]:
+            self.assertEqual(so["_pat"]["slot"], f"1-{so['n']:02d}")
+        self.assertEqual(sum(so["_pat"]["mundo"] == "synth" for so in self.songs[:12]), 6)
 
     def test_os_gerados_estao_em_dia_com_o_yaml(self):
         # quem muda o show.yaml roda `python3 show.py tudo` antes do commit
@@ -3704,6 +3711,8 @@ class TesteShow(unittest.TestCase):
         h, m = sh.gerar_folha(self.pats, self.songs, self.presets, meta, self.fonte["kits"])
         quer[os.path.join(sh.SAIDA, "folha.html")], quer[os.path.join(sh.SAIDA, "folha.md")] = h, m
         quer[os.path.join(sh.SAIDA, "sub37.md")] = sh.gerar_sub37_md(self.presets, meta)
+        h, m = sh.gerar_gm800(sh.cenas_gm800(self.fonte), self.songs, meta, self.fonte["gm800"]["geral"])
+        quer[os.path.join(sh.SAIDA, "gm800.html")], quer[os.path.join(sh.SAIDA, "gm800.md")] = h, m
         for p in self.pats:
             quer[os.path.join(sh.SAIDA, "escritas", f"{p['slot']}-{p['nome']}.txt")] = sh.texto_escritas(p)[0]
         for caminho, texto in quer.items():
@@ -3736,7 +3745,7 @@ class TesteShow(unittest.TestCase):
 
     def test_last_trk_liga_o_proprio_e_desliga_os_outros(self):
         import ritmos
-        p2 = next(p for p in self.pats if p["nome"] == "P2")["ritmo"]   # RS 12, LT 7, HT 10
+        p2 = next(p for p in self.pats if p["nome"] == "T2")["ritmo"]   # RS 12, LT 7, HT 10
         lidos = {v: {tr: [0] * 131 for tr in range(10)} for v in ritmos.expandir(p2)}
         cab = [0] * 248
         cab[campos.CAB_TRK_SW + 6] = 1                       # o CH tinha FIRST/LAST proprio
@@ -3756,15 +3765,95 @@ class TesteShow(unittest.TestCase):
         with self.assertRaises(ValueError):
             ritmos.validar(dict(p2, last_trk={"MT": 8}))
 
-    def test_heranca_das_irmas(self):
-        por = {p["nome"]: p["ritmo"] for p in self.pats}
-        for var, linhas in por["P1b"]["variacoes"].items():
-            self.assertNotIn("CC", linhas, var)              # P1 sem shaker
-        self.assertIn("CC", por["P1"]["variacoes"]["A"])
-        self.assertNotIn("CH", por["P4b"]["variacoes"]["C"])
-        self.assertEqual(por["P1b"]["bpm"], 122)
-        self.assertEqual(por["P1b"]["last_trk"], {"RS": 12})  # herdado
-        self.assertNotIn("CC", por["P6b"]["variacoes"]["D"])  # sem crash
+    def test_heranca_da_irma(self):
+        por = {p["nome"]: p for p in self.pats}
+        s1, s1b = por["S1"], por["S1b"]
+        self.assertEqual(s1b["ritmo"]["variacoes"], s1["ritmo"]["variacoes"])   # a mesma bateria
+        self.assertEqual((s1b["bpm"], s1b["mundo"], s1b["shuffle"], s1b["kit_id"]), (90, "synth", 30, "KS"))
+        self.assertEqual(s1b["tom"], "Ré menor")
+        # outra ordem de variacoes: a song 12 tem secoes proprias
+        s12 = next(so for so in self.songs if so["n"] == 12)
+        self.assertEqual([sec["var"] for sec in s12["_secoes"]][:3], ["A", "C", "B"])
+
+    def test_template_por_mundo(self):
+        tpl = self.fonte["template_secoes"]
+        for so in self.songs:
+            if so.get("secoes"):
+                continue
+            self.assertIs(so["_secoes"], tpl[so["_pat"]["mundo"]], so["n"])
+        s1 = next(so for so in self.songs if so["n"] == 1)
+        self.assertEqual(s1["_secoes"][0]["modo"], "WAIT")    # synthwave: intro so bateria, WAIT
+        s3 = next(so for so in self.songs if so["n"] == 3)
+        self.assertEqual(s3["_secoes"][0]["modo"], "LOOP 16x")
+
+    def test_shuffle_e_de_painel_nao_vira_escrita(self):
+        # o shuffle nao e gravavel: muda-lo nao muda nenhuma escrita do Play
+        sh = self.show
+        s1 = next(p for p in self.pats if p["nome"] == "S1")
+        self.assertEqual(s1["shuffle"], 30)
+        self.assertNotIn("shuffle", s1["ritmo"])
+        self.assertIn("Shuffle +30", s1["ritmo"]["obs"])
+        sem = dict(s1, shuffle=0)
+        self.assertEqual(sh.escritas_do_pattern(s1), sh.escritas_do_pattern(sem))
+        for ruim in (101, -101, 1.5, True, "30"):
+            f = copy.deepcopy(self.fonte)
+            f["padroes"]["S1"]["shuffle"] = ruim
+            with self.assertRaises(sh.ErroShow):
+                sh.compilar(f)
+
+    def test_transicoes_toda_troca_de_kit_numa_ponte_de_pad(self):
+        sh = self.show
+        antes = None
+        for so in self.songs:
+            if so.get("seguranca"):
+                continue
+            if antes is not None and so["_pat"]["kit_id"] != antes["_pat"]["kit_id"]:
+                self.assertEqual(so["transicao"], "pad", so["n"])
+            antes = so
+        s6 = next(so for so in self.songs if so["n"] == 6)
+        s5 = next(so for so in self.songs if so["n"] == 5)
+        self.assertEqual(s6["transicao"], "half-time")
+        self.assertEqual((s6["_pat"]["kit_id"], s6["_pat"]["bpm"]), (s5["_pat"]["kit_id"], s5["_pat"]["bpm"]))
+
+        def com(n, **mud):
+            f = copy.deepcopy(self.fonte)
+            next(so for so in f["songs"] if so["n"] == n).update(mud)
+            return f
+        for f in (com(3, transicao="direta"),          # troca de kit sem stop
+                  com(2, transicao="half-time"),       # 88 -> 100 nao e half-time
+                  com(1, transicao="pad"),             # a primeira e 'inicio'
+                  com(4, transicao="inicio"),
+                  com(4, transicao="voa")):
+            with self.assertRaises(sh.ErroShow):
+                sh.validar_tudo(f)
+
+    def test_gm800_cenas_e_referencias(self):
+        sh = self.show
+        cenas = sh.cenas_gm800(self.fonte)
+        for so in self.songs:
+            if so["_cena"]:
+                self.assertIn(so["n"], so["_cena"]["songs"])
+        self.assertEqual(sum(1 for so in self.songs if so["_cena"]), 10)
+        for c in cenas.values():
+            self.assertEqual(c["partes"][0]["papel"] in ("pad", "textura"), True, c["id"])
+
+        def com(mexe):
+            f = copy.deepcopy(self.fonte)
+            mexe(f)
+            return f
+        ruins = [
+            lambda f: f["gm800"]["cenas"][0]["partes"][0].update(tone="1001"),
+            lambda f: f["gm800"]["cenas"][0]["partes"][0].update(papel="baixo"),
+            lambda f: f["gm800"]["cenas"][0].update(partes=[]),
+            lambda f: f["gm800"]["cenas"][1].update(id="G01"),
+            lambda f: f["songs"][3].update(gm800="G99"),
+            lambda f: f["songs"][3].update(gm800="G01"),        # a G01 nao lista a song 4
+        ]
+        for mexe in ruins:
+            with self.assertRaises(sh.ErroShow):
+                sh.validar_tudo(com(mexe))
+        _h, m = sh.gerar_gm800(cenas, self.songs, self.fonte["show"], self.fonte["gm800"]["geral"])
+        self.assertIn("NÃO foram conferidos", m)            # os numeros da Sound List
 
     def test_linha_campos_por_char_e_erros(self):
         sh = self.show
@@ -3782,7 +3871,7 @@ class TesteShow(unittest.TestCase):
         with self.assertRaises(sh.ErroShow):
             sh.x_do_slot("9-01")
 
-    def test_set_cabe_em_tres_horas_e_tem_tres_trocas_de_kit(self):
+    def test_set_cabe_em_tres_horas_e_tem_quatro_trocas_de_kit(self):
         total, kit_antes, trocas = 0.0, None, 0
         for so in self.songs:
             if so.get("seguranca"):
@@ -3793,7 +3882,7 @@ class TesteShow(unittest.TestCase):
             kit_antes = k
         self.assertLessEqual(total, 3 * 3600)
         self.assertGreater(total, 2.5 * 3600)
-        self.assertEqual(trocas, 3)
+        self.assertEqual(trocas, 4)                          # entrada das songs 3, 7, 9 e 12
 
     def test_sub37_passos_e_a_entrada_com_porta_falsa(self):
         sh = self.show
@@ -3807,7 +3896,8 @@ class TesteShow(unittest.TestCase):
             def __init__(self): self.msgs = []
             def send_bytes(self, b): self.msgs.append(list(b))
         porta, perguntas = Porta(), []
-        s = dict(self.presets["16-04"])                      # C3 . Eb3 C3 . G2 Bb2
+        s = {"preset": "16-99", "nome": "t", "song": 0, "rate": "1/16",
+             "_passos": sh._passos_sub37("C3 . Eb3 C3 . G2 Bb2", "t")}
         sh.entrar_sub37(s, 1, porta, entrada=perguntas.append, dormir=lambda t: None, log=lambda *a: None)
         self.assertEqual(porta.msgs[:2], [[0x90, 48, 100], [0x80, 48, 0]])
         self.assertEqual(len(porta.msgs), 2 * 5)             # 5 notas
