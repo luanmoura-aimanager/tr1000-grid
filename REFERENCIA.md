@@ -434,6 +434,7 @@ da Chart. Se a Roland publicou algum mapa SysEx, é lá. Baixar antes da C1.
 | os 8 tracks do meio (SD..CC) nos parâmetros por track: o mesmo passo do BD ao RC | **(deduzido)** — o App foi visto só no BD e no RC; SD PAN/RVB/DLY **ouvidos** no F2.2 | 7.5 |
 | **a sessão serial morre com 1–3 s sem pedido**: depois disso a máquina não responde; uma conexão nova (aperto de novo) volta na hora | **medido 10/10** (1 s ok, 3 s não; lendo a cada 1–2 s, viva por 47 s) | 2.1c |
 | model ID | **não se aplica** à serial (não é SysEx); a versão `"1.22"` vem no aperto de mão | 2.1c |
+| o LAST por track (polimetria) **escrito por nós** pelo Play (`last_trk` do show) | **não ouvido**: o portão aceita o `[84/95/106 + track]` desde a C5; o T6 do `DOMINGO.md` | 7.11 |
 | ordem dos parâmetros por bloco | **(catálogo)** | 2.2 |
 | endereços de qualquer coisa | **desconhecido** | |
 | RQ1 inválido envenena a CTRL? | **desconhecido** — tratar como sim | CLAUDE.md |
@@ -1287,6 +1288,65 @@ a aba avisa. **Não testado:** a escrita do `[96]` por nós (só o painel foi vi
   kit seguem o x do `[2]`.
 - **Não testado:** o Play inteiro na máquina, o Restaurar do kit e o som de cada kit
   sugerido.
+
+### 7.11 O show de 06/12/2026 — `set/show.yaml` e o `show.py` (05/12/2026; NÃO testado no hardware)
+
+O pedido do Luan foi um set de até 3 h com a TR-1000, o Sub 37 e o GM-800 (guitar synth),
+meio techno, meio synthwave, sem computador no palco. O Sub 37 e o GM-800 entram nas duas
+entradas mono do EXTERNAL IN (Ext In Mode = Mono, RM p.49). O sábado foi offline, sem
+hardware, e o domingo é o único dia com o equipamento. A
+auditoria do pedido está em `set/AUDITORIA.md`; o passo a passo, em `DOMINGO.md`.
+
+**A decisão:** não há `.syx`. A TR-1000 não edita pattern por SysEx (2.1c), e a chart está
+certa. A bateria do show entra pela **aba Ritmos** como o estilo **SHOW**, e o **▶ Play**
+a escreve pelo mesmo caminho dos 83 ritmos: portão, foto, diário e Restaurar. Não foi
+criado um segundo programa escrevendo na serial.
+
+**Os arquivos:**
+- `set/show.yaml` é a fonte única:
+  - 12 patterns (T1–T6 de techno, S1–S5 de synthwave, a irmã S1b por herança) + um
+    TESTE de 4 steps;
+  - 3 kits de fábrica (057, 001, 012). São 4 trocas de kit, e o `show.py` recusa uma troca
+    fora de uma ponte de pad (o stop entre BPMs);
+  - 13 songs (com `mundo`, `transicao` e a cena do GM-800), 24 presets do Sub 37 e 10 cenas
+    do GM-800.
+- `show.py` gera tudo:
+  - `set/gerado/ritmos_show.json`, que o `ritmos.py` carrega antes da biblioteca e o
+    agente leva na cópia (`instalar_agente.DADOS`);
+  - as grades, a folha, os presets e a ficha do GM-800 em `set/saida/`;
+  - o log das escritas, com cada pacote passado no portão offline (2420, nenhuma
+    recusada);
+  - o step entry do Sub 37 e o backup dele por SysEx.
+
+**O que mudou no `ritmos.py`:** o campo `last_trk` ({track: n}). Para cada track nele, o
+Play escreve FIRST 0, LAST n−1 e a chave `[106 + track]` = 1. Os outros tracks continuam
+perdendo o FIRST/LAST próprio, como antes. Os steps depois do LAST do track têm de ser
+pausa. **A regra do portão não mudou:** esses índices já eram aceitos desde a C5
+(REFERENCIA 7.6, CLAUDE.md).
+
+**O que fica fora da serial:**
+- **O SHUFFLE** do synthwave não é gravável (`biblioteca.py`): o `shuffle:` do pattern é
+  um passo de painel (PTN SETTING > Shuffle, RM p.26), e as grades e a folha o lembram.
+- **O GM-800:** o projeto não tem SysEx nem editor dele. As cenas saem numa ficha para
+  montar à mão (`python3 show.py gm800`), e os números dos tones da Sound List não foram
+  conferidos.
+- **O BIT RDCT** existe só num GEN de **sample** (RM p.65). O lo-fi do chillwave depende
+  do INST.
+
+**Medido / deduzido / não testado:**
+- **Medido de mesa:** todo pacote do show passa no portão, e o desfazer também
+  (`TesteShow`).
+- **Não testado:**
+  - o projeto 16;
+  - o WRITE guardando uma escrita nossa;
+  - o LAST por track e o CYCLE escritos por nós;
+  - o som de tudo;
+  - o Sub 37 inteiro;
+  - o EXT IN em Mono;
+  - se a troca de kit corta o GM-800 junto;
+  - o GM-800 ignorando o Program Change da TR.
+
+  A lista completa está no fim do `DOMINGO.md`.
 
 ### 7.5 Fase 1b — as controladoras de knobs (09–10/10/2026; F2 PASSOU no hardware em 10/10)
 

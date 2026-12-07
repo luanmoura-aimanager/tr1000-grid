@@ -37,8 +37,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libasound2-dev libjack-jackd2-dev
 
-      - name: mido e python-rtmidi
-        run: python -m pip install --upgrade pip mido python-rtmidi
+      # o pyyaml: o TesteShow le o set/show.yaml (o Controller nao precisa: le o JSON)
+      - name: mido, python-rtmidi e pyyaml
+        run: python -m pip install --upgrade pip mido python-rtmidi pyyaml
 
       # falha se algum teste foi pulado: no CI o portao TEM que rodar
       - name: testes de mesa
