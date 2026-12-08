@@ -141,7 +141,7 @@ techno · 120 BPM · Fá menor · pattern 1-02 (T1) · kit 001 Dub Techno Kit ·
 | PROJECT | Track Sync = o que o teste T2 escolher |
 | PROJECT | Start Song = 1 |
 | KIT > EXT IN (cada kit) | SIDE CHAIN SOURCE = BD · SC DEPTH alto no 001 e no 012, leve no 057 |
-| PTN SETTING (cada pattern) | Kit = o da folha · KIT Ref SW = ON · Shuffle = o da grade (S1 +30, S4 +20, S1b +30) |
+| PTN SETTING (cada pattern) | o Play escreve o kit, o KIT Ref SW = ON e o Shuffle; o WRITE vai pela serial (lote.py) |
 | Song (cada uma) | SETTING: Tempo Source = PATTERN |
 | GM-800 | Sync Clock = MIDI(AUTO) · Rx Program Change OFF (ou canal 16) · EV-5 = volume |
 

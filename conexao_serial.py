@@ -61,6 +61,8 @@ def escrita_permitida(bloco, x, y, indice, valor):
         return True
     if parametros.escrita_permitida(bloco, x, y, indice, valor):
         return True
+    if campos.knob_permitido(bloco, x, y, indice, valor):       # a KNOB ASSIGN (08/12)
+        return True
     if campos.escrita_permitida(bloco, x, y, indice, valor):    # o que o painel mostrou
         return True
     if bloco not in BLOCOS_DE_STEPS or not 0 <= x < N_PATTERNS or not 0 <= y < N_TRACKS:
@@ -188,13 +190,35 @@ def leitura_permitida(bloco, x, y, indice, n):
 DESLOC_150 = 25                                      # (medido)
 BLOCOS_PATTERN = range(116, 117 + 3 * 12)            # 116..152
 FIRMWARE = {"versao": None}                          # o aperto de mao preenche
+# Os blocos de KIT na 1.50 (07-08/12/2026): o App 1.50 le cada bloco num indice
+# novo (capturas 2026-12-07-write e boot-*). So os blocos com a MESMA janela
+# (n igual) e um valor conferido no diff do painel entram aqui:
+#   5 reverb (+25: o REVERB TIME), 6 delay (+25: o FEEDBACK), 13 mixer (+24: o
+#   RVB SEND do BD e o DLY SEND do SD), 24 + 10t a KNOB ASSIGN (+25: o BD, o
+#   SD, o HT e o RS). Os outros blocos de kit seguem fechados na 1.50.
+BLOCOS_KNOB = range(24, 115, 10)                     # BD 24 .. RC 114
+DESLOC_KIT_150 = {5: 25, 6: 25, 13: 24, **{b: 25 for b in BLOCOS_KNOB}}
+# as janelas (logicas, da 1.22) onde a 1.50 foi conferida: escrita so nelas
+JANELAS_150 = {5: (2368, 14), 6: (2407, 21), 13: (556, 9),
+               **{b: (624, 40) for b in BLOCOS_KNOB}}
 
 
 def deslocamento(bloco):
     """Quanto somar ao indice logico (o da 1.22) no pacote, nesta maquina."""
-    if FIRMWARE["versao"] == "1.50" and bloco in BLOCOS_PATTERN:
-        return DESLOC_150
+    if FIRMWARE["versao"] == "1.50":
+        if bloco in BLOCOS_PATTERN:
+            return DESLOC_150
+        return DESLOC_KIT_150.get(bloco, 0)
     return 0
+
+
+def escrevivel_na_150(bloco, indice):
+    """Na 1.50 so se escreve no bloco 3, nos de pattern e nas janelas de kit
+    conferidas (indice logico)."""
+    if bloco == 3 or bloco in BLOCOS_PATTERN:
+        return True
+    j = JANELAS_150.get(bloco)
+    return j is not None and j[0] <= indice < j[0] + j[1]
 
 
 def conferir_pacote(pac):
@@ -209,9 +233,9 @@ def conferir_pacote(pac):
         b, x, y, i = struct.unpack_from("<HHHH", c, 1)
         e = (b, x, y, i - deslocamento(b))
         v = struct.unpack_from("<I", c, 9)[0]
-        if FIRMWARE["versao"] == "1.50" and b != 3 and b not in BLOCOS_PATTERN:
-            raise PermissionError(f"escrita no bloco {b}: os blocos de kit nao foram "
-                                  "remedidos no firmware 1.50")
+        if FIRMWARE["versao"] == "1.50" and not escrevivel_na_150(b, e[3]):
+            raise PermissionError(f"escrita em {e}: esse lugar do kit nao foi "
+                                  "remedido no firmware 1.50")
         if not escrita_permitida(*e, v):
             raise PermissionError(f"escrita fora do permitido: {e} = {v:X}")
         return

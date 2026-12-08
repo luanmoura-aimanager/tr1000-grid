@@ -2,11 +2,11 @@
 
 Projeto 16 · gerado de `set/show.yaml` pelo `show.py` (não edite à mão).
 
-X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do LAST do track (não toca) · Shuffle = PTN SETTING no painel (não vai pela serial)
+X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do LAST do track (não toca) · Shuffle = o Play escreve no PTN SETTING
 
 ## 1-01 · S1 — Chillwave de abertura
 
-**SYNTHWAVE** · **Shuffle +30 (painel)** · 88 BPM · Ré menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
+**SYNTHWAVE** · **Shuffle +30** · 88 BPM · Ré menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
 
 **A**
 

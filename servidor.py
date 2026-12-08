@@ -318,7 +318,7 @@ def _ritmo(a):
     n = _faixa(a, "kit", 0, len(R.KITS) - 1)
     if not R.KITS[n]:
         raise ValueError(f"kit {n} sem nome")
-    HOST.enfileirar(HOST.motor.tocar_ritmo, id, n)
+    HOST.enfileirar(HOST.motor.tocar_ritmo, id, n, bool(a.get("mix", True)))
 
 
 ACOES = {
@@ -334,6 +334,8 @@ ACOES = {
     # o nome do pattern e o WRITE > OVERWRITE (liberados pelo Luan em 07/12/2026)
     "nome": _nome,
     "write": lambda a: HOST.enfileirar(HOST.motor.gravar_na_memoria),
+    # a KNOB ASSIGN dos CTRL no kit atual (medida 08/12/2026)
+    "knobs": lambda a: HOST.enfileirar(HOST.motor.atribuir_knobs),
     "scale": lambda a: HOST.enfileirar(HOST.motor.definir_scale, _faixa(a, "n", 0, len(campos.SCALES) - 1)),
     "fill": lambda a: HOST.enfileirar(HOST.motor.definir_fill, _faixa(a, "n", 0, 1)),
     "extremos_var": lambda a: HOST.enfileirar(HOST.motor.definir_extremos_var,

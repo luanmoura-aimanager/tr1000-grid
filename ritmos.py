@@ -221,10 +221,13 @@ def validar(r):
         if chave not in r:
             raise ValueError(f"{r.get('id', '?')}: falta {chave!r}")
     conhecidas = {"id", "nome", "estilo", "bpm", "kit", "scale", "last", "fonte", "obs",
-                  "variacoes", "chain", "mix", "last_trk"}
+                  "variacoes", "chain", "mix", "last_trk", "shuffle"}
     sobra = set(r) - conhecidas
     if sobra:
         raise ValueError(f"{r['id']}: chaves desconhecidas {sorted(sobra)}")
+    sh = r.get("shuffle", 0)
+    if isinstance(sh, bool) or not isinstance(sh, int) or not 0 <= sh <= campos.SHUFFLE_MAX:
+        raise ValueError(f"{r['id']}: shuffle {sh!r} (0..{campos.SHUFFLE_MAX}: o medido)")
     if r["kit"] not in KIT_POR_NOME:
         raise ValueError(f"{r['id']}: kit {r['kit']!r} nao esta na lista")
     if not campos.TEMPO_MIN <= round(r["bpm"] * 100) <= campos.TEMPO_MAX:

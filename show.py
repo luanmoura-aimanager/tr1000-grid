@@ -216,8 +216,8 @@ def compilar(show):
         if mundo is not None and mundo not in MUNDOS:
             raise ErroShow(f"{nome}: mundo {mundo!r} ({', '.join(MUNDOS)})")
         shuffle = p.get("shuffle", 0)
-        if isinstance(shuffle, bool) or not isinstance(shuffle, int) or not -100 <= shuffle <= 100:
-            raise ErroShow(f"{nome}: shuffle {shuffle!r} (inteiro -100..100; e de painel)")
+        if isinstance(shuffle, bool) or not isinstance(shuffle, int) or not 0 <= shuffle <= 100:
+            raise ErroShow(f"{nome}: shuffle {shuffle!r} (inteiro 0..100, o medido)")
         variacoes = {}
         for var, linhas in p["variacoes"].items():
             variacoes[var] = {tr: compilar_linha(spec, f"{nome} {var} {tr}")
@@ -232,13 +232,15 @@ def compilar(show):
             "last": 16,
             "fonte": "set/show.yaml (show.py ritmos)",
             "obs": (f"Grave no {p['slot']} do projeto {meta.get('projeto', '?')}, com o kit "
-                    f"{kit['n']:03d}; "
-                    + (f"Shuffle {shuffle:+d} no PTN SETTING (painel: nao vai pela serial); "
-                       if shuffle else "")
-                    + "depois WRITE no painel (DOMINGO.md)."),
+                    f"{kit['n']:03d}"
+                    + (f" e Shuffle {shuffle:+d}" if shuffle else "")
+                    + ": o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE "
+                    "vai pela serial (lote.py) ou pelo painel."),
             "variacoes": variacoes,
             "chain": "A",
         }
+        if shuffle:
+            r["shuffle"] = shuffle
         if p.get("last_trk"):
             r["last_trk"] = dict(p["last_trk"])
         if kit.get("mix") and not p.get("sem_mix"):
@@ -612,16 +614,16 @@ def _pagina(titulo, corpo):
 LEGENDA = ("X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · "
            "g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · "
            "F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do "
-           "LAST do track (não toca) · Shuffle = PTN SETTING no painel (não vai pela serial)")
+           "LAST do track (não toca) · Shuffle = o Play escreve no PTN SETTING")
 
 
 def _info_extra(p):
-    """O mundo e o shuffle (de painel), para o cabecalho da grade."""
+    """O mundo e o shuffle, para o cabecalho da grade."""
     partes = []
     if p.get("mundo"):
         partes.append({"techno": "TECHNO", "synth": "SYNTHWAVE"}[p["mundo"]])
     if p.get("shuffle"):
-        partes.append(f"Shuffle {p['shuffle']:+d} (painel)")
+        partes.append(f"Shuffle {p['shuffle']:+d}")
     return partes
 
 
@@ -751,7 +753,7 @@ AJUSTES_TR = [
     ("PROJECT", "Track Sync = o que o teste T2 escolher"),
     ("PROJECT", "Start Song = 1"),
     ("KIT > EXT IN (cada kit)", "SIDE CHAIN SOURCE = BD · SC DEPTH alto no 001 e no 012, leve no 057"),
-    ("PTN SETTING (cada pattern)", "Kit = o da folha · KIT Ref SW = ON · Shuffle = o da grade (S1 +30, S4 +20, S1b +30)"),
+    ("PTN SETTING (cada pattern)", "o Play escreve o kit, o KIT Ref SW = ON e o Shuffle; o WRITE vai pela serial (lote.py)"),
     ("Song (cada uma)", "SETTING: Tempo Source = PATTERN"),
     ("GM-800", "Sync Clock = MIDI(AUTO) · Rx Program Change OFF (ou canal 16) · EV-5 = volume"),
 ]

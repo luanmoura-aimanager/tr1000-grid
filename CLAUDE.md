@@ -59,6 +59,13 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
     A conexão soma o deslocamento quando o aperto de mão diz `1.50`, e o portão confere o
     endereço da 1.22 (`conexao_serial.deslocamento`). Os blocos de kit não foram remedidos:
     na 1.50 não se escreve neles (o mix do Play vira aviso).
+  - **O PTN SETTING, o mix e a KNOB ASSIGN na 1.50** (07–08/12/2026, "vc faz tudo"),
+    medidos por diff de aberturas do App com valores marcados no painel
+    (`capturas/2026-12-0[78]-boot-*.serlog`): o kit do pattern `[17]`, o KIT Ref SW `[23]`
+    e o Shuffle `[48]` (só 0..100); os blocos de kit 5, 6, 13 e a KNOB ASSIGN (24 + 10 ×
+    track, y = knob, só os CTRL 3..5, parâmetros RVB SEND 2467, DLY SEND 2468, CUTOFF
+    1556 e o decay 1). Na 1.50 o resto do kit segue fechado. O `lote.py` grava em lote
+    (Play + nome + KNOB ASSIGN + WRITE) pelo Controller.
   - **O DIRECTION** do track (`campos.STEP_DIRECAO`, o `[96]` do bloco de steps), só
     **FWD (0) e R-L (3)**, os dois medidos, liberado pelo Luan em 15/10/2026 para o Play
     da aba Ritmos deixar os tracks retos. O Play escreve as 12 variações, como o painel.

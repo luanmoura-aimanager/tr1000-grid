@@ -3787,16 +3787,17 @@ class TesteShow(unittest.TestCase):
         s2 = next(so for so in self.songs if so["n"] == 2)
         self.assertEqual(s2["_secoes"][0]["modo"], "LOOP 16x")
 
-    def test_shuffle_e_de_painel_nao_vira_escrita(self):
-        # o shuffle nao e gravavel: muda-lo nao muda nenhuma escrita do Play
+    def test_o_shuffle_vai_no_ritmo(self):
+        # desde 07/12/2026 o shuffle e escrito pelo Play (cabecalho [48], medido);
+        # so 0..100, o lado medido
         sh = self.show
         s1 = next(p for p in self.pats if p["nome"] == "S1")
         self.assertEqual(s1["shuffle"], 30)
-        self.assertNotIn("shuffle", s1["ritmo"])
+        self.assertEqual(s1["ritmo"]["shuffle"], 30)
         self.assertIn("Shuffle +30", s1["ritmo"]["obs"])
-        sem = dict(s1, shuffle=0)
-        self.assertEqual(sh.escritas_do_pattern(s1), sh.escritas_do_pattern(sem))
-        for ruim in (101, -101, 1.5, True, "30"):
+        t1 = next(p for p in self.pats if p["nome"] == "T1")
+        self.assertNotIn("shuffle", t1["ritmo"])
+        for ruim in (101, -1, 1.5, True, "30"):
             f = copy.deepcopy(self.fonte)
             f["padroes"]["S1"]["shuffle"] = ruim
             with self.assertRaises(sh.ErroShow):
@@ -3960,8 +3961,12 @@ class TesteFirmware150(unittest.TestCase):
         cs.FIRMWARE["versao"] = "1.22"
         self.assertEqual(cs.deslocamento(118), 0)
         cs.FIRMWARE["versao"] = "1.50"
-        self.assertEqual([cs.deslocamento(b) for b in (3, 13, 116, 118, 152, 153)],
-                         [0, 0, 25, 25, 25, 0])
+        self.assertEqual([cs.deslocamento(b) for b in (3, 13, 5, 6, 24, 114, 116, 118, 152, 153, 22)],
+                         [0, 24, 25, 25, 25, 25, 25, 25, 25, 0, 0])
+        self.assertTrue(cs.escrevivel_na_150(13, 557))            # o RVB SEND
+        self.assertFalse(cs.escrevivel_na_150(13, 600))
+        self.assertFalse(cs.escrevivel_na_150(22, 602))           # o LFO: cresceu, nao remedido
+        self.assertTrue(cs.escrevivel_na_150(64, 624 + 30))       # a KNOB ASSIGN do RS
 
     def test_o_nome_do_pattern_so_ascii_imprimivel(self):
         cs = conexao_serial
@@ -3984,6 +3989,37 @@ class TesteFirmware150(unittest.TestCase):
         self.assertTrue(ts.resposta_comando(resp, 0x22))
         self.assertIsNone(ts.resposta_comando(resp, 0x27))
         self.assertIsNone(ts.resposta_comando(ts.OVERWRITE_PTN_KIT, 0x22))   # o nosso, nao o dela
+
+    def test_ptn_setting_e_knob_assign_no_portao(self):
+        cs = conexao_serial
+        ok = cs.escrita_permitida
+        cab = campos.INI_CAB
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_KIT, 56))
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_KIT_REF, 1))
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_SHUFFLE, 37))
+        self.assertFalse(ok(116, 0, 0, cab + campos.CAB_SHUFFLE, campos.u32(-10)))   # negativo
+        self.assertFalse(ok(116, 0, 0, cab + campos.CAB_KIT_REF, 2))
+        k = campos.KNOB_INI
+        self.assertTrue(ok(24, 56, 3, k + campos.KNOB_PARAM, campos.KP_RVB))
+        self.assertTrue(ok(64, 56, 3, k + campos.KNOB_MAX + 1, 1000))
+        self.assertTrue(ok(24, 56, 5, k + campos.KNOB_SW + 1, 1))
+        self.assertFalse(ok(24, 56, 0, k + campos.KNOB_PARAM, campos.KP_RVB))   # o TUNE fica
+        self.assertFalse(ok(24, 56, 3, k + campos.KNOB_PARAM, 38))              # GEN A DECAY: fora
+        self.assertFalse(ok(25, 56, 3, k + campos.KNOB_PARAM, campos.KP_RVB))   # bloco errado
+        self.assertFalse(ok(24, 56, 3, k + 12, 0))                              # campo nao medido
+
+    def test_o_plano_dos_knobs(self):
+        m = motor.Motor.__new__(motor.Motor)
+        p = m.plano_dos_knobs()
+        self.assertEqual([a[0] for a in p[(0, campos.KNOB_CTRL1)]], [campos.KP_RVB])
+        self.assertEqual([a[0] for a in p[(0, campos.KNOB_CTRL3)]], [campos.KP_CUTOFF, campos.KP_DECAY])
+        self.assertEqual([a[0] for a in p[(4, campos.KNOB_CTRL1)]], [campos.KP_RVB, campos.KP_DLY])
+        self.assertNotIn((4, campos.KNOB_CTRL2), p)
+        for (t, y), atribs in p.items():
+            for par, mn, mx in atribs:
+                k = campos.KNOB_INI
+                for pos, v in ((campos.KNOB_PARAM, par), (campos.KNOB_MIN, mn), (campos.KNOB_MAX, mx)):
+                    self.assertTrue(conexao_serial.escrita_permitida(24 + 10 * t, 0, y, k + pos, v))
 
     def test_o_portao_confere_o_logico(self):
         cs = conexao_serial
