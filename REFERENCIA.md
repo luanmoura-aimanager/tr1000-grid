@@ -1429,6 +1429,30 @@ Tudo vai para a `parametros.py`, com a captura de origem.
   lê de volta, um a um, cada parâmetro que escreve. Nos blocos de kit e de pattern, as
   faixas lidas com x = 0 valem para todo x de 0..127.
 
+### 7.12 O firmware 1.50, o WRITE pela serial, o PTN SETTING e a KNOB ASSIGN (07–08/12/2026)
+
+A TR-1000 foi atualizada para o **firmware 1.50** pelo Roland Cloud Manager (o App foi a 1.50 junto).
+O que mudou e o que foi medido, na ordem:
+
+| o quê | como se descobriu | resultado |
+|---|---|---|
+| **Blocos de pattern +25** | o Play falhou (a 1ª escrita sem `03`; DIRECTION lido = 100); as fotos da sessão do 1-01 de outubro (1.22) contra a de hoje: cabeçalho (223 valores) e steps (12 variações × 10 tracks) **iguais 25 índices adiante**; o App 1.50 lê 116 em 1013, 117+3v em 1261, 118+3v em 1274, 119+3v em 1405 | `conexao_serial.deslocamento`: a conexão soma, o portão confere o endereço da 1.22. **Provado**: o TESTE no 1-16 escrito, ouvido e sobrevivendo a religar |
+| **O nome do pattern** | `[0..15]` do cabeçalho, lido desde a 1ª foto | escrito pela serial, conferido no visor |
+| **O WRITE** | captura do App 1.50 (`2026-12-07-write`): "Write Kit" = pacote curto `0x27`, "OVERWRITE (PTN/KIT)" = `0x22` (`14 08 41 F2 22 00 00 00 00 10 56 05`); a TR responde `14 08 F0 00 22 … 02` em ~1 s | `ConexaoSerial.overwrite`. **Provado**: o nome "WRITE OK" sobreviveu a religar |
+| **Edição sem WRITE** | 6 patterns escritos em sequência, sem WRITE entre eles | todos ficaram: a TR guarda a edição de vários patterns até desligar |
+| **PTN SETTING** | diff de duas aberturas do App, com valores marcados no painel (`2026-12-07-boot-antes/depois`) | `[17]` kit do pattern (0-based; **provado**: o 1-01 passou a chamar o kit 57), `[19]` Flam Space, `[22]` Accent Depth, `[23]` KIT Ref SW, `[24]` Master Prob, `[48]` Shuffle (+37 → 37) |
+| **Blocos de kit na 1.50** | as janelas que o App 1.50 lê, e o diff | 5 reverb +25 (REVERB TIME), 6 delay +25 (FEEDBACK), 13 mixer +24 (RVB/DLY SEND). Os outros andaram 24..69 e alguns cresceram: **fechados** na 1.50 |
+| **KNOB ASSIGN** | três diffs (`boot-depois`, `-depois2`, `-depois3`) | bloco **24 + 10 × track**, x = kit, **y = knob** (0 TUNE, 1 DECAY, 2 MIX, 3 CTRL1 — o CTRL único do RS..RC —, 4 CTRL2, 5 CTRL3), índice 624 (+25), 6 atribuições: `[0..5]` liga, `[18..23]` mín, `[24..29]` máx (× 10 %), `[30..35]` parâmetro. Códigos: **2467 RVB SEND, 2468 DLY SEND** (iguais em todo track), **1556 FLT A CUTOFF** (0 = 8,2 Hz … 1000 = 44701 Hz), **1** = o decay do knob DECAY. O "GEN A DECAY" muda com o instrumento (38 no BD, 74 no HT): fora |
+
+**O que o Controller faz agora** (decisões do Luan: "vc faz tudo"): o Play escreve também o kit do
+pattern, o KIT Ref SW = ON e o shuffle; a ação `knobs` põe CTRL1 = RVB SEND, CTRL2 = DLY SEND,
+CTRL3 = CUTOFF (200..1000) + decay (500..1500) nos tracks de 3 CTRL e RVB + DLY no CTRL único; a
+ação `write` grava. O `lote.py` faz tudo em lote: o show (1-01..1-06, 1-16) e os 83 ritmos da aba
+Ritmos de 2-01 a 7-03.
+
+**Não verificado de ouvido:** os knobs atribuídos girando (a escrita foi confirmada pela máquina),
+o shuffle soando, o mix na 1.50, o negativo do shuffle (fora).
+
 ## 8. Ideias registradas, não implementadas
 
 - **Side chain e routing matrix no Launchpad** (pedido do Luan, 10/10/2026, a planejar):

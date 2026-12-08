@@ -14,6 +14,7 @@
 >
 > - O teste TESTE fica no 1-16. O resto deste roteiro ainda fala dos slots 1-xx do show de 3 h: **valem o `set/saida/folha.md` e a tabela acima.**
 > - O Sub 37 usa 16-01..16-07 (song n → 16-n), e o GM-800, 7 cenas (G01, G03, G05, G06, G10, G08, G13).
+> - **Desde 08/12/2026 nada disso é de painel:** o `python3 lote.py show` (Controller em ON) grava cada pattern com o kit do pattern, o KIT Ref, o shuffle, o mix, o nome, os CTRL (RVB/DLY SEND; CTRL3 = cutoff + decay) e o WRITE. Os passos de PTN SETTING, Shuffle e WRITE da seção 3A ficam só como plano B. A biblioteca (83 ritmos) está de 2-01 a 7-03 (`lote.py biblioteca`). REFERENCIA 7.12.
 > - **A TR está no firmware 1.50** (o show foi medido na 1.22). O Luan decidiu não refazer a verificação de leitura: o T1 no 1-16 passou na 1.50 com a correção dos 25 índices (fase 3c): 18 escritas aceitas.
 
 Este roteiro é para seguir **um passo de cada vez, sem pensar**:
