@@ -1245,6 +1245,14 @@ class Motor:
     def definir_scale(self, n):
         self._cab(campos.CAB_SCALE, n)
 
+    def definir_nome(self, texto):
+        """O nome do pattern da tela (liberado pelo Luan em 07/12/2026): ate
+        16 chars ASCII imprimiveis, completados com espaco como os de fabrica."""
+        texto = texto.ljust(campos.N_NOME)[:campos.N_NOME]
+        for i, ch in enumerate(texto):
+            self._cab(campos.CAB_NOME + i, ord(ch))
+        self.log(f"nome do pattern {ts.nome_do_pattern(self.x_pattern)}: {texto.rstrip()!r}")
+
     def definir_fill(self, n):
         self._cab(campos.CAB_FILL, n)
 

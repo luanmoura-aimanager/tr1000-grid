@@ -262,6 +262,15 @@ def _exec(a):
     HOST.enfileirar(HOST.motor.executar, tipo, EXEC_OK[tipo](a["arg"]))
 
 
+def _nome(a):
+    """O nome do pattern da tela: ate 16 chars ASCII imprimiveis."""
+    texto = str(a["texto"])
+    if not 0 < len(texto) <= campos.N_NOME or any(
+            not campos.NOME_MIN <= ord(c) <= campos.NOME_MAX for c in texto):
+        raise ValueError("nome: 1 a 16 caracteres ASCII, sem acento")
+    HOST.enfileirar(HOST.motor.definir_nome, texto)
+
+
 def _campo_step(a):
     nome = str(a["nome"])
     if nome not in campos.CAMPOS_STEP:
@@ -322,6 +331,8 @@ ACOES = {
                                            _faixa(a, "mascara", 1, (1 << campos.N_VARS) - 1)),
     "tempo": lambda a: HOST.enfileirar(HOST.motor.definir_tempo,
                                        _faixa(a, "x100", campos.TEMPO_MIN, campos.TEMPO_MAX)),
+    # o nome do pattern (liberado pelo Luan em 07/12/2026)
+    "nome": _nome,
     "scale": lambda a: HOST.enfileirar(HOST.motor.definir_scale, _faixa(a, "n", 0, len(campos.SCALES) - 1)),
     "fill": lambda a: HOST.enfileirar(HOST.motor.definir_fill, _faixa(a, "n", 0, 1)),
     "extremos_var": lambda a: HOST.enfileirar(HOST.motor.definir_extremos_var,

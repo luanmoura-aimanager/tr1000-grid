@@ -54,6 +54,11 @@ CAB_FIRST_TRK, CAB_LAST_TRK = 84, 95           # + track, 0-based (c5c / c5)
 CAB_TRK_SW = 106                               # + track: o track tem FIRST/LAST proprio
 CAB_FILL = 119                                 # 0 FILL1, 1 FILL2 (c5); 2-3 NAO medidos
 CAB_TEMPO = 16                                 # tempo x 100 do pattern, com centesimos (c5d)
+# o NOME do pattern: 16 chars ASCII, um por u32, no [0..15] (lido desde a 1a
+# foto: "Dub Techno" + espacos). A escrita, liberada pelo Luan em 07/12/2026
+# para nomear os patterns do show: so ASCII imprimivel (sem acento).
+CAB_NOME, N_NOME = 0, 16
+NOME_MIN, NOME_MAX = 0x20, 0x7E
 SCALES = ["8th(T)", "16th(T)", "16th", "32nd"]
 
 # ── no bloco 3 (estado da maquina, x 0) ───────────────────────
@@ -104,6 +109,8 @@ def eh_alt(valor):
 def _no_cab(indice):
     """(minimo, maximo) do campo do cabecalho nesse indice, ou None."""
     p = indice - INI_CAB
+    if CAB_NOME <= p < CAB_NOME + N_NOME:
+        return NOME_MIN, NOME_MAX
     if p == CAB_VARIACOES:
         return 1, (1 << N_VARS) - 1             # pelo menos uma variacao
     if p == CAB_SCALE:

@@ -3963,6 +3963,15 @@ class TesteFirmware150(unittest.TestCase):
         self.assertEqual([cs.deslocamento(b) for b in (3, 13, 116, 118, 152, 153)],
                          [0, 0, 25, 25, 25, 0])
 
+    def test_o_nome_do_pattern_so_ascii_imprimivel(self):
+        cs = conexao_serial
+        ok = cs.escrita_permitida
+        self.assertTrue(ok(116, 0, 0, campos.INI_CAB + 0, ord("S")))
+        self.assertTrue(ok(116, 127, 0, campos.INI_CAB + 15, 0x20))
+        self.assertFalse(ok(116, 0, 0, campos.INI_CAB + 0, 0xE9))       # e com acento
+        self.assertFalse(ok(116, 0, 0, campos.INI_CAB + 0, 0x0A))
+        self.assertFalse(ok(116, 0, 1, campos.INI_CAB + 0, ord("S")))   # so y 0
+
     def test_o_portao_confere_o_logico(self):
         cs = conexao_serial
         cs.FIRMWARE["versao"] = "1.50"

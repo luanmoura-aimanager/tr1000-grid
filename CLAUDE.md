@@ -52,6 +52,13 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
     **accent fica de fora**: é feito no painel. O ROTEIRO-F3 (12/10/2026) provou de
     ouvido quase todos (REFERENCIA 7.8); o CYCLE, o FILL 3/4 e o FIRST/LAST por track
     ainda não foram conferidos, e o LED do STEP LOOP do painel não acompanha o `[150]`.
+  - **O NOME do pattern** (`campos.CAB_NOME`, o `[0..15]` do cabeçalho, 16 chars, um por
+    u32), só ASCII imprimível (0x20..0x7E), liberado pelo Luan em 07/12/2026 para nomear
+    os patterns do show (`motor.definir_nome`, ação `nome`).
+  - **O firmware 1.50** (07/12/2026): os blocos de pattern (116..152) andaram 25 índices.
+    A conexão soma o deslocamento quando o aperto de mão diz `1.50`, e o portão confere o
+    endereço da 1.22 (`conexao_serial.deslocamento`). Os blocos de kit não foram remedidos:
+    na 1.50 não se escreve neles (o mix do Play vira aviso).
   - **O DIRECTION** do track (`campos.STEP_DIRECAO`, o `[96]` do bloco de steps), só
     **FWD (0) e R-L (3)**, os dois medidos, liberado pelo Luan em 15/10/2026 para o Play
     da aba Ritmos deixar os tracks retos. O Play escreve as 12 variações, como o painel.
