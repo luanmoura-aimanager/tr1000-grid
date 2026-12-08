@@ -3972,6 +3972,19 @@ class TesteFirmware150(unittest.TestCase):
         self.assertFalse(ok(116, 0, 0, campos.INI_CAB + 0, 0x0A))
         self.assertFalse(ok(116, 0, 1, campos.INI_CAB + 0, ord("S")))   # so y 0
 
+    def test_o_overwrite_e_o_pacote_exato_da_captura(self):
+        cs, ts = conexao_serial, tr1000_serial
+        cs.conferir_pacote(ts.OVERWRITE_PTN_KIT)
+        self.assertEqual(ts.OVERWRITE_PTN_KIT[4], 0x22)
+        for outro in (bytes.fromhex("14 08 41 F2 27 00 00 00 00 22 56 05"),   # o Write Kit
+                      bytes.fromhex("14 08 41 F2 22 00 00 00 00 10 56 06")):
+            with self.assertRaises(PermissionError):
+                cs.conferir_pacote(outro)
+        resp = bytes.fromhex("14 08 F0 00 22 00 00 00 00 80 00 02")
+        self.assertTrue(ts.resposta_comando(resp, 0x22))
+        self.assertIsNone(ts.resposta_comando(resp, 0x27))
+        self.assertIsNone(ts.resposta_comando(ts.OVERWRITE_PTN_KIT, 0x22))   # o nosso, nao o dela
+
     def test_o_portao_confere_o_logico(self):
         cs = conexao_serial
         cs.FIRMWARE["versao"] = "1.50"

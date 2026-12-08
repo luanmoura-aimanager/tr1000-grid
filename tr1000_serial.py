@@ -208,6 +208,22 @@ def _endereco(c):
 # usar exatamente um valor visto e o jeito de nao inventar nada.
 # ─────────────────────────────────────────────────────────────
 APERTO = bytes.fromhex("94 02 40 F0 FE C0 00 00 00 84 03 03")       # (medido 08/10)
+# O OVERWRITE (pattern + kit) do App 1.50, o mesmo do WRITE > OVERWRITE do
+# painel: um pacote curto, comando 0x22, tipo 05. Copiado byte a byte da
+# captura 2026-12-07-write (o Luan: "write kit, depois overwrite do pattern e
+# kit"). A maquina responde 14 08 F0 00 22 ... 02 depois de ~1 s (a gravacao).
+# O Write Kit sozinho e o 0x27 (mesma captura); nao e usado.
+OVERWRITE_PTN_KIT = bytes.fromhex("14 08 41 F2 22 00 00 00 00 10 56 05")  # (medido 07/12)
+CMD_OVERWRITE = 0x22
+
+
+def resposta_comando(pac, cmd):
+    """True se o pacote e a resposta da maquina (curto, origem F0) ao comando
+    `cmd`; None se nao e."""
+    if (len(pac) == 12 and pac[0] & 0x7F == PAC_CURTO and pac[2] == 0xF0
+            and pac[4] == cmd):
+        return True
+    return None
 POLL = bytes.fromhex("14 08 40 F0 9B 00 00 00 00 00 00 05")         # (medido 08/10)
 CAB_ESCRITA = bytes.fromhex("15 08 41 F2 01 00 00 00 C0 88 06 2D")  # o do 1o 01 do knob
 CAB_LEITURA = bytes.fromhex("15 08 41 F2 00 00 00 00 40 87 06 2D")  # o do 82 de n = 1

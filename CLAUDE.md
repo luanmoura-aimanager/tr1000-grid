@@ -106,8 +106,11 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
 - **Quem escreve é o Luan:** o grid só escreve quando ele aperta um pad ou gira um knob; o
   `sessao_c3.py` só com `sim`/`--sim` digitado por ele. **O agente nunca roda uma
   escrita na máquina por conta própria.**
-- **Nada grava na memória:** o WRITE do painel continua com o Luan (critério 6 adiado).
-  Religar descarta o que não foi gravado.
+- **O WRITE pela serial** (desde 07/12/2026, liberado pelo Luan): o OVERWRITE do pattern
+  e do kit atuais (`ts.OVERWRITE_PTN_KIT`, o pacote curto `0x22` copiado byte a byte da
+  captura `2026-12-07-write` do App 1.50; ação `write`, `motor.gravar_na_memoria`). Só
+  com o Luan pedindo. O Write Kit sozinho (`0x27`) não está liberado. Religar descarta o
+  que não passou por um WRITE (do painel ou este).
 
 ## As armadilhas da TR-8S, a remedir aqui
 

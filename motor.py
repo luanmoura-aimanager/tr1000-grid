@@ -1245,6 +1245,23 @@ class Motor:
     def definir_scale(self, n):
         self._cab(campos.CAB_SCALE, n)
 
+    def gravar_na_memoria(self):
+        """O WRITE > OVERWRITE do pattern e do kit atuais, pela serial
+        (liberado pelo Luan em 07/12/2026). So com o Luan pedindo."""
+        if self.conexao is None:
+            self.log("(!) ligue (ON) antes do WRITE")
+            return
+        if self.ritmo_passos is not None:
+            self.log("(!) espere o Play terminar antes do WRITE")
+            return
+        nome = ts.nome_do_pattern(self.x_pattern) if self.x_pattern is not None else "?"
+        try:
+            self.conexao.overwrite()
+        except (cs.ErroConexao, PermissionError) as e:
+            self.log(f"(!) WRITE do {nome} falhou: {e}")
+            return
+        self.log(f"WRITE (OVERWRITE pattern + kit) do {nome}: a maquina confirmou")
+
     def definir_nome(self, texto):
         """O nome do pattern da tela (liberado pelo Luan em 07/12/2026): ate
         16 chars ASCII imprimiveis, completados com espaco como os de fabrica."""

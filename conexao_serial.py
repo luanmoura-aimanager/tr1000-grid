@@ -202,6 +202,8 @@ def conferir_pacote(pac):
     O pacote vem com o indice fisico; a regra e a do indice logico (1.22)."""
     if pac == ts.APERTO:
         return
+    if pac == ts.OVERWRITE_PTN_KIT:                  # liberado pelo Luan em 07/12/2026
+        return
     c = ts.carga(pac)
     if c[:1] == bytes([ts.ESCREVER]) and len(c) == 13:
         b, x, y, i = struct.unpack_from("<HHHH", c, 1)
@@ -391,6 +393,14 @@ class ConexaoTR1000:
             raise ErroConexao("a maquina nao respondeu ao aperto de mao em 1 s")
         FIRMWARE["versao"] = v                          # o deslocamento depende dela
         return v
+
+    def overwrite(self, espera=5.0):
+        """O WRITE > OVERWRITE: grava na memoria o pattern e o kit atuais, como
+        o painel (liberado pelo Luan em 07/12/2026). Uma vez, sem repetir."""
+        self._mandar(ts.OVERWRITE_PTN_KIT)
+        if self._esperar(lambda p: ts.resposta_comando(p, ts.CMD_OVERWRITE), espera) is None:
+            raise ErroConexao(f"a maquina nao confirmou o OVERWRITE em {espera:.0f} s")
+        return True
 
     def manter_viva(self):
         """Um pedido qualquer: a menor faixa do bloco 3 que o App leu."""
