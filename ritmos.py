@@ -65,11 +65,11 @@ TRACKS_LAYER = 4                                # BD SD LT HT: slots 0 e 1
 NEUTRO = {"prob": 100, "sub": 0, "cycle": 0, "start": 0}
 SLOT_PAUSA = ts.SLOT_PAUSA
 
-# Os nomes de kit da maquina do Luan: a lista 0c que a TR-1000 manda ao App
+# Os nomes de kit da maquina do Luan no firmware 1.22: a lista 0c que a TR-1000 manda ao App
 # (capturas/2026-10-08-s0-autoteste.serlog, carga "0c <indice u16> <16 chars>";
 # o TesteRitmos redecodifica a captura e confere). 64..127 vieram vazios.
 # O indice = o Program Change no Kit Ch. e DEDUCAO (nao medido: ROTEIRO-F5).
-KITS = [
+KITS_122 = [
     "Dub Techno Kit", "Groovy Beach", "Tough Luck", "Nothing Static",          # 0
     "Downstep Life", "Tape Wave", "Slide MORPH !", "Subroot",                  # 4
     "Circuit Hop Kit", "Uncut Rhythm Kit", "Pumps Kit", "HardTechnoKit",       # 8
@@ -87,7 +87,28 @@ KITS = [
     "707 Kit 1", "707 Kit 2", "727 Kit 1", "727 Kit 2",                        # 56
     "626 Kit 1", "626 Kit 2", "9X & 727 Kit", "707 & 727 Kit",                 # 60
 ]
-KIT_POR_NOME = {n: i for i, n in enumerate(KITS)}
+# A lista do firmware 1.50 (lida em 08/12/2026 no bloco 4 do projeto 16, depois do
+# IMPORT dos kits do projeto 1): o "Deep Techno Kit" saiu, os FM, o 808 OG 3 e o
+# 8X/606 trocaram de lugar e o 063 ficou vazio. E a que vale na maquina do Luan.
+KITS = [
+    "Dub Techno Kit", "Groovy Beach", "Tough Luck", "Nothing Static",          # 0
+    "Downstep Life", "Tape Wave", "Slide MORPH !", "Subroot",                  # 4
+    "Circuit Hop Kit", "Uncut Rhythm Kit", "Pumps Kit", "HardTechnoKit",       # 8
+    "Rogue Drift", "Shuffle Inside", "Weoow...", "Interjection",               # 12
+    "Eccentric", "Glitchy DnB Kit", "eVAporate", "Chrome Ghost",               # 16
+    "Slant Deck", "Laidback", "Trance Kit", "Check",                           # 20
+    "Aussie House Kit", "Trash Fence", "Rise", "Westend Kit",                  # 24
+    "Jungle Kit", "Backline Kit", "Teccaeton Kit", "Hard Perc Kit",            # 28
+    "Ground Swell", "Regular Kit", "Lofi Kit", "FM Bend Kit",                  # 32
+    "FM Clean Kit", "FM Dirty Kit", "FM Mix Kit", "TR-808-1000",               # 36
+    "TR-808 OG 1", "TR-808 OG 2", "TR-909-1000", "TR-808 OG 3",                # 40
+    "TR-909 OG 1", "TR-909 OG 2", "TR-909 OG 3", "808 Kit",                    # 44
+    "909 Kit", "808 & 8X Kit", "CR-78 Kit", "8X Kit 1",                        # 48
+    "606 Kit", "8X Kit 2", "9X Kit", "707 Kit 1",                              # 52
+    "707 Kit 2", "727 Kit 1", "727 Kit 2", "626 Kit 1",                        # 56
+    "626 Kit 2", "9X & 727 Kit", "", "707 & 727 Kit",                          # 60
+]
+KIT_POR_NOME = {n: i for i, n in enumerate(KITS) if n}
 
 # Um step que toca: a velocity, os slots (0 = layer A, 1 = layer B) e os
 # campos do step (os que o ritmo nao diz voltam ao NEUTRO)

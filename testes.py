@@ -3166,8 +3166,8 @@ class TesteRitmos(unittest.TestCase):
             if d == "RX" and c[:1] == b"\x0c" and len(c) >= 19:
                 nomes[c[1] | c[2] << 8] = c[3:19].decode("ascii").rstrip()
         self.assertEqual(len(nomes), 128)
-        self.assertEqual([nomes[i] for i in range(len(ritmos.KITS))], ritmos.KITS)
-        self.assertEqual({nomes[i] for i in range(len(ritmos.KITS), 128)}, {""})
+        self.assertEqual([nomes[i] for i in range(len(ritmos.KITS_122))], ritmos.KITS_122)
+        self.assertEqual({nomes[i] for i in range(len(ritmos.KITS_122), 128)}, {""})
 
     def test_toda_escrita_de_todo_ritmo_passa_no_portao(self):
         # contra um pattern vazio (escreve tudo) e contra um cheio de outra

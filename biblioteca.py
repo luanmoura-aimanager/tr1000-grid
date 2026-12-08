@@ -521,7 +521,7 @@ RITMOS = [
     # ── techno ────────────────────────────────────────────────────────
     {
         "id": "techno_pancada", "nome": "Techno reto", "estilo": "techno",
-        "bpm": 132, "kit": "Deep Techno Kit",
+        "bpm": 132, "kit": "TR-909-1000",
         "fonte": "tr8s-grid (techno_pancada); conhecimento geral",
         "obs": "auditoria: o CH em semicolcheia abre buraco onde o OH toca",
         "variacoes": {
@@ -567,7 +567,7 @@ RITMOS = [
     },
     {
         "id": "techno_hipnotico", "nome": "Techno hipnótico", "estilo": "techno",
-        "bpm": 134, "kit": "Deep Techno Kit",
+        "bpm": 134, "kit": "TR-909-1000",
         "fonte": "tr8s-grid (techno_hipnotico); conhecimento geral (rim em ciclo de 3 "
                  "contra o 4 do bumbo)",
         "variacoes": {
@@ -586,7 +586,7 @@ RITMOS = [
     },
     {
         "id": "techno_industrial", "nome": "Industrial", "estilo": "techno",
-        "bpm": 138, "kit": "Deep Techno Kit",
+        "bpm": 138, "kit": "TR-909-1000",
         "fonte": "tr8s-grid (techno_industrial); conhecimento geral",
         "obs": "port: o MT do tr8s virou HT",
         "variacoes": {
@@ -605,7 +605,7 @@ RITMOS = [
     },
     {
         "id": "tech_house", "nome": "Tech house", "estilo": "techno",
-        "bpm": 126, "kit": "Deep Techno Kit",
+        "bpm": 126, "kit": "TR-909-1000",
         "fonte": "tr8s-grid (tech_house); conhecimento geral",
         "variacoes": {
             "A": {"BD": "x...|x...|x...|x...",
@@ -627,7 +627,7 @@ RITMOS = [
     },
     {
         "id": "minimal", "nome": "Minimal", "estilo": "techno",
-        "bpm": 128, "kit": "Deep Techno Kit",
+        "bpm": 128, "kit": "TR-909-1000",
         "fonte": "tr8s-grid (minimal); conhecimento geral",
         "variacoes": {
             "A": {"BD": "x...|x...|x...|x...",
@@ -1604,7 +1604,7 @@ RITMOS = [
     },
     {
         "id": "ebm", "nome": "EBM", "estilo": "techno",
-        "bpm": 124, "kit": "Deep Techno Kit",
+        "bpm": 124, "kit": "TR-909-1000",
         "fonte": "conhecimento geral (DAF, Front 242, Nitzer Ebb: bumbo reto, caixa "
                  "pesada no 2 e no 4; o sequenciador de baixo em semicolcheia e o motor)",
         "variacoes": {
