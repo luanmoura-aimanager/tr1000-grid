@@ -54,6 +54,55 @@ CAB_FIRST_TRK, CAB_LAST_TRK = 84, 95           # + track, 0-based (c5c / c5)
 CAB_TRK_SW = 106                               # + track: o track tem FIRST/LAST proprio
 CAB_FILL = 119                                 # 0 FILL1, 1 FILL2 (c5); 2-3 NAO medidos
 CAB_TEMPO = 16                                 # tempo x 100 do pattern, com centesimos (c5d)
+# o NOME do pattern: 16 chars ASCII, um por u32, no [0..15] (lido desde a 1a
+# foto: "Dub Techno" + espacos). A escrita, liberada pelo Luan em 07/12/2026
+# para nomear os patterns do show: so ASCII imprimivel (sem acento).
+CAB_NOME, N_NOME = 0, 16
+NOME_MIN, NOME_MAX = 0x20, 0x7E
+# o PTN SETTING (medido 07/12/2026: o Luan pos valores marcados no painel e o
+# diff de duas aberturas do App os achou; a ordem bate com o vocabulario do
+# App, capturas/catalogo-app-1.10.json, bloco pattern). Liberado pelo Luan
+# ("vc faz tudo"): o kit do pattern, o KIT Ref SW e o Shuffle (so >= 0: o
+# negativo nao foi medido).
+CAB_KIT = 17                                   # 0-based: o 1-16 de fabrica = 15 (o log: "kit 16")
+CAB_FLAM, CAB_ACC_DEPTH, CAB_KIT_REF, CAB_MSTR_PROB = 19, 22, 23, 24   # 5, 77, 0, 13 no diff
+CAB_SHUFFLE = 48                               # +37 no painel -> 37
+SHUFFLE_MAX = 100
+
+# ── a KNOB ASSIGN (medida 08/12/2026, tres diffs do painel) ──────────────────
+# Bloco 24 + 10 * track (BD 24 .. RC 114), x = o kit, y = o knob: 0 TUNE,
+# 1 DECAY, 2 MIX, 3 CTRL1 (o CTRL unico do RS..RC), 4 CTRL2, 5 CTRL3. Indice
+# logico 624 (+25 na 1.50), 40 u32, 6 atribuicoes por knob:
+#   [0..5] liga   [18..23] min   [24..29] max (x 10: 7,0 % = 70)   [30..35] o parametro
+# Os codigos (iguais em todo track): 2467 MIX RVB SEND, 2468 MIX DLY SEND,
+# 1556 FLT A CUTOFF; 1 = o decay do knob DECAY (o padrao dele). O "GEN A DECAY"
+# muda com o instrumento (38 no BD, 74 no HT do kit 16): fora.
+KNOB_BLOCO0, KNOB_INI = 24, 624
+KNOB_TUNE, KNOB_DECAY, KNOB_MIX, KNOB_CTRL1, KNOB_CTRL2, KNOB_CTRL3 = range(6)
+KNOB_SW, KNOB_MIN, KNOB_MAX, KNOB_PARAM, N_ATRIB = 0, 18, 24, 30, 6
+KP_RVB, KP_DLY, KP_CUTOFF, KP_DECAY = 2467, 2468, 1556, 1
+KNOB_PARAMS = (KP_RVB, KP_DLY, KP_CUTOFF, KP_DECAY)
+KNOB_VALOR_MAX = 2000                          # o maior max visto (o DECAY de fabrica)
+# o CUTOFF vai de 0 (8,2 Hz) a 1000 (44701 Hz), medido nos extremos do painel;
+# o CTRL3 usa 200..1000 para o som nao sumir com o knob no minimo
+KNOB_CUTOFF_MIN, KNOB_CUTOFF_MAX = 200, 1000
+KNOB_SO_CTRL = (KNOB_CTRL1, KNOB_CTRL2, KNOB_CTRL3)   # TUNE, DECAY e MIX ficam como estao
+
+
+def knob_permitido(bloco, x, y, indice, valor):
+    """A KNOB ASSIGN dos CTRL (so y 3..5), com os parametros medidos."""
+    if not (KNOB_BLOCO0 <= bloco <= KNOB_BLOCO0 + 90 and (bloco - KNOB_BLOCO0) % 10 == 0):
+        return False
+    if not 0 <= x < 128 or y not in KNOB_SO_CTRL:
+        return False
+    p = indice - KNOB_INI
+    if KNOB_SW <= p < KNOB_SW + N_ATRIB:
+        return valor in (0, 1)
+    if KNOB_MIN <= p < KNOB_MAX + N_ATRIB:
+        return 0 <= valor <= KNOB_VALOR_MAX
+    if KNOB_PARAM <= p < KNOB_PARAM + N_ATRIB:
+        return valor in KNOB_PARAMS
+    return False
 SCALES = ["8th(T)", "16th(T)", "16th", "32nd"]
 
 # ── no bloco 3 (estado da maquina, x 0) ───────────────────────
@@ -104,6 +153,14 @@ def eh_alt(valor):
 def _no_cab(indice):
     """(minimo, maximo) do campo do cabecalho nesse indice, ou None."""
     p = indice - INI_CAB
+    if CAB_NOME <= p < CAB_NOME + N_NOME:
+        return NOME_MIN, NOME_MAX
+    if p == CAB_KIT:
+        return 0, 127
+    if p == CAB_KIT_REF:
+        return 0, 1
+    if p == CAB_SHUFFLE:
+        return 0, SHUFFLE_MAX
     if p == CAB_VARIACOES:
         return 1, (1 << N_VARS) - 1             # pelo menos uma variacao
     if p == CAB_SCALE:

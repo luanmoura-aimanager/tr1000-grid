@@ -1245,6 +1245,79 @@ class Motor:
     def definir_scale(self, n):
         self._cab(campos.CAB_SCALE, n)
 
+    # A KNOB ASSIGN dos CTRL (medida 08/12/2026; decisoes do Luan): nos tracks
+    # de 3 CTRL, CTRL1 = RVB SEND, CTRL2 = DLY SEND, CTRL3 = CUTOFF + o decay;
+    # nos de 1 CTRL (RS..RC), o CTRL = RVB SEND e DLY SEND juntos.
+    KNOBS_CHEIO = 1000                          # 100,0 %
+
+    def plano_dos_knobs(self):
+        """-> {(track, knob): [(parametro, min, max), ...]} - o que cada CTRL faz."""
+        rvb = (campos.KP_RVB, 0, self.KNOBS_CHEIO)
+        dly = (campos.KP_DLY, 0, self.KNOBS_CHEIO)
+        cut = (campos.KP_CUTOFF, campos.KNOB_CUTOFF_MIN, campos.KNOB_CUTOFF_MAX)
+        dec = (campos.KP_DECAY, 500, 1500)      # a faixa do knob DECAY de fabrica
+        plano = {}
+        for t in range(N_TRACKS):
+            if t < 4:
+                plano[(t, campos.KNOB_CTRL1)] = [rvb]
+                plano[(t, campos.KNOB_CTRL2)] = [dly]
+                plano[(t, campos.KNOB_CTRL3)] = [cut, dec]
+            else:
+                plano[(t, campos.KNOB_CTRL1)] = [rvb, dly]
+        return plano
+
+    def atribuir_knobs(self):
+        """Escreve a KNOB ASSIGN dos CTRL no kit atual (so com o Luan pedindo).
+        Em cada knob: as atribuicoes do plano e as outras desligadas; o 'liga'
+        por ultimo."""
+        if self.conexao is None or self.x_kit is None:
+            self.log("(!) ligue (ON) antes da KNOB ASSIGN")
+            return False
+        k, ok, n = self.x_kit, True, 0
+        for (t, y), atribs in self.plano_dos_knobs().items():
+            b = campos.KNOB_BLOCO0 + 10 * t
+            for slot in range(campos.N_ATRIB):
+                if slot < len(atribs):
+                    p, mn, mx = atribs[slot]
+                    for pos, v in ((campos.KNOB_PARAM, p), (campos.KNOB_MIN, mn),
+                                   (campos.KNOB_MAX, mx)):
+                        ok &= self._escrever(b, k, y, campos.KNOB_INI + pos + slot, v)
+                        n += 1
+                ok &= self._escrever(b, k, y, campos.KNOB_INI + campos.KNOB_SW + slot,
+                                     1 if slot < len(atribs) else 0)
+                n += 1
+                if not ok:
+                    self.log(f"(!) KNOB ASSIGN parou no track {t}, knob {y}")
+                    return False
+        self.log(f"KNOB ASSIGN do kit {k + 1}: {n} escritas (CTRL = RVB/DLY SEND, CTRL3 = "
+                 "CUTOFF + decay)")
+        return True
+
+    def gravar_na_memoria(self):
+        """O WRITE > OVERWRITE do pattern e do kit atuais, pela serial
+        (liberado pelo Luan em 07/12/2026). So com o Luan pedindo."""
+        if self.conexao is None:
+            self.log("(!) ligue (ON) antes do WRITE")
+            return
+        if self.ritmo_passos is not None:
+            self.log("(!) espere o Play terminar antes do WRITE")
+            return
+        nome = ts.nome_do_pattern(self.x_pattern) if self.x_pattern is not None else "?"
+        try:
+            self.conexao.overwrite()
+        except (cs.ErroConexao, PermissionError) as e:
+            self.log(f"(!) WRITE do {nome} falhou: {e}")
+            return
+        self.log(f"WRITE (OVERWRITE pattern + kit) do {nome}: a maquina confirmou")
+
+    def definir_nome(self, texto):
+        """O nome do pattern da tela (liberado pelo Luan em 07/12/2026): ate
+        16 chars ASCII imprimiveis, completados com espaco como os de fabrica."""
+        texto = texto.ljust(campos.N_NOME)[:campos.N_NOME]
+        for i, ch in enumerate(texto):
+            self._cab(campos.CAB_NOME + i, ord(ch))
+        self.log(f"nome do pattern {ts.nome_do_pattern(self.x_pattern)}: {texto.rstrip()!r}")
+
     def definir_fill(self, n):
         self._cab(campos.CAB_FILL, n)
 
@@ -1514,9 +1587,10 @@ class Motor:
     ritmo_passos = None                         # o gerador
     ritmo_estado = None                         # o que a tela mostra
     ritmo_diario = None                         # o que o Restaurar reescreve
+    ritmo_com_mix = True                        # o lote pula o mix de um kit compartilhado
     FASES_OCUPADAS = ("foto", "kit", "lendo", "escrevendo", "desfazendo")
 
-    def tocar_ritmo(self, id, kit_n=None):
+    def tocar_ritmo(self, id, kit_n=None, mix=True):
         """O Play da aba Ritmos (decisao do Luan, 15/10/2026): no pattern da
         tela, o kit (o do ritmo, ou kit_n do menu), as variacoes e a chain, o
         tempo e o mix. Sem Start: a maquina segue como esta."""
@@ -1531,6 +1605,7 @@ class Motor:
             kit_n = ritmos.KIT_POR_NOME[r["kit"]]
         self.ritmo_estado = {"id": id, "nome": r["nome"], "fase": "foto", "feito": 0,
                              "total": 0, "avisos": []}
+        self.ritmo_com_mix = bool(mix)
         self.ritmo_passos = self._passos_do_ritmo(r, kit_n)
 
     def desfazer_ritmo(self):
@@ -1712,11 +1787,22 @@ class Motor:
                                           tempo_b3)):
                 if antigo != x100:
                     escritas.append(ritmos.Escrita(bloco, xx, 0, i, x100, antigo))
+            # o PTN SETTING (medido 07/12/2026): o kit do pattern (o do Play), o
+            # KIT Ref SW em ON (o pattern chama o kit dele) e o shuffle do ritmo
+            sh = int(r.get("shuffle") or 0)
+            if not 0 <= sh <= campos.SHUFFLE_MAX:
+                est["avisos"].append(f"shuffle {sh}: so 0..{campos.SHUFFLE_MAX} foi medido - fica 0")
+                sh = 0
+            for pos, valor in ((campos.CAB_KIT, kit_n), (campos.CAB_KIT_REF, 1),
+                               (campos.CAB_SHUFFLE, sh)):
+                if cab[pos] != valor:
+                    escritas.append(ritmos.Escrita(campos.CAB, x, 0, campos.INI_CAB + pos,
+                                                   valor, cab[pos]))
         except ERROS_DE_LEITURA as e:
             self._ritmo_falhou(f"leitura falhou: {e} - nada escrito")
             return
         est["avisos"] = self._avisos_do_ritmo(lidos, acentos, direcoes) + est["avisos"]
-        com_mix = bool(r.get("mix"))
+        com_mix = bool(r.get("mix")) and self.ritmo_com_mix
         est["total"] = len(escritas) + (len(r["mix"]) if com_mix else 0)
         # 4. as escritas do pattern, so a diferenca
         est["fase"] = "escrevendo"

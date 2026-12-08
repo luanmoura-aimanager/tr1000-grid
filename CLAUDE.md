@@ -52,6 +52,20 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
     **accent fica de fora**: é feito no painel. O ROTEIRO-F3 (12/10/2026) provou de
     ouvido quase todos (REFERENCIA 7.8); o CYCLE, o FILL 3/4 e o FIRST/LAST por track
     ainda não foram conferidos, e o LED do STEP LOOP do painel não acompanha o `[150]`.
+  - **O NOME do pattern** (`campos.CAB_NOME`, o `[0..15]` do cabeçalho, 16 chars, um por
+    u32), só ASCII imprimível (0x20..0x7E), liberado pelo Luan em 07/12/2026 para nomear
+    os patterns do show (`motor.definir_nome`, ação `nome`).
+  - **O firmware 1.50** (07/12/2026): os blocos de pattern (116..152) andaram 25 índices.
+    A conexão soma o deslocamento quando o aperto de mão diz `1.50`, e o portão confere o
+    endereço da 1.22 (`conexao_serial.deslocamento`). Os blocos de kit não foram remedidos:
+    na 1.50 não se escreve neles (o mix do Play vira aviso).
+  - **O PTN SETTING, o mix e a KNOB ASSIGN na 1.50** (07–08/12/2026, "vc faz tudo"),
+    medidos por diff de aberturas do App com valores marcados no painel
+    (`capturas/2026-12-0[78]-boot-*.serlog`): o kit do pattern `[17]`, o KIT Ref SW `[23]`
+    e o Shuffle `[48]` (só 0..100); os blocos de kit 5, 6, 13 e a KNOB ASSIGN (24 + 10 ×
+    track, y = knob, só os CTRL 3..5, parâmetros RVB SEND 2467, DLY SEND 2468, CUTOFF
+    1556 e o decay 1). Na 1.50 o resto do kit segue fechado. O `lote.py` grava em lote
+    (Play + nome + KNOB ASSIGN + WRITE) pelo Controller.
   - **O DIRECTION** do track (`campos.STEP_DIRECAO`, o `[96]` do bloco de steps), só
     **FWD (0) e R-L (3)**, os dois medidos, liberado pelo Luan em 15/10/2026 para o Play
     da aba Ritmos deixar os tracks retos. O Play escreve as 12 variações, como o painel.
@@ -99,8 +113,11 @@ grid — escreve na máquina. **Toda saída da serial passa por um único portã
 - **Quem escreve é o Luan:** o grid só escreve quando ele aperta um pad ou gira um knob; o
   `sessao_c3.py` só com `sim`/`--sim` digitado por ele. **O agente nunca roda uma
   escrita na máquina por conta própria.**
-- **Nada grava na memória:** o WRITE do painel continua com o Luan (critério 6 adiado).
-  Religar descarta o que não foi gravado.
+- **O WRITE pela serial** (desde 07/12/2026, liberado pelo Luan): o OVERWRITE do pattern
+  e do kit atuais (`ts.OVERWRITE_PTN_KIT`, o pacote curto `0x22` copiado byte a byte da
+  captura `2026-12-07-write` do App 1.50; ação `write`, `motor.gravar_na_memoria`). Só
+  com o Luan pedindo. O Write Kit sozinho (`0x27`) não está liberado. Religar descarta o
+  que não passou por um WRITE (do painel ou este).
 
 ## As armadilhas da TR-8S, a remedir aqui
 

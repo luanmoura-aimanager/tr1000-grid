@@ -1,5 +1,22 @@
 # DOMINGO 06/12: montar o show TR-1000 + Sub 37 + GM-800 (08h30–20h)
 
+> **Revisão de 07/12/2026: o show passou a ~1 h.** São 6 songs no **banco 1 do projeto 16** (estava vazio):
+>
+> | song | slot | pattern | BPM | kit | entra por |
+> |---|---|---|---|---|---|
+> | 1 | 1-01 | S1 Chillwave | 88 | 057 | início |
+> | 2 | 1-02 | T1 Dub techno | 120 | **001** | ponte de pad (troca de kit) |
+> | 3 | 1-03 | T3 Techno hipnótico | 128 | 001 | direta |
+> | 4 | 1-04 | S3 Darksynth half-time | 128 | 001 | half-time |
+> | 5 | 1-05 | T5 Pico com trance | 134 | **012** | ponte de pad (troca de kit) |
+> | 6 | 1-06 | S5 Outrun de fechamento | 116 | **057** | ponte de pad (troca de kit) |
+> | 7 | — | segurança: 1-02 var E | 120 | 001 | — |
+>
+> - O teste TESTE fica no 1-16. O resto deste roteiro ainda fala dos slots 1-xx do show de 3 h: **valem o `set/saida/folha.md` e a tabela acima.**
+> - O Sub 37 usa 16-01..16-07 (song n → 16-n), e o GM-800, 7 cenas (G01, G03, G05, G06, G10, G08, G13).
+> - **Desde 08/12/2026 nada disso é de painel:** o `python3 lote.py show` (Controller em ON) grava cada pattern com o kit do pattern, o KIT Ref, o shuffle, o mix, o nome, os CTRL (RVB/DLY SEND; CTRL3 = cutoff + decay) e o WRITE. Os passos de PTN SETTING, Shuffle e WRITE da seção 3A ficam só como plano B. A biblioteca (83 ritmos) está de 2-01 a 7-03 (`lote.py biblioteca`). REFERENCIA 7.12.
+> - **A TR está no firmware 1.50** (o show foi medido na 1.22). O Luan decidiu não refazer a verificação de leitura: o T1 no 1-16 passou na 1.50 com a correção dos 25 índices (fase 3c): 18 escritas aceitas.
+
 Este roteiro é para seguir **um passo de cada vez, sem pensar**:
 
 - **"Espere:"** diz o que tem de acontecer.

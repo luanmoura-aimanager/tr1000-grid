@@ -11,7 +11,7 @@
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-01 do projeto 16, com o kit 057; Shuffle +30 no PTN SETTING (painel: nao vai pela serial); depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-01 do projeto 16, com o kit 057 e Shuffle +30: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -621,576 +621,7 @@
     }
    },
    "chain": "A",
-   "mix": {
-    "sd.rvb": 750,
-    "sd.dly": 0,
-    "hc.rvb": 500,
-    "rs.rvb": 400,
-    "rs.dly": 300,
-    "cc.rvb": 200,
-    "lt.rvb": 450,
-    "ht.rvb": 450,
-    "oh.rvb": 250,
-    "rc.rvb": 200,
-    "ch.dly": 0,
-    "bd.rvb": 40,
-    "bd.dly": 0,
-    "delay.rvb_send": 300
-   }
-  },
-  {
-   "id": "show_s2",
-   "nome": "1-02 · S2 Synthwave noturno",
-   "estilo": "SHOW",
-   "bpm": 100,
-   "kit": "707 Kit 1",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-02 do projeto 16, com o kit 057; depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50
-     ],
-     "CH": [
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null
-     ],
-     "RC": [
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null
-     ]
-    },
-    "E": {
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null,
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      null
-     ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      80,
-      127
-     ]
-    }
-   },
-   "chain": "A",
+   "shuffle": 30,
    "mix": {
     "sd.rvb": 750,
     "sd.dly": 0,
@@ -1210,14 +641,14 @@
   },
   {
    "id": "show_t1",
-   "nome": "1-03 · T1 Dub techno",
+   "nome": "1-02 · T1 Dub techno",
    "estilo": "SHOW",
    "bpm": 120,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-03 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-02 do projeto 16, com o kit 001: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -1935,698 +1366,15 @@
    }
   },
   {
-   "id": "show_t2",
-   "nome": "1-04 · T2 Minimal hipnótico",
-   "estilo": "SHOW",
-   "bpm": 124,
-   "kit": "Dub Techno Kit",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-04 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      80,
-      null,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      80,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      80,
-      null,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      80,
-      {
-       "vel": 30,
-       "prob": 50
-      }
-     ],
-     "LT": [
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "cycle": "1/2"
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "cycle": "4/4"
-      },
-      null,
-      null,
-      null
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      }
-     ],
-     "LT": [
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "cycle": "1/2"
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null
-     ],
-     "OH": [
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "E": {
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "cycle": "1/2"
-      },
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null,
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      null
-     ]
-    },
-    "F": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      50,
-      80,
-      {
-       "vel": 80,
-       "sub": "1/2"
-      },
-      {
-       "vel": 127,
-       "sub": "1/2"
-      }
-     ]
-    }
-   },
-   "chain": "A",
-   "last_trk": {
-    "RS": 12,
-    "LT": 7,
-    "HT": 10
-   },
-   "mix": {
-    "rs.dly": 600,
-    "rs.rvb": 400,
-    "oh.dly": 300,
-    "oh.rvb": 350,
-    "cc.dly": 250,
-    "cc.rvb": 200,
-    "hc.dly": 300,
-    "hc.rvb": 450,
-    "lt.dly": 500,
-    "lt.rvb": 400,
-    "ht.dly": 250,
-    "ht.rvb": 350,
-    "sd.rvb": 450,
-    "ch.dly": 150,
-    "rc.rvb": 150,
-    "bd.rvb": 60,
-    "bd.dly": 0,
-    "delay.rvb_send": 400
-   }
-  },
-  {
    "id": "show_t3",
-   "nome": "1-05 · T3 Techno hipnótico",
+   "nome": "1-03 · T3 Techno hipnótico",
    "estilo": "SHOW",
    "bpm": 128,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-05 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-03 do projeto 16, com o kit 001: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -3186,14 +1934,14 @@
   },
   {
    "id": "show_s3",
-   "nome": "1-06 · S3 Darksynth em half-time",
+   "nome": "1-04 · S3 Darksynth em half-time",
    "estilo": "SHOW",
    "bpm": 128,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-06 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-04 do projeto 16, com o kit 001: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -3747,1666 +2495,15 @@
    }
   },
   {
-   "id": "show_s4",
-   "nome": "1-07 · S4 Chillsynth",
-   "estilo": "SHOW",
-   "bpm": 108,
-   "kit": "707 Kit 1",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-07 do projeto 16, com o kit 057; Shuffle +20 no PTN SETTING (painel: nao vai pela serial); depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null
-     ],
-     "CC": [
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null
-     ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50
-     ],
-     "CC": [
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null
-     ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50,
-      80,
-      50
-     ],
-     "CC": [
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null
-     ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "RC": [
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null,
-      80,
-      null,
-      50,
-      null
-     ]
-    },
-    "E": {
-     "CH": [
-      80,
-      null,
-      {
-       "vel": 50,
-       "prob": 50
-      },
-      null,
-      80,
-      null,
-      {
-       "vel": 50,
-       "prob": 50
-      },
-      null,
-      80,
-      null,
-      {
-       "vel": 50,
-       "prob": 50
-      },
-      null,
-      80,
-      null,
-      {
-       "vel": 50,
-       "prob": 50
-      },
-      null
-     ],
-     "CC": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      50,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      50,
-      80
-     ]
-    }
-   },
-   "chain": "A",
-   "mix": {
-    "sd.rvb": 750,
-    "sd.dly": 0,
-    "hc.rvb": 500,
-    "rs.rvb": 400,
-    "rs.dly": 300,
-    "cc.rvb": 200,
-    "lt.rvb": 450,
-    "ht.rvb": 450,
-    "oh.rvb": 250,
-    "rc.rvb": 200,
-    "ch.dly": 0,
-    "bd.rvb": 40,
-    "bd.dly": 0,
-    "delay.rvb_send": 300
-   }
-  },
-  {
-   "id": "show_s5",
-   "nome": "1-08 · S5 Outrun",
-   "estilo": "SHOW",
-   "bpm": 116,
-   "kit": "707 Kit 1",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-08 do projeto 16, com o kit 057; depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50,
-      80,
-      50,
-      127,
-      50
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50
-     ],
-     "OH": [
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      50
-     ],
-     "CH": [
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50,
-      80,
-      50,
-      null,
-      50
-     ],
-     "OH": [
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null,
-      null,
-      50,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50
-     ],
-     "RC": [
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null
-     ]
-    },
-    "E": {
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "HT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      80,
-      null
-     ]
-    }
-   },
-   "chain": "A",
-   "mix": {
-    "sd.rvb": 750,
-    "sd.dly": 0,
-    "hc.rvb": 500,
-    "rs.rvb": 400,
-    "rs.dly": 300,
-    "cc.rvb": 200,
-    "lt.rvb": 450,
-    "ht.rvb": 450,
-    "oh.rvb": 250,
-    "rc.rvb": 200,
-    "ch.dly": 0,
-    "bd.rvb": 40,
-    "bd.dly": 0,
-    "delay.rvb_send": 300
-   }
-  },
-  {
-   "id": "show_t4",
-   "nome": "1-09 · T4 Techno pesado",
-   "estilo": "SHOW",
-   "bpm": 132,
-   "kit": "HardTechnoKit",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-09 do projeto 16, com o kit 012; depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "CH": [
-      30,
-      50,
-      80,
-      50,
-      30,
-      50,
-      80,
-      50,
-      30,
-      50,
-      80,
-      50,
-      30,
-      50,
-      80,
-      50
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "CH": [
-      30,
-      50,
-      null,
-      50,
-      30,
-      50,
-      null,
-      50,
-      30,
-      50,
-      null,
-      50,
-      30,
-      50,
-      null,
-      50
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      127,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 127,
-       "sub": "Flam"
-      },
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      50
-     ],
-     "OH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ]
-    },
-    "E": {
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "RS": [
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      80,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      80,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      80,
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      80,
-      {
-       "vel": 50,
-       "prob": 60
-      }
-     ]
-    },
-    "F": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "LT": [
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "SD": [
-      null,
-      null,
-      null,
-      null,
-      50,
-      50,
-      50,
-      50,
-      80,
-      80,
-      80,
-      80,
-      127,
-      127,
-      127,
-      127
-     ]
-    }
-   },
-   "chain": "A",
-   "last_trk": {
-    "RS": 12
-   },
-   "mix": {
-    "hc.rvb": 350,
-    "rs.dly": 250,
-    "rs.rvb": 200,
-    "sd.rvb": 300,
-    "lt.rvb": 450,
-    "lt.dly": 150,
-    "bd.rvb": 120,
-    "oh.rvb": 150,
-    "cc.rvb": 400,
-    "delay.rvb_send": 200
-   }
-  },
-  {
    "id": "show_t5",
-   "nome": "1-10 · T5 Pico com trance",
+   "nome": "1-05 · T5 Pico com trance",
    "estilo": "SHOW",
    "bpm": 134,
    "kit": "HardTechnoKit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-10 do projeto 16, com o kit 012; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-05 do projeto 16, com o kit 012: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -5966,580 +3063,15 @@
    }
   },
   {
-   "id": "show_t6",
-   "nome": "1-11 · T6 Acid escuro",
+   "id": "show_s5",
+   "nome": "1-06 · S5 Outrun",
    "estilo": "SHOW",
-   "bpm": 132,
-   "kit": "HardTechnoKit",
-   "scale": "16th",
-   "last": 16,
-   "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-11 do projeto 16, com o kit 012; depois WRITE no painel (DOMINGO.md).",
-   "variacoes": {
-    "A": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null
-     ]
-    },
-    "B": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      }
-     ],
-     "RC": [
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null
-     ]
-    },
-    "C": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      }
-     ],
-     "RC": [
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "D": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      }
-     ],
-     "RC": [
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null,
-      80,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      127,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      127,
-      null,
-      null,
-      null
-     ],
-     "OH": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null
-     ]
-    },
-    "E": {
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      },
-      {
-       "vel": 50,
-       "prob": 60
-      },
-      {
-       "vel": 80,
-       "prob": 70
-      },
-      {
-       "vel": 30,
-       "prob": 40
-      }
-     ],
-     "RC": [
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null,
-      50,
-      null
-     ]
-    },
-    "F": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "CH": [
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      {
-       "vel": 30,
-       "prob": 55
-      },
-      50,
-      80,
-      {
-       "vel": 30,
-       "prob": 55
-      }
-     ]
-    },
-    "Fill 1": {
-     "BD": [
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null
-     ],
-     "HC": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      50,
-      80,
-      127,
-      {
-       "vel": 127,
-       "sub": "1/2"
-      }
-     ]
-    }
-   },
-   "chain": "A",
-   "mix": {
-    "hc.rvb": 350,
-    "rs.dly": 250,
-    "rs.rvb": 200,
-    "sd.rvb": 300,
-    "lt.rvb": 450,
-    "lt.dly": 150,
-    "bd.rvb": 120,
-    "oh.rvb": 150,
-    "cc.rvb": 400,
-    "delay.rvb_send": 200
-   }
-  },
-  {
-   "id": "show_s1b",
-   "nome": "1-12 · S1b Chillwave de fechamento (irmã do S1)",
-   "estilo": "SHOW",
-   "bpm": 90,
+   "bpm": 116,
    "kit": "707 Kit 1",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-12 do projeto 16, com o kit 057; Shuffle +30 no PTN SETTING (painel: nao vai pela serial); depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-06 do projeto 16, com o kit 057: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -6547,24 +3079,20 @@
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
-      null,
-      null,
-      50,
       null
      ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
+     "SD": [
       null,
       null,
       null,
@@ -6576,40 +3104,29 @@
       null,
       null,
       null,
+      null,
+      80,
+      null,
+      null,
       null
      ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
+     "CH": [
       null,
-      50,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
+      80,
       null,
-      50,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
       null,
-      50,
+      80,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
       null,
-      50,
-      {
-       "vel": 30,
-       "prob": 70
-      }
+      null,
+      80,
+      null,
+      null,
+      null,
+      80,
+      null
      ]
     },
     "B": {
@@ -6618,24 +3135,20 @@
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
-      null,
-      null,
-      50,
       null
      ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
+     "SD": [
       null,
       null,
       null,
@@ -6647,70 +3160,29 @@
       null,
       null,
       null,
+      null,
+      80,
+      null,
+      null,
       null
-     ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      {
-       "vel": 30,
-       "prob": 70
-      }
      ],
      "CH": [
+      80,
       50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
+      127,
       50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
+      80,
       50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
+      127,
       50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null
+      80,
+      50,
+      127,
+      50,
+      80,
+      50,
+      127,
+      50
      ]
     },
     "C": {
@@ -6719,87 +3191,20 @@
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
-      50,
+      80,
       null,
       null,
-      null,
-      50,
-      null
-     ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
-      null,
-      50,
-      {
-       "vel": 30,
-       "prob": 70
-      }
-     ],
-     "CH": [
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
       null
      ],
      "SD": [
-      null,
-      null,
-      null,
-      null,
       null,
       null,
       null,
@@ -6811,25 +3216,65 @@
       null,
       null,
       null,
+      null,
+      80,
+      null,
+      null,
       null
+     ],
+     "CH": [
+      80,
+      50,
+      null,
+      50,
+      80,
+      50,
+      null,
+      50,
+      80,
+      50,
+      null,
+      50,
+      80,
+      50,
+      null,
+      50
      ],
      "OH": [
       null,
       null,
+      50,
       null,
       null,
       null,
+      50,
       null,
       null,
       null,
+      50,
       null,
       null,
       null,
-      null,
-      null,
-      null,
-      30,
+      50,
       null
+     ],
+     "LT": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      50
      ]
     },
     "D": {
@@ -6838,82 +3283,111 @@
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
-      50,
+      80,
       null,
       null,
-      null,
-      50,
       null
      ],
-     "CC": [
-      {
-       "vel": 30,
-       "prob": 70
-      },
+     "SD": [
       null,
-      50,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
       null,
-      50,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
+      80,
       null,
-      50,
       null,
-      {
-       "vel": 30,
-       "prob": 70
-      },
       null,
-      50,
-      {
-       "vel": 30,
-       "prob": 70
-      }
+      null,
+      null,
+      null,
+      null,
+      80,
+      null,
+      null,
+      50
      ],
      "CH": [
+      80,
       50,
       null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
+      50,
+      80,
+      50,
+      null,
+      50,
+      80,
+      50,
+      null,
+      50,
+      80,
+      50,
+      null,
+      50
+     ],
+     "OH": [
+      null,
       null,
       50,
       null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
+      null,
       null,
       50,
       null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
+      null,
       null,
       50,
       null,
-      {
-       "vel": 30,
-       "prob": 60
-      },
+      null,
+      null,
+      50,
       null
      ],
+     "LT": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      50
+     ],
+     "RC": [
+      80,
+      null,
+      80,
+      null,
+      80,
+      null,
+      80,
+      null,
+      80,
+      null,
+      80,
+      null,
+      80,
+      null,
+      80,
+      null
+     ]
+    },
+    "E": {
      "SD": [
       null,
       null,
@@ -6923,61 +3397,31 @@
       null,
       null,
       null,
+      null,
+      null,
+      null,
+      null,
       80,
       null,
       null,
-      null,
-      null,
-      null,
-      null,
       null
      ],
-     "OH": [
+     "CH": [
+      80,
       null,
+      80,
       null,
+      80,
       null,
+      80,
       null,
+      80,
       null,
+      80,
       null,
+      80,
       null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      30,
-      null
-     ],
-     "RC": [
-      {
-       "vel": 50,
-       "prob": 80
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 80
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 80
-      },
-      null,
-      null,
-      null,
-      {
-       "vel": 50,
-       "prob": 80
-      },
-      null,
-      null,
+      80,
       null
      ],
      "LT": [
@@ -6991,85 +3435,14 @@
       null,
       null,
       null,
-      null,
-      null,
-      null,
-      50,
-      null,
-      null
-     ]
-    },
-    "E": {
-     "RS": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      80,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null
-     ],
-     "CC": [
       {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      50,
-      null,
-      {
-       "vel": 30,
-       "prob": 50
-      },
-      null,
-      50,
-      {
-       "vel": 30,
-       "prob": 50
-      }
-     ],
-     "LT": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      null,
-      {
-       "vel": 30,
+       "vel": 50,
        "prob": 60
       },
+      null,
+      null,
+      null,
+      null,
       null
      ]
     },
@@ -7079,11 +3452,11 @@
       null,
       null,
       null,
+      80,
       null,
       null,
       null,
-      null,
-      null,
+      80,
       null,
       null,
       null,
@@ -7092,16 +3465,16 @@
       null,
       null
      ],
-     "RS": [
-      null,
-      null,
-      null,
-      null,
+     "SD": [
       null,
       null,
       null,
       null,
       80,
+      null,
+      null,
+      null,
+      null,
       null,
       null,
       null,
@@ -7119,9 +3492,9 @@
       null,
       null,
       null,
-      50,
+      80,
       null,
-      50,
+      80,
       null,
       null,
       null,
@@ -7141,10 +3514,10 @@
       null,
       null,
       null,
-      50,
+      80,
       null,
-      50,
-      50
+      80,
+      null
      ]
     }
    },
@@ -7175,7 +3548,7 @@
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-16 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-16 do projeto 16, com o kit 001: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [

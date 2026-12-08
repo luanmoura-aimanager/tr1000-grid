@@ -216,8 +216,8 @@ def compilar(show):
         if mundo is not None and mundo not in MUNDOS:
             raise ErroShow(f"{nome}: mundo {mundo!r} ({', '.join(MUNDOS)})")
         shuffle = p.get("shuffle", 0)
-        if isinstance(shuffle, bool) or not isinstance(shuffle, int) or not -100 <= shuffle <= 100:
-            raise ErroShow(f"{nome}: shuffle {shuffle!r} (inteiro -100..100; e de painel)")
+        if isinstance(shuffle, bool) or not isinstance(shuffle, int) or not 0 <= shuffle <= 100:
+            raise ErroShow(f"{nome}: shuffle {shuffle!r} (inteiro 0..100, o medido)")
         variacoes = {}
         for var, linhas in p["variacoes"].items():
             variacoes[var] = {tr: compilar_linha(spec, f"{nome} {var} {tr}")
@@ -232,13 +232,15 @@ def compilar(show):
             "last": 16,
             "fonte": "set/show.yaml (show.py ritmos)",
             "obs": (f"Grave no {p['slot']} do projeto {meta.get('projeto', '?')}, com o kit "
-                    f"{kit['n']:03d}; "
-                    + (f"Shuffle {shuffle:+d} no PTN SETTING (painel: nao vai pela serial); "
-                       if shuffle else "")
-                    + "depois WRITE no painel (DOMINGO.md)."),
+                    f"{kit['n']:03d}"
+                    + (f" e Shuffle {shuffle:+d}" if shuffle else "")
+                    + ": o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE "
+                    "vai pela serial (lote.py) ou pelo painel."),
             "variacoes": variacoes,
             "chain": "A",
         }
+        if shuffle:
+            r["shuffle"] = shuffle
         if p.get("last_trk"):
             r["last_trk"] = dict(p["last_trk"])
         if kit.get("mix") and not p.get("sem_mix"):
@@ -612,16 +614,16 @@ def _pagina(titulo, corpo):
 LEGENDA = ("X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · "
            "g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · "
            "F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do "
-           "LAST do track (não toca) · Shuffle = PTN SETTING no painel (não vai pela serial)")
+           "LAST do track (não toca) · Shuffle = o Play escreve no PTN SETTING")
 
 
 def _info_extra(p):
-    """O mundo e o shuffle (de painel), para o cabecalho da grade."""
+    """O mundo e o shuffle, para o cabecalho da grade."""
     partes = []
     if p.get("mundo"):
         partes.append({"techno": "TECHNO", "synth": "SYNTHWAVE"}[p["mundo"]])
     if p.get("shuffle"):
-        partes.append(f"Shuffle {p['shuffle']:+d} (painel)")
+        partes.append(f"Shuffle {p['shuffle']:+d}")
     return partes
 
 
@@ -751,7 +753,7 @@ AJUSTES_TR = [
     ("PROJECT", "Track Sync = o que o teste T2 escolher"),
     ("PROJECT", "Start Song = 1"),
     ("KIT > EXT IN (cada kit)", "SIDE CHAIN SOURCE = BD · SC DEPTH alto no 001 e no 012, leve no 057"),
-    ("PTN SETTING (cada pattern)", "Kit = o da folha · KIT Ref SW = ON · Shuffle = o da grade (S1 +30, S4 +20, S1b +30)"),
+    ("PTN SETTING (cada pattern)", "o Play escreve o kit, o KIT Ref SW = ON e o Shuffle; o WRITE vai pela serial (lote.py)"),
     ("Song (cada uma)", "SETTING: Tempo Source = PATTERN"),
     ("GM-800", "Sync Clock = MIDI(AUTO) · Rx Program Change OFF (ou canal 16) · EV-5 = volume"),
 ]
@@ -784,6 +786,11 @@ def _cena_txt(cena):
 
 def gerar_folha(pats, songs, presets, meta, kits):
     tl, relogio, kit_antes = [], 0.0, None
+    n_pontes = sum(1 for so in songs if so.get("transicao") == "pad")
+    normais = [so["n"] for so in songs if not so.get("seguranca")]
+    faixa = f"songs {normais[0]}–{normais[-1]}" if normais else "songs"
+    seg = [so["n"] for so in songs if so.get("seguranca")]
+    seg_txt = f" — a song {seg[0]} é a de segurança." if seg else "."
     for so in songs:
         linhas, total = plano_da_song(so)
         kit = so["_pat"]["kit_id"]
@@ -796,11 +803,11 @@ def gerar_folha(pats, songs, presets, meta, kits):
             "Sub 37", "GM-800"]
     md = [f"# {meta.get('nome', 'Show')} — folha do show", "",
           f"Projeto {meta.get('projeto')} · gerado de `set/show.yaml` (não edite à mão). Tempos dos "
-          "WAIT = alvo; os LOOP são exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas.", "",
+          f"WAIT = alvo; os LOOP são exatos; as {n_pontes} pontes de pad (~30–60 s cada) não estão contadas.", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     corpo = [f"<h1>{html.escape(meta.get('nome', 'Show'))} — folha do show</h1>",
              f"<p class=\"sub\">Projeto {meta.get('projeto')} · tempos dos WAIT = alvo; os LOOP são "
-             "exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas · gerado de set/show.yaml</p>",
+             f"exatos; as {n_pontes} pontes de pad (~30–60 s cada) não estão contadas · gerado de set/show.yaml</p>",
              "<table class=\"t\"><tr>" + "".join(f"<th>{html.escape(c)}</th>" for c in cols) + "</tr>"]
     for so, _l, total, ini, troca in tl:
         pat = so["_pat"]
@@ -814,9 +821,8 @@ def gerar_folha(pats, songs, presets, meta, kits):
         md.append("| " + " | ".join(cel) + " |")
         corpo.append("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in cel) + "</tr>")
     corpo.append("</table>")
-    md += ["", f"**Total planejado (songs 1–12): {_min(relogio)}** — a song 13 é a de segurança.", ""]
-    corpo.append(f"<p><b>Total planejado (songs 1–12): {_min(relogio)}</b> — a song 13 é a de "
-                 "segurança.</p>")
+    md += ["", f"**Total planejado ({faixa}): {_min(relogio)}**{seg_txt}", ""]
+    corpo.append(f"<p><b>Total planejado ({faixa}): {_min(relogio)}</b>{html.escape(seg_txt)}</p>")
     trocas = [so["n"] for so, *_r, troca in tl if troca]
     aviso = (f"Trocas de kit (cortam o som de todas as fontes, RM p.16): na entrada das songs "
              f"{', '.join(map(str, trocas))}, todas numa ponte de pad. O EXT IN leva o Sub 37 E o "

@@ -3671,8 +3671,8 @@ class TesteKitPC(unittest.TestCase):
 
 
 class TesteShow(unittest.TestCase):
-    """O show de 06/12/2026 (set/show.yaml -> show.py): synthwave + techno, o
-    Sub 37 e o GM-800 no EXT IN. Nada abre porta: o que se prova de mesa e que
+    """O show (set/show.yaml -> show.py; desde 07/12/2026 o de ~1 h, 6 songs no
+    banco 1): synthwave + techno, o Sub 37 e o GM-800 no EXT IN. Nada abre porta: o que se prova de mesa e que
     a fonte compila, que os gerados estao em dia com ela, que TODA escrita que
     o Play faria passa no portao e que a ordem do set so troca de kit numa
     ponte de pad. Que soa certo, so o Luan diz (DOMINGO.md)."""
@@ -3689,17 +3689,17 @@ class TesteShow(unittest.TestCase):
         cls.pats, cls.songs, cls.presets = show.validar_tudo(cls.fonte)
 
     def test_a_fonte_compila_inteira(self):
-        self.assertEqual(len(self.pats), 13)                 # 12 do show + o TESTE
-        self.assertEqual(len(self.songs), 13)
-        self.assertEqual(len(self.presets), 24)              # 13 no banco 16, 11 no 15
-        self.assertEqual(sum(p.startswith("16-") for p in self.presets), 13)
-        self.assertEqual(len(self.show.cenas_gm800(self.fonte)), 10)
+        self.assertEqual(len(self.pats), 7)                  # 6 do show + o TESTE
+        self.assertEqual(len(self.songs), 7)                 # 6 + a de seguranca
+        self.assertEqual(len(self.presets), 13)              # 7 no banco 16, 6 no 15
+        self.assertEqual(sum(p.startswith("16-") for p in self.presets), 7)
+        self.assertEqual(len(self.show.cenas_gm800(self.fonte)), 7)
         self.assertEqual([p["slot"] for p in self.pats if p["nome"] != "TESTE"],
-                         [f"1-{n:02d}" for n in range(1, 13)])
+                         [f"1-{n:02d}" for n in range(1, 7)])
         # o song n usa o pattern 1-0n, e os dois mundos meio a meio
-        for so in self.songs[:12]:
+        for so in self.songs[:6]:
             self.assertEqual(so["_pat"]["slot"], f"1-{so['n']:02d}")
-        self.assertEqual(sum(so["_pat"]["mundo"] == "synth" for so in self.songs[:12]), 6)
+        self.assertEqual(sum(so["_pat"]["mundo"] == "synth" for so in self.songs[:6]), 3)
 
     def test_os_gerados_estao_em_dia_com_o_yaml(self):
         # quem muda o show.yaml roda `python3 show.py tudo` antes do commit
@@ -3723,7 +3723,7 @@ class TesteShow(unittest.TestCase):
     def test_a_aba_ritmos_recebe_o_show(self):
         import ritmos
         show_ids = [r["id"] for r in ritmos.RITMOS if r["id"].startswith(self.show.ID_PREFIXO)]
-        self.assertEqual(len(show_ids), 13)
+        self.assertEqual(len(show_ids), 7)
         self.assertEqual(ritmos.RITMOS[0]["estilo"], "SHOW")    # o grupo no topo da aba
         self.assertEqual(ritmos.carregar_show(os.path.join(AQUI, "nao-existe.json")), [])
 
@@ -3741,11 +3741,12 @@ class TesteShow(unittest.TestCase):
             es = ritmos.escritas_do_ritmo(p["ritmo"], p["x"], lidos, self.show._cab_vazio())
             for e in ritmos.desfazer(es):
                 self.assertTrue(conexao_serial.escrita_permitida(e.bloco, e.x, e.y, e.indice, e.valor), e)
-        self.assertGreater(total, 1500)
+        self.assertGreater(total, 1000)
 
     def test_last_trk_liga_o_proprio_e_desliga_os_outros(self):
         import ritmos
-        p2 = next(p for p in self.pats if p["nome"] == "T2")["ritmo"]   # RS 12, LT 7, HT 10
+        p2 = dict(next(p for p in self.pats if p["nome"] == "T1")["ritmo"],
+                  last_trk={"RS": 12, "LT": 7, "HT": 10})   # o T2 do show de 3 h
         lidos = {v: {tr: [0] * 131 for tr in range(10)} for v in ritmos.expandir(p2)}
         cab = [0] * 248
         cab[campos.CAB_TRK_SW + 6] = 1                       # o CH tinha FIRST/LAST proprio
@@ -3766,14 +3767,14 @@ class TesteShow(unittest.TestCase):
             ritmos.validar(dict(p2, last_trk={"MT": 8}))
 
     def test_heranca_da_irma(self):
-        por = {p["nome"]: p for p in self.pats}
-        s1, s1b = por["S1"], por["S1b"]
+        # o show de 1 h nao tem irma; a heranca (`base:`) continua valendo
+        f = copy.deepcopy(self.fonte)
+        f["padroes"]["S1b"] = {"base": "S1", "nome": "irma", "slot": "1-12", "bpm": 90}
+        s1b = next(p for p in self.show.compilar(f) if p["slot"] == "1-12")
+        s1 = next(p for p in self.pats if p["nome"] == "S1")
         self.assertEqual(s1b["ritmo"]["variacoes"], s1["ritmo"]["variacoes"])   # a mesma bateria
         self.assertEqual((s1b["bpm"], s1b["mundo"], s1b["shuffle"], s1b["kit_id"]), (90, "synth", 30, "KS"))
         self.assertEqual(s1b["tom"], "Ré menor")
-        # outra ordem de variacoes: a song 12 tem secoes proprias
-        s12 = next(so for so in self.songs if so["n"] == 12)
-        self.assertEqual([sec["var"] for sec in s12["_secoes"]][:3], ["A", "C", "B"])
 
     def test_template_por_mundo(self):
         tpl = self.fonte["template_secoes"]
@@ -3783,19 +3784,20 @@ class TesteShow(unittest.TestCase):
             self.assertIs(so["_secoes"], tpl[so["_pat"]["mundo"]], so["n"])
         s1 = next(so for so in self.songs if so["n"] == 1)
         self.assertEqual(s1["_secoes"][0]["modo"], "WAIT")    # synthwave: intro so bateria, WAIT
-        s3 = next(so for so in self.songs if so["n"] == 3)
-        self.assertEqual(s3["_secoes"][0]["modo"], "LOOP 16x")
+        s2 = next(so for so in self.songs if so["n"] == 2)
+        self.assertEqual(s2["_secoes"][0]["modo"], "LOOP 16x")
 
-    def test_shuffle_e_de_painel_nao_vira_escrita(self):
-        # o shuffle nao e gravavel: muda-lo nao muda nenhuma escrita do Play
+    def test_o_shuffle_vai_no_ritmo(self):
+        # desde 07/12/2026 o shuffle e escrito pelo Play (cabecalho [48], medido);
+        # so 0..100, o lado medido
         sh = self.show
         s1 = next(p for p in self.pats if p["nome"] == "S1")
         self.assertEqual(s1["shuffle"], 30)
-        self.assertNotIn("shuffle", s1["ritmo"])
+        self.assertEqual(s1["ritmo"]["shuffle"], 30)
         self.assertIn("Shuffle +30", s1["ritmo"]["obs"])
-        sem = dict(s1, shuffle=0)
-        self.assertEqual(sh.escritas_do_pattern(s1), sh.escritas_do_pattern(sem))
-        for ruim in (101, -101, 1.5, True, "30"):
+        t1 = next(p for p in self.pats if p["nome"] == "T1")
+        self.assertNotIn("shuffle", t1["ritmo"])
+        for ruim in (101, -1, 1.5, True, "30"):
             f = copy.deepcopy(self.fonte)
             f["padroes"]["S1"]["shuffle"] = ruim
             with self.assertRaises(sh.ErroShow):
@@ -3810,17 +3812,17 @@ class TesteShow(unittest.TestCase):
             if antes is not None and so["_pat"]["kit_id"] != antes["_pat"]["kit_id"]:
                 self.assertEqual(so["transicao"], "pad", so["n"])
             antes = so
-        s6 = next(so for so in self.songs if so["n"] == 6)
-        s5 = next(so for so in self.songs if so["n"] == 5)
-        self.assertEqual(s6["transicao"], "half-time")
-        self.assertEqual((s6["_pat"]["kit_id"], s6["_pat"]["bpm"]), (s5["_pat"]["kit_id"], s5["_pat"]["bpm"]))
+        s4 = next(so for so in self.songs if so["n"] == 4)
+        s3 = next(so for so in self.songs if so["n"] == 3)
+        self.assertEqual(s4["transicao"], "half-time")
+        self.assertEqual((s4["_pat"]["kit_id"], s4["_pat"]["bpm"]), (s3["_pat"]["kit_id"], s3["_pat"]["bpm"]))
 
         def com(n, **mud):
             f = copy.deepcopy(self.fonte)
             next(so for so in f["songs"] if so["n"] == n).update(mud)
             return f
-        for f in (com(3, transicao="direta"),          # troca de kit sem stop
-                  com(2, transicao="half-time"),       # 88 -> 100 nao e half-time
+        for f in (com(2, transicao="direta"),          # troca de kit sem stop
+                  com(3, transicao="half-time"),       # 120 -> 128 nao e half-time
                   com(1, transicao="pad"),             # a primeira e 'inicio'
                   com(4, transicao="inicio"),
                   com(4, transicao="voa")):
@@ -3833,7 +3835,7 @@ class TesteShow(unittest.TestCase):
         for so in self.songs:
             if so["_cena"]:
                 self.assertIn(so["n"], so["_cena"]["songs"])
-        self.assertEqual(sum(1 for so in self.songs if so["_cena"]), 10)
+        self.assertEqual(sum(1 for so in self.songs if so["_cena"]), 7)
         for c in cenas.values():
             self.assertEqual(c["partes"][0]["papel"] in ("pad", "textura"), True, c["id"])
 
@@ -3871,7 +3873,7 @@ class TesteShow(unittest.TestCase):
         with self.assertRaises(sh.ErroShow):
             sh.x_do_slot("9-01")
 
-    def test_set_cabe_em_tres_horas_e_tem_quatro_trocas_de_kit(self):
+    def test_set_de_uma_hora_e_tres_trocas_de_kit(self):
         total, kit_antes, trocas = 0.0, None, 0
         for so in self.songs:
             if so.get("seguranca"):
@@ -3880,9 +3882,9 @@ class TesteShow(unittest.TestCase):
             k = so["_pat"]["kit_id"]
             trocas += kit_antes is not None and k != kit_antes
             kit_antes = k
-        self.assertLessEqual(total, 3 * 3600)
-        self.assertGreater(total, 2.5 * 3600)
-        self.assertEqual(trocas, 4)                          # entrada das songs 3, 7, 9 e 12
+        self.assertLessEqual(total, 65 * 60)                 # o show de ~1 h
+        self.assertGreater(total, 50 * 60)
+        self.assertEqual(trocas, 3)                          # entrada das songs 2, 5 e 6
 
     def test_sub37_passos_e_a_entrada_com_porta_falsa(self):
         sh = self.show
@@ -3936,7 +3938,100 @@ class TesteShow(unittest.TestCase):
             instalar_agente.copiar_projeto(d)
             r = subprocess.run([sys.executable, "-c", "import ritmos; print(sum(r['estilo'] == 'SHOW' "
                                 "for r in ritmos.RITMOS))"], cwd=d, capture_output=True, text=True)
-            self.assertEqual(r.stdout.strip(), "13", r.stderr[-300:])
+            self.assertEqual(r.stdout.strip(), "7", r.stderr[-300:])
+
+
+class TesteFirmware150(unittest.TestCase):
+    """O firmware 1.50 (07/12/2026): os blocos de pattern andaram 25 u32. O
+    codigo fala no endereco da 1.22; a conexao soma, o portao confere o
+    logico, e os blocos de kit (nao remedidos) nao se escrevem."""
+
+    def setUp(self):
+        self.antes = conexao_serial.FIRMWARE["versao"]
+
+    def tearDown(self):
+        conexao_serial.FIRMWARE["versao"] = self.antes
+
+    def pac_w(self, b, x, y, i, v):
+        return tr1000_serial.pacote_dados(tr1000_serial.CAB_ESCRITA,
+                                          tr1000_serial.carga_escrever(b, x, y, i, v))
+
+    def test_deslocamento_so_na_150_e_so_nos_blocos_de_pattern(self):
+        cs = conexao_serial
+        cs.FIRMWARE["versao"] = "1.22"
+        self.assertEqual(cs.deslocamento(118), 0)
+        cs.FIRMWARE["versao"] = "1.50"
+        self.assertEqual([cs.deslocamento(b) for b in (3, 13, 5, 6, 24, 114, 116, 118, 152, 153, 22)],
+                         [0, 24, 25, 25, 25, 25, 25, 25, 25, 0, 0])
+        self.assertTrue(cs.escrevivel_na_150(13, 557))            # o RVB SEND
+        self.assertFalse(cs.escrevivel_na_150(13, 600))
+        self.assertFalse(cs.escrevivel_na_150(22, 602))           # o LFO: cresceu, nao remedido
+        self.assertTrue(cs.escrevivel_na_150(64, 624 + 30))       # a KNOB ASSIGN do RS
+
+    def test_o_nome_do_pattern_so_ascii_imprimivel(self):
+        cs = conexao_serial
+        ok = cs.escrita_permitida
+        self.assertTrue(ok(116, 0, 0, campos.INI_CAB + 0, ord("S")))
+        self.assertTrue(ok(116, 127, 0, campos.INI_CAB + 15, 0x20))
+        self.assertFalse(ok(116, 0, 0, campos.INI_CAB + 0, 0xE9))       # e com acento
+        self.assertFalse(ok(116, 0, 0, campos.INI_CAB + 0, 0x0A))
+        self.assertFalse(ok(116, 0, 1, campos.INI_CAB + 0, ord("S")))   # so y 0
+
+    def test_o_overwrite_e_o_pacote_exato_da_captura(self):
+        cs, ts = conexao_serial, tr1000_serial
+        cs.conferir_pacote(ts.OVERWRITE_PTN_KIT)
+        self.assertEqual(ts.OVERWRITE_PTN_KIT[4], 0x22)
+        for outro in (bytes.fromhex("14 08 41 F2 27 00 00 00 00 22 56 05"),   # o Write Kit
+                      bytes.fromhex("14 08 41 F2 22 00 00 00 00 10 56 06")):
+            with self.assertRaises(PermissionError):
+                cs.conferir_pacote(outro)
+        resp = bytes.fromhex("14 08 F0 00 22 00 00 00 00 80 00 02")
+        self.assertTrue(ts.resposta_comando(resp, 0x22))
+        self.assertIsNone(ts.resposta_comando(resp, 0x27))
+        self.assertIsNone(ts.resposta_comando(ts.OVERWRITE_PTN_KIT, 0x22))   # o nosso, nao o dela
+
+    def test_ptn_setting_e_knob_assign_no_portao(self):
+        cs = conexao_serial
+        ok = cs.escrita_permitida
+        cab = campos.INI_CAB
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_KIT, 56))
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_KIT_REF, 1))
+        self.assertTrue(ok(116, 0, 0, cab + campos.CAB_SHUFFLE, 37))
+        self.assertFalse(ok(116, 0, 0, cab + campos.CAB_SHUFFLE, campos.u32(-10)))   # negativo
+        self.assertFalse(ok(116, 0, 0, cab + campos.CAB_KIT_REF, 2))
+        k = campos.KNOB_INI
+        self.assertTrue(ok(24, 56, 3, k + campos.KNOB_PARAM, campos.KP_RVB))
+        self.assertTrue(ok(64, 56, 3, k + campos.KNOB_MAX + 1, 1000))
+        self.assertTrue(ok(24, 56, 5, k + campos.KNOB_SW + 1, 1))
+        self.assertFalse(ok(24, 56, 0, k + campos.KNOB_PARAM, campos.KP_RVB))   # o TUNE fica
+        self.assertFalse(ok(24, 56, 3, k + campos.KNOB_PARAM, 38))              # GEN A DECAY: fora
+        self.assertFalse(ok(25, 56, 3, k + campos.KNOB_PARAM, campos.KP_RVB))   # bloco errado
+        self.assertFalse(ok(24, 56, 3, k + 12, 0))                              # campo nao medido
+
+    def test_o_plano_dos_knobs(self):
+        m = motor.Motor.__new__(motor.Motor)
+        p = m.plano_dos_knobs()
+        self.assertEqual([a[0] for a in p[(0, campos.KNOB_CTRL1)]], [campos.KP_RVB])
+        self.assertEqual([a[0] for a in p[(0, campos.KNOB_CTRL3)]], [campos.KP_CUTOFF, campos.KP_DECAY])
+        self.assertEqual([a[0] for a in p[(4, campos.KNOB_CTRL1)]], [campos.KP_RVB, campos.KP_DLY])
+        self.assertNotIn((4, campos.KNOB_CTRL2), p)
+        for (t, y), atribs in p.items():
+            for par, mn, mx in atribs:
+                k = campos.KNOB_INI
+                for pos, v in ((campos.KNOB_PARAM, par), (campos.KNOB_MIN, mn), (campos.KNOB_MAX, mx)):
+                    self.assertTrue(conexao_serial.escrita_permitida(24 + 10 * t, 0, y, k + pos, v))
+
+    def test_o_portao_confere_o_logico(self):
+        cs = conexao_serial
+        cs.FIRMWARE["versao"] = "1.50"
+        nota = 0xA503C
+        cs.conferir_pacote(self.pac_w(118, 79, 0, 1249 + 25, nota))   # BD step 1, layer A
+        with self.assertRaises(PermissionError):                      # o 1249 fisico e outro campo
+            cs.conferir_pacote(self.pac_w(118, 79, 0, 1249, nota))
+        with self.assertRaises(PermissionError):                      # kit: nao remedido
+            cs.conferir_pacote(self.pac_w(13, 0, 0, 0, 0))
+        cs.FIRMWARE["versao"] = "1.22"
+        cs.conferir_pacote(self.pac_w(118, 79, 0, 1249, nota))
 
 
 class TesteSintaxe(unittest.TestCase):
