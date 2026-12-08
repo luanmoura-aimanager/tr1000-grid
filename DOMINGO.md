@@ -1,5 +1,21 @@
 # DOMINGO 06/12: montar o show TR-1000 + Sub 37 + GM-800 (08h30–20h)
 
+> **Revisão de 07/12/2026: o show passou a ~1 h.** São 6 songs no **banco 5 do projeto 16**:
+>
+> | song | slot | pattern | BPM | kit | entra por |
+> |---|---|---|---|---|---|
+> | 1 | 5-01 | S1 Chillwave | 88 | 057 | início |
+> | 2 | 5-02 | T1 Dub techno | 120 | **001** | ponte de pad (troca de kit) |
+> | 3 | 5-03 | T3 Techno hipnótico | 128 | 001 | direta |
+> | 4 | 5-04 | S3 Darksynth half-time | 128 | 001 | half-time |
+> | 5 | 5-05 | T5 Pico com trance | 134 | **012** | ponte de pad (troca de kit) |
+> | 6 | 5-06 | S5 Outrun de fechamento | 116 | **057** | ponte de pad (troca de kit) |
+> | 7 | — | segurança: 5-02 var E | 120 | 001 | — |
+>
+> - O teste TESTE fica no 5-16. O resto deste roteiro ainda fala dos slots 1-xx do show de 3 h: **valem o `set/saida/folha.md` e a tabela acima.**
+> - O Sub 37 usa 16-01..16-07 (song n → 16-n), e o GM-800, 7 cenas (G01, G03, G05, G06, G10, G08, G13).
+> - **A TR está no firmware 1.50** (o show foi medido na 1.22). O Luan decidiu não refazer a verificação de leitura: o T1 no 5-16 é o primeiro teste.
+
 Este roteiro é para seguir **um passo de cada vez, sem pensar**:
 
 - **"Espere:"** diz o que tem de acontecer.

@@ -784,6 +784,11 @@ def _cena_txt(cena):
 
 def gerar_folha(pats, songs, presets, meta, kits):
     tl, relogio, kit_antes = [], 0.0, None
+    n_pontes = sum(1 for so in songs if so.get("transicao") == "pad")
+    normais = [so["n"] for so in songs if not so.get("seguranca")]
+    faixa = f"songs {normais[0]}–{normais[-1]}" if normais else "songs"
+    seg = [so["n"] for so in songs if so.get("seguranca")]
+    seg_txt = f" — a song {seg[0]} é a de segurança." if seg else "."
     for so in songs:
         linhas, total = plano_da_song(so)
         kit = so["_pat"]["kit_id"]
@@ -796,11 +801,11 @@ def gerar_folha(pats, songs, presets, meta, kits):
             "Sub 37", "GM-800"]
     md = [f"# {meta.get('nome', 'Show')} — folha do show", "",
           f"Projeto {meta.get('projeto')} · gerado de `set/show.yaml` (não edite à mão). Tempos dos "
-          "WAIT = alvo; os LOOP são exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas.", "",
+          f"WAIT = alvo; os LOOP são exatos; as {n_pontes} pontes de pad (~30–60 s cada) não estão contadas.", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     corpo = [f"<h1>{html.escape(meta.get('nome', 'Show'))} — folha do show</h1>",
              f"<p class=\"sub\">Projeto {meta.get('projeto')} · tempos dos WAIT = alvo; os LOOP são "
-             "exatos; as 6 pontes de pad (~30–60 s cada) não estão contadas · gerado de set/show.yaml</p>",
+             f"exatos; as {n_pontes} pontes de pad (~30–60 s cada) não estão contadas · gerado de set/show.yaml</p>",
              "<table class=\"t\"><tr>" + "".join(f"<th>{html.escape(c)}</th>" for c in cols) + "</tr>"]
     for so, _l, total, ini, troca in tl:
         pat = so["_pat"]
@@ -814,9 +819,8 @@ def gerar_folha(pats, songs, presets, meta, kits):
         md.append("| " + " | ".join(cel) + " |")
         corpo.append("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in cel) + "</tr>")
     corpo.append("</table>")
-    md += ["", f"**Total planejado (songs 1–12): {_min(relogio)}** — a song 13 é a de segurança.", ""]
-    corpo.append(f"<p><b>Total planejado (songs 1–12): {_min(relogio)}</b> — a song 13 é a de "
-                 "segurança.</p>")
+    md += ["", f"**Total planejado ({faixa}): {_min(relogio)}**{seg_txt}", ""]
+    corpo.append(f"<p><b>Total planejado ({faixa}): {_min(relogio)}</b>{html.escape(seg_txt)}</p>")
     trocas = [so["n"] for so, *_r, troca in tl if troca]
     aviso = (f"Trocas de kit (cortam o som de todas as fontes, RM p.16): na entrada das songs "
              f"{', '.join(map(str, trocas))}, todas numa ponte de pad. O EXT IN leva o Sub 37 E o "
