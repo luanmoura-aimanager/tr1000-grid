@@ -11,7 +11,7 @@
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-01 do projeto 16, com o kit 057 e Shuffle +30: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
+   "obs": "Grave no 1-01 do projeto 16, com o kit 056 e Shuffle +30: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [
@@ -3071,7 +3071,7 @@
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 1-06 do projeto 16, com o kit 057: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
+   "obs": "Grave no 1-06 do projeto 16, com o kit 056: o Play escreve o kit do pattern, o KIT Ref e o shuffle; o WRITE vai pela serial (lote.py) ou pelo painel.",
    "variacoes": {
     "A": {
      "BD": [

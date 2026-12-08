@@ -54,7 +54,7 @@ show:
     mono2: "GM-800 OUTPUT R/MONO → jack R (MONO 2)"
     mono1_level: 100          # ponto de partida; o balanço é o bloco das 15h15
     mono2_level: 80
-    side_chain: "SOURCE = BD; SC DEPTH alto nos kits de techno (001, 012), leve no 057"
+    side_chain: "SOURCE = BD; SC DEPTH alto nos kits de techno (001, 012), leve no 056"
   midi:
     - "TR-1000 MIDI OUT 1 → Sub 37 MIDI IN (clock; o Sub 37 com ARP SYNC ON)"
     - "TR-1000 MIDI OUT 2 (MIDI Out 2 = MIDI) → GM-800 MIDI IN (clock: Sync Clock = MIDI(AUTO))"
@@ -93,7 +93,7 @@ template_secoes:
 # mix: os SENDS que o ▶ Play escreve (0..1000), iguais em todo pattern do kit.
 kits:
   KS:
-    n: 57
+    n: 56
     nome: "707 Kit 1"
     papel: "synthwave: songs 1 e 6"
     trocas:
@@ -401,7 +401,7 @@ songs:
     gm800: G03
     transicao: pad
     dicas:
-      A: "TROCA DE KIT (057 → 001) e 120 BPM: o pad 262 PWM Warm Pad segurou o corte. Só BD + shaker; o acorde 16-02 no fone (Mono1 Level = 0)."
+      A: "TROCA DE KIT (056 → 001) e 120 BPM: o pad 262 PWM Warm Pad segurou o corte. Só BD + shaker; o acorde 16-02 no fone (Mono1 Level = 0)."
       B: "Mono1 Level de volta: o acorde no delay do EXT IN. O pad do GM-800 some devagar (EV-5). Daqui até o song 3, GM-800 calado: o mute do Sub 37 é o knob EXT IN."
       C: "CUTOFF do Sub 37 bem devagar; jogar o DLY do RS (knob do track); MORPH leve."
       E: "Break dub: knob EXT IN baixo, trocar para o 15-02 no fone, reabrir."
@@ -452,7 +452,7 @@ songs:
     gm800: G08
     transicao: pad
     dicas:
-      A: "TROCA DE KIT (012 → 057) e 116 BPM: o pad 305 Juno Saw Poly segurou o corte. Four-on-the-floor; o 16-06 no fone."
+      A: "TROCA DE KIT (012 → 056) e 116 BPM: o pad 305 Juno Saw Poly segurou o corte. Four-on-the-floor; o 16-06 no fone."
       B: "Verso: as oitavas rolantes; Juno Saw nos acordes. No último B (o fim do set): Sub 37 fechando o filtro, o pad e o reverb morrem sozinhos."
       "Fill 1": "Virada de tom; CTL1 liga o lead."
       C: "Refrão: lead 188 Classic Saw Lead."

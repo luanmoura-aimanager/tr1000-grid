@@ -4,12 +4,12 @@
 >
 > | song | slot | pattern | BPM | kit | entra por |
 > |---|---|---|---|---|---|
-> | 1 | 1-01 | S1 Chillwave | 88 | 057 | início |
+> | 1 | 1-01 | S1 Chillwave | 88 | 056 | início |
 > | 2 | 1-02 | T1 Dub techno | 120 | **001** | ponte de pad (troca de kit) |
 > | 3 | 1-03 | T3 Techno hipnótico | 128 | 001 | direta |
 > | 4 | 1-04 | S3 Darksynth half-time | 128 | 001 | half-time |
 > | 5 | 1-05 | T5 Pico com trance | 134 | **012** | ponte de pad (troca de kit) |
-> | 6 | 1-06 | S5 Outrun de fechamento | 116 | **057** | ponte de pad (troca de kit) |
+> | 6 | 1-06 | S5 Outrun de fechamento | 116 | **056** | ponte de pad (troca de kit) |
 > | 7 | — | segurança: 1-02 var E | 120 | 001 | — |
 >
 > - O teste TESTE fica no 1-16. O resto deste roteiro ainda fala dos slots 1-xx do show de 3 h: **valem o `set/saida/folha.md` e a tabela acima.**
@@ -43,12 +43,12 @@ export PYTHONPATH=~/Library/Python/3.9/lib/python/site-packages
 
 | songs | mundo | BPM | kit |
 |---|---|---|---|
-| 1–2 | synthwave | 88, 100 | **057** |
+| 1–2 | synthwave | 88, 100 | **056** |
 | 3–5 | techno | 120, 124, 128 | **001** |
 | 6 | synthwave half-time | 128 | 001 |
-| 7–8 | synthwave | 108, 116 | **057** |
+| 7–8 | synthwave | 108, 116 | **056** |
 | 9–11 | techno | 132, 134, 132 | **012** |
-| 12 | synthwave | 90 | **057** |
+| 12 | synthwave | 90 | **056** |
 
 São 4 trocas de kit (entrada das songs 3, 7, 9 e 12), todas numa **ponte de pad**.
 
@@ -121,13 +121,13 @@ São 4 trocas de kit (entrada das songs 3, 7, 9 e 12), todas numa **ponte de pad
 ### T0. O projeto 16 (5 min)
 
 1. MENU > PROJECT > PROJECT CHANGE → **16** → ENTER.
-2. **Os kits:** abra o seletor de kit no painel e olhe os kits **001, 012 e 057**.
+2. **Os kits:** abra o seletor de kit no painel e olhe os kits **001, 012 e 056**.
    - **Se forem** "Dub Techno Kit", "HardTechnoKit" e "707 Kit 1": siga para o 3.
    - **Se vierem vazios ou INIT**, importe do projeto 1 (RM p.45) **[NÃO TESTADO]**:
      1. no projeto 1: MENU > FILE > EXPORT, marque o projeto 1, destino INTERNAL, nome
         `P1KITS`;
      2. de volta no projeto 16: MENU > FILE > IMPORT > INTERNAL > PROJECT `P1KITS` > KIT;
-     3. marque 001, 012 e 057, com destino 001, 012 e 057 > OK.
+     3. marque 001, 012 e 056, com destino 001, 012 e 056 > OK.
 3. MENU > PROJECT, no projeto 16:
    - Tempo Sync = **INT**
    - Tempo Source = **Pattern**
@@ -256,18 +256,18 @@ Para **cada** linha da tabela, na ordem:
 
 | ordem | slot | pattern | kit | shuffle | conferir de ouvido |
 |---|---|---|---|---|---|
-| 1 | 1-01 | S1 Chillwave de abertura | 057 | **+30** | half-time: kick no 1, rim no 9; o swing |
-| 2 | 1-02 | S2 Synthwave noturno | 057 | 0 | a caixa no 5 e no 13 (gated depois da troca de INST) |
+| 1 | 1-01 | S1 Chillwave de abertura | 056 | **+30** | half-time: kick no 1, rim no 9; o swing |
+| 2 | 1-02 | S2 Synthwave noturno | 056 | 0 | a caixa no 5 e no 13 (gated depois da troca de INST) |
 | 3 | 1-03 | T1 Dub techno | 001 | 0 | o RS gira em 12 (**T6**, o LAST por track) |
 | 4 | 1-04 | T2 Minimal hipnótico | 001 | 0 | RS 12, LT 7, HT 10; o HT com CYCLE 1/2 (**T6**) |
 | 5 | 1-05 | T3 Techno hipnótico | 001 | 0 | os hats com o X na contra; o ride |
 | 6 | 1-06 | S3 Darksynth half-time | 001 | 0 | a caixa enorme no 9 |
-| 7 | 1-07 | S4 Chillsynth | 057 | **+20** | o swing nos hats |
-| 8 | 1-08 | S5 Outrun | 057 | 0 | four-on-the-floor; os toms do Fill 1 |
+| 7 | 1-07 | S4 Chillsynth | 056 | **+20** | o swing nos hats |
+| 8 | 1-08 | S5 Outrun | 056 | 0 | four-on-the-floor; os toms do Fill 1 |
 | 9 | 1-09 | T4 Techno pesado | 012 | 0 | o rumble do LT |
 | 10 | 1-10 | T5 Pico com trance | 012 | 0 | o crash do C a cada 8 compassos (CYCLE 1/8, **T6**) |
 | 11 | 1-11 | T6 Acid escuro | 012 | 0 | os hats com PROB |
-| 12 | 1-12 | S1b (irmã do S1, 90 BPM) | 057 | **+30** | igual ao S1 |
+| 12 | 1-12 | S1b (irmã do S1, 90 BPM) | 056 | **+30** | igual ao S1 |
 
 O tempo de cada Play está em `set/saida/escritas/RESUMO.txt`: ~3–5 s de escrita por
 pattern. Com a escuta, conte **~6–8 min por pattern, ~1h30 ao todo**.
@@ -290,22 +290,22 @@ pattern. Com a escuta, conte **~6–8 min por pattern, ~1h30 ao todo**.
 painel, no kit e no track indicados:
 
 - **Obrigatórias (prioridade 1):**
-  - kit **057**: **SD → "Snare & Syn.Clap"** (caixa no layer A, clap no B: a caixa gated)
+  - kit **056**: **SD → "Snare & Syn.Clap"** (caixa no layer A, clap no B: a caixa gated)
     e **CC → "727 Maracas-Ca"** (o shaker);
   - kit **001**: **CC → "8X Maracas"** e **RC → "TR-909-1000 RC"** (o ride do T3).
-- **A caixa gated, no kit 057:** o RVB send do SD o Play já escreveu (alto). Falta o
+- **A caixa gated, no kit 056:** o RVB send do SD o Play já escreveu (alto). Falta o
   **REVERB TIME curto** (~1 s, no painel ou na aba Efeitos) e o **AMP DECAY do SD curto**.
   Ajuste de ouvido.
 - **O lo-fi do chillwave:** o **BIT RDCT** só existe num GEN de sample (RM p.65). Se o RS
-  ou o CC do 057 forem de sample, ponha 12 bit. Se não, siga sem; um MFX de lo-fi é a
+  ou o CC do 056 forem de sample, ponha 12 bit. Se não, siga sem; um MFX de lo-fi é a
   alternativa, se sobrar tempo. **[NÃO VERIFICADO]**
 - **As de prioridade 2:** só se sobrar tempo.
 - **Depois de cada troca:** WRITE (OVERWRITE salva o pattern e o kit da tela).
 
-**O side chain e o EXT IN de cada kit** (057, 001, 012), no painel ou na aba Efeitos:
+**O side chain e o EXT IN de cada kit** (056, 001, 012), no painel ou na aba Efeitos:
 
 - SIDE CHAIN SOURCE = **BD**;
-- **SC DEPTH do EXT IN:** alto no **001** e no **012**, leve no **057**;
+- **SC DEPTH do EXT IN:** alto no **001** e no **012**, leve no **056**;
 - no 001, o **DLY SEND do EXT IN** alto: o acorde dub do song 3 vive no delay;
 - depois, WRITE.
 
@@ -330,7 +330,7 @@ Conte ~20 min por techno e ~12 min por synthwave. **A ordem, com os cortes já a
 
 ### T5. A troca de kit corta o EXT IN (o Sub 37 E o GM-800)?
 
-Toque o 1-02 (kit 057) com o **pad do GM-800** e uma nota do Sub 37 soando. STOP, troque
+Toque o 1-02 (kit 056) com o **pad do GM-800** e uma nota do Sub 37 soando. STOP, troque
 para o 1-03 (kit 001), START. Ouça:
 
 - o corte é **só da bateria**, ou **o EXT IN corta junto**?
@@ -483,7 +483,7 @@ Depois:
 ## O que NÃO foi verificado no hardware (e depende de domingo)
 
 1. **O projeto 16:** se a serial lê e escreve nele igual ao projeto 1; se ele já tem os
-   kits de fábrica (001, 012, 057); o IMPORT de kit entre projetos. (T0/T1)
+   kits de fábrica (001, 012, 056); o IMPORT de kit entre projetos. (T0/T1)
 2. **O WRITE do painel guardando uma escrita nossa e sobrevivendo a religar** (o critério
    6, adiado desde 08/10). (T1.5)
 3. **O LAST por track (polimetria) e o CYCLE escritos por nós.** O portão aceita e a tela
@@ -502,7 +502,7 @@ Depois:
    - da caixa gated feita de INST + reverb curto.
    Nada disso foi ouvido.
 8. **O Shuffle no PTN SETTING:** que ele soa como swing a +20/+30 e fica salvo no WRITE.
-9. **O BIT RDCT:** só existe num GEN de sample (RM p.65). Não se sabe se os INSTs do 057 são
+9. **O BIT RDCT:** só existe num GEN de sample (RM p.65). Não se sabe se os INSTs do 056 são
    de sample.
 10. **O Sub 37 inteiro:**
     - o step entry por MIDI;

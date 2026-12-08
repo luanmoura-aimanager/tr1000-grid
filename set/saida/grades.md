@@ -6,7 +6,7 @@ X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · g =
 
 ## 1-01 · S1 — Chillwave de abertura
 
-**SYNTHWAVE** · **Shuffle +30** · 88 BPM · Ré menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
+**SYNTHWAVE** · **Shuffle +30** · 88 BPM · Ré menor · kit 056 707 Kit 1 · Scale 16th · LAST 16 · chain A
 
 **A**
 
@@ -529,7 +529,7 @@ SD  .... .... oooo xxXX
 
 ## 1-06 · S5 — Outrun
 
-**SYNTHWAVE** · 116 BPM · Fá menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
+**SYNTHWAVE** · 116 BPM · Fá menor · kit 056 707 Kit 1 · Scale 16th · LAST 16 · chain A
 
 **A**
 

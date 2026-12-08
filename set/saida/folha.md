@@ -4,12 +4,12 @@ Projeto 16 · gerado de `set/show.yaml` (não edite à mão). Tempos dos WAIT = 
 
 | # | song | mundo | entra por | início | dura | BPM | tom | pattern | kit | Sub 37 | GM-800 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Chillwave de abertura | synthwave | início | 0:00 | 10:00 | 88 | Ré menor | 1-01 | 057 707 Kit 1 | 16-01 CHILL REDONDO 1 / 15-01 CHILL REDONDO 2 | G01 1001 JUNO Str / 977 Delayed Lead |
+| 1 | Chillwave de abertura | synthwave | início | 0:00 | 10:00 | 88 | Ré menor | 1-01 | 056 707 Kit 1 | 16-01 CHILL REDONDO 1 / 15-01 CHILL REDONDO 2 | G01 1001 JUNO Str / 977 Delayed Lead |
 | 2 | Dub techno | techno | ponte de pad | 10:00 | 9:42 | 120 | Fá menor | 1-02 | 001 Dub Techno Kit ⚠ TROCA | 16-02 DUB CORDA 1 / 15-02 DUB CORDA 2 | G03 262 PWM Warm Pad |
 | 3 | Techno hipnótico | techno | direta | 19:42 | 9:32 | 128 | Fá menor | 1-03 | 001 Dub Techno Kit | 16-03 SEQ GLIDE / 15-03 SEQ GLIDE 32 | G05 1037 Bowed Glass |
 | 4 | Darksynth em half-time | synthwave | half-time | 29:14 | 9:32 | 128 | Fá menor | 1-04 | 001 Dub Techno Kit | 16-04 DARK 16 DIST / 15-04 DARK PULSO | G06 247 80s Syn Brass 1 / 241 Hoover Hard Lead |
 | 5 | Pico com trance | techno | ponte de pad | 38:46 | 9:25 | 134 | Fá menor | 1-05 | 012 HardTechnoKit ⚠ TROCA | 16-05 ROLANTE 3/TEMPO / 15-05 LEAD GATE GLIDE | G10 1024 Trance Saws |
-| 6 | Outrun de fechamento | synthwave | ponte de pad | 48:11 | 9:38 | 116 | Fá menor | 1-06 | 057 707 Kit 1 ⚠ TROCA | 16-06 OUTRUN OITAVAS 16 / 15-06 OUTRUN PULSO 16 | G08 305 Juno Saw Poly / 188 Classic Saw Lead |
+| 6 | Outrun de fechamento | synthwave | ponte de pad | 48:11 | 9:38 | 116 | Fá menor | 1-06 | 056 707 Kit 1 ⚠ TROCA | 16-06 OUTRUN OITAVAS 16 / 15-06 OUTRUN PULSO 16 | G08 305 Juno Saw Poly / 188 Classic Saw Lead |
 | 7 | Loop de segurança | techno | — | — | 0:00 | 120 | Fá menor | 1-02 | 001 Dub Techno Kit | 16-07 DRONE LONGO | G13 995 Warm Pad |
 
 **Total planejado (songs 1–6): 57:49** — a song 7 é a de segurança.
@@ -29,7 +29,7 @@ Projeto 16 · gerado de `set/show.yaml` (não edite à mão). Tempos dos WAIT = 
 
 ## Song 1 — Chillwave de abertura
 
-synthwave · 88 BPM · Ré menor · pattern 1-01 (S1) · kit 057 707 Kit 1 · Shuffle +30 · Sub 37: 16-01, 15-01 · GM-800: G01 1001 JUNO Str / 977 Delayed Lead · entra por: início · ~10:00
+synthwave · 88 BPM · Ré menor · pattern 1-01 (S1) · kit 056 707 Kit 1 · Shuffle +30 · Sub 37: 16-01, 15-01 · GM-800: G01 1001 JUNO Str / 977 Delayed Lead · entra por: início · ~10:00
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -47,7 +47,7 @@ techno · 120 BPM · Fá menor · pattern 1-02 (T1) · kit 001 Dub Techno Kit ·
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
-| 1 | A | LOOP 16x | Intro | 16 comp. = 0:32 | TROCA DE KIT (057 → 001) e 120 BPM: o pad 262 PWM Warm Pad segurou o corte. Só BD + shaker; o acorde 16-02 no fone (Mono1 Level = 0). |
+| 1 | A | LOOP 16x | Intro | 16 comp. = 0:32 | TROCA DE KIT (056 → 001) e 120 BPM: o pad 262 PWM Warm Pad segurou o corte. Só BD + shaker; o acorde 16-02 no fone (Mono1 Level = 0). |
 | 2 | B | LOOP 32x | Groove — o Sub 37 entra | 32 comp. = 1:04 | Mono1 Level de volta: o acorde no delay do EXT IN. O pad do GM-800 some devagar (EV-5). Daqui até o song 3, GM-800 calado: o mute do Sub 37 é o knob EXT IN. |
 | 3 | C | WAIT | Principal — improviso longo | alvo 4:00 (~120 comp.) | CUTOFF do Sub 37 bem devagar; jogar o DLY do RS (knob do track); MORPH leve. |
 | 4 | E | WAIT | Break dub — sends; cue no fone | alvo 2:00 (~60 comp.) | Break dub: knob EXT IN baixo, trocar para o 15-02 no fone, reabrir. |
@@ -99,11 +99,11 @@ techno · 134 BPM · Fá menor · pattern 1-05 (T5) · kit 012 HardTechnoKit · 
 
 ## Song 6 — Outrun de fechamento
 
-synthwave · 116 BPM · Fá menor · pattern 1-06 (S5) · kit 057 707 Kit 1 · Sub 37: 16-06, 15-06 · GM-800: G08 305 Juno Saw Poly / 188 Classic Saw Lead · entra por: ponte de pad · ~9:38  ⚠ **TROCA DE KIT na entrada**
+synthwave · 116 BPM · Fá menor · pattern 1-06 (S5) · kit 056 707 Kit 1 · Sub 37: 16-06, 15-06 · GM-800: G08 305 Juno Saw Poly / 188 Classic Saw Lead · entra por: ponte de pad · ~9:38  ⚠ **TROCA DE KIT na entrada**
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
-| 1 | A | WAIT | Intro — só bateria; gravar/conferir o baixo no fone | alvo 1:30 (~44 comp.) | TROCA DE KIT (012 → 057) e 116 BPM: o pad 305 Juno Saw Poly segurou o corte. Four-on-the-floor; o 16-06 no fone. |
+| 1 | A | WAIT | Intro — só bateria; gravar/conferir o baixo no fone | alvo 1:30 (~44 comp.) | TROCA DE KIT (012 → 056) e 116 BPM: o pad 305 Juno Saw Poly segurou o corte. Four-on-the-floor; o 16-06 no fone. |
 | 2 | B | LOOP 16x | Verso — o baixo entra; pad do GM-800 | 16 comp. = 0:33 | Verso: as oitavas rolantes; Juno Saw nos acordes. No último B (o fim do set): Sub 37 fechando o filtro, o pad e o reverb morrem sozinhos. |
 | 3 | Fill 1 | LOOP 1x | Virada de tom | 1 comp. = 0:02 | Virada de tom; CTL1 liga o lead. |
 | 4 | C | LOOP 16x | Refrão — lead/melodia do GM-800 | 16 comp. = 0:33 | Refrão: lead 188 Classic Saw Lead. |
@@ -147,6 +147,6 @@ techno · 120 BPM · Fá menor · pattern 1-02 (T1) · kit 001 Dub Techno Kit ·
 
 ## Os kits
 
-- **KS = kit 057 707 Kit 1** — synthwave: songs 1 e 6. Trocas de INST: SD → Snare & Syn.Clap (prio 1); CC → 727 Maracas-Ca (prio 1); RS → Lo-Fi Rim (prio 2); LT → Analog Tom (prio 2); HT → Analog Tom (prio 2).
+- **KS = kit 056 707 Kit 1** — synthwave: songs 1 e 6. Trocas de INST: SD → Snare & Syn.Clap (prio 1); CC → 727 Maracas-Ca (prio 1); RS → Lo-Fi Rim (prio 2); LT → Analog Tom (prio 2); HT → Analog Tom (prio 2).
 - **KD = kit 001 Dub Techno Kit** — dub / hipnótico + o darksynth: songs 2 a 4 e 7. Trocas de INST: CC → 8X Maracas (prio 1); RC → TR-909-1000 RC (prio 1); BD → TR-808-1000 BD (prio 2); RS → TR-808-1000 RS (prio 2); SD → Snare & DistClap (prio 2); LT → 808 Low Tom (prio 2); HT → 808 High Tom (prio 2).
 - **KH = kit 012 HardTechnoKit** — pico com trance: song 5. Trocas de INST: BD → TR-909-1000 BD (prio 2); HC → Noise + 909 Clap (prio 2); LT → Industrial LoTom (prio 2); SD → 9X Drive Snare (prio 2); RC → 9X Ride Cymbal (prio 2).
