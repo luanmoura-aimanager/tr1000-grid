@@ -176,19 +176,46 @@ def leitura_permitida(bloco, x, y, indice, n):
     return any(i <= indice and indice + n <= i + m for i, m in _faixas(bloco, x, y))
 
 
+# ── O firmware 1.50 (medido 07/12/2026, fotos da sessao do 1-01: outubro na
+# 1.22 contra hoje na 1.50) ──────────────────────────────────────────────────
+# Os blocos de PATTERN (116 o cabecalho, 117..152 as 12 variacoes) ganharam 25
+# u32 no comeco: os steps dos 10 tracks do 1-01 sao IGUAIS aos de outubro 25
+# indices adiante, e o nome e o tempo do cabecalho tambem. O bloco 3 nao mudou
+# (o tempo no [36] igual). Os blocos de KIT nao foram remedidos: na 1.50 nao
+# se escreve neles (o mix do Play vira aviso).
+# Todo o resto do codigo fala no endereco da 1.22 (o logico); so a conexao
+# soma o deslocamento, e o portao confere o logico.
+DESLOC_150 = 25                                      # (medido)
+BLOCOS_PATTERN = range(116, 117 + 3 * 12)            # 116..152
+FIRMWARE = {"versao": None}                          # o aperto de mao preenche
+
+
+def deslocamento(bloco):
+    """Quanto somar ao indice logico (o da 1.22) no pacote, nesta maquina."""
+    if FIRMWARE["versao"] == "1.50" and bloco in BLOCOS_PATTERN:
+        return DESLOC_150
+    return 0
+
+
 def conferir_pacote(pac):
-    """PermissionError se o pacote nao pode sair. O UNICO portao de saida."""
+    """PermissionError se o pacote nao pode sair. O UNICO portao de saida.
+    O pacote vem com o indice fisico; a regra e a do indice logico (1.22)."""
     if pac == ts.APERTO:
         return
     c = ts.carga(pac)
     if c[:1] == bytes([ts.ESCREVER]) and len(c) == 13:
-        e = struct.unpack_from("<HHHH", c, 1)
+        b, x, y, i = struct.unpack_from("<HHHH", c, 1)
+        e = (b, x, y, i - deslocamento(b))
         v = struct.unpack_from("<I", c, 9)[0]
+        if FIRMWARE["versao"] == "1.50" and b != 3 and b not in BLOCOS_PATTERN:
+            raise PermissionError(f"escrita no bloco {b}: os blocos de kit nao foram "
+                                  "remedidos no firmware 1.50")
         if not escrita_permitida(*e, v):
             raise PermissionError(f"escrita fora do permitido: {e} = {v:X}")
         return
     if c[:1] == bytes([ts.LER_BLOCO]) and len(c) == 11:
         b, x, y, i, n = struct.unpack_from("<HHHHH", c, 1)
+        i -= deslocamento(b)
         if not leitura_permitida(b, x, y, i, n):
             raise PermissionError(f"leitura fora do que o App leu no boot: "
                                   f"{(b, x, y, i)} n={n}")
@@ -362,6 +389,7 @@ class ConexaoTR1000:
         v = self._esperar(ts.versao_95)
         if v is None:
             raise ErroConexao("a maquina nao respondeu ao aperto de mao em 1 s")
+        FIRMWARE["versao"] = v                          # o deslocamento depende dela
         return v
 
     def manter_viva(self):
@@ -386,11 +414,12 @@ class ConexaoTR1000:
             self.manter_viva()
 
     def ler(self, bloco, x, y, indice, n=1):
-        self._mandar(ts.pacote_dados(ts.CAB_LEITURA, ts.carga_ler(bloco, x, y, indice, n)))
+        fis = indice + deslocamento(bloco)
+        self._mandar(ts.pacote_dados(ts.CAB_LEITURA, ts.carga_ler(bloco, x, y, fis, n)))
 
         def casa(p):
             r = ts.resposta_02(p)
-            return r[4] if r and r[:4] == (bloco, x, y, indice) else None
+            return r[4] if r and r[:4] == (bloco, x, y, fis) else None
         v = self._esperar(casa)
         if v is None:
             raise ErroConexao(f"sem resposta a leitura de {(bloco, x, y, indice)}")
@@ -401,14 +430,16 @@ class ConexaoTR1000:
         Passa pelo portao ja aqui: o que nao pode sair nem e montado."""
         if not 0 <= valor <= 0xFFFFFFFF:
             raise ValueError(valor)
-        pac = ts.pacote_dados(ts.CAB_ESCRITA, ts.carga_escrever(bloco, x, y, indice, valor))
+        fis = indice + deslocamento(bloco)
+        pac = ts.pacote_dados(ts.CAB_ESCRITA, ts.carga_escrever(bloco, x, y, fis, valor))
         conferir_pacote(pac)                                 # recusa ja na hora de mostrar
         return pac
 
     def escrever(self, bloco, x, y, indice, valor):
         """Um 01, uma vez, e espera o 03. Nunca repete sozinho."""
         self._mandar(self.pacote_escrita(bloco, x, y, indice, valor))
-        ok = self._esperar(lambda p: ts.ack_03(p) == (bloco, x, y, indice) or None)
+        fis = indice + deslocamento(bloco)
+        ok = self._esperar(lambda p: ts.ack_03(p) == (bloco, x, y, fis) or None)
         if ok is None:
             raise ErroConexao(f"a maquina nao confirmou (03) a escrita em "
                               f"{(bloco, x, y, indice)} - parando, sem repetir")

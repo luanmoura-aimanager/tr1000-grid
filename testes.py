@@ -3940,6 +3940,42 @@ class TesteShow(unittest.TestCase):
             self.assertEqual(r.stdout.strip(), "7", r.stderr[-300:])
 
 
+class TesteFirmware150(unittest.TestCase):
+    """O firmware 1.50 (07/12/2026): os blocos de pattern andaram 25 u32. O
+    codigo fala no endereco da 1.22; a conexao soma, o portao confere o
+    logico, e os blocos de kit (nao remedidos) nao se escrevem."""
+
+    def setUp(self):
+        self.antes = conexao_serial.FIRMWARE["versao"]
+
+    def tearDown(self):
+        conexao_serial.FIRMWARE["versao"] = self.antes
+
+    def pac_w(self, b, x, y, i, v):
+        return tr1000_serial.pacote_dados(tr1000_serial.CAB_ESCRITA,
+                                          tr1000_serial.carga_escrever(b, x, y, i, v))
+
+    def test_deslocamento_so_na_150_e_so_nos_blocos_de_pattern(self):
+        cs = conexao_serial
+        cs.FIRMWARE["versao"] = "1.22"
+        self.assertEqual(cs.deslocamento(118), 0)
+        cs.FIRMWARE["versao"] = "1.50"
+        self.assertEqual([cs.deslocamento(b) for b in (3, 13, 116, 118, 152, 153)],
+                         [0, 0, 25, 25, 25, 0])
+
+    def test_o_portao_confere_o_logico(self):
+        cs = conexao_serial
+        cs.FIRMWARE["versao"] = "1.50"
+        nota = 0xA503C
+        cs.conferir_pacote(self.pac_w(118, 79, 0, 1249 + 25, nota))   # BD step 1, layer A
+        with self.assertRaises(PermissionError):                      # o 1249 fisico e outro campo
+            cs.conferir_pacote(self.pac_w(118, 79, 0, 1249, nota))
+        with self.assertRaises(PermissionError):                      # kit: nao remedido
+            cs.conferir_pacote(self.pac_w(13, 0, 0, 0, 0))
+        cs.FIRMWARE["versao"] = "1.22"
+        cs.conferir_pacote(self.pac_w(118, 79, 0, 1249, nota))
+
+
 class TesteSintaxe(unittest.TestCase):
     def test_todo_py_compila(self):
         with tempfile.TemporaryDirectory() as tmp:
