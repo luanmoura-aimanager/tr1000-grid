@@ -3672,7 +3672,7 @@ class TesteKitPC(unittest.TestCase):
 
 class TesteShow(unittest.TestCase):
     """O show (set/show.yaml -> show.py; desde 07/12/2026 o de ~1 h, 6 songs no
-    banco 5): synthwave + techno, o Sub 37 e o GM-800 no EXT IN. Nada abre porta: o que se prova de mesa e que
+    banco 1): synthwave + techno, o Sub 37 e o GM-800 no EXT IN. Nada abre porta: o que se prova de mesa e que
     a fonte compila, que os gerados estao em dia com ela, que TODA escrita que
     o Play faria passa no portao e que a ordem do set so troca de kit numa
     ponte de pad. Que soa certo, so o Luan diz (DOMINGO.md)."""
@@ -3695,10 +3695,10 @@ class TesteShow(unittest.TestCase):
         self.assertEqual(sum(p.startswith("16-") for p in self.presets), 7)
         self.assertEqual(len(self.show.cenas_gm800(self.fonte)), 7)
         self.assertEqual([p["slot"] for p in self.pats if p["nome"] != "TESTE"],
-                         [f"5-{n:02d}" for n in range(1, 7)])
-        # o song n usa o pattern 5-0n, e os dois mundos meio a meio
+                         [f"1-{n:02d}" for n in range(1, 7)])
+        # o song n usa o pattern 1-0n, e os dois mundos meio a meio
         for so in self.songs[:6]:
-            self.assertEqual(so["_pat"]["slot"], f"5-{so['n']:02d}")
+            self.assertEqual(so["_pat"]["slot"], f"1-{so['n']:02d}")
         self.assertEqual(sum(so["_pat"]["mundo"] == "synth" for so in self.songs[:6]), 3)
 
     def test_os_gerados_estao_em_dia_com_o_yaml(self):
@@ -3769,8 +3769,8 @@ class TesteShow(unittest.TestCase):
     def test_heranca_da_irma(self):
         # o show de 1 h nao tem irma; a heranca (`base:`) continua valendo
         f = copy.deepcopy(self.fonte)
-        f["padroes"]["S1b"] = {"base": "S1", "nome": "irma", "slot": "5-12", "bpm": 90}
-        s1b = next(p for p in self.show.compilar(f) if p["slot"] == "5-12")
+        f["padroes"]["S1b"] = {"base": "S1", "nome": "irma", "slot": "1-12", "bpm": 90}
+        s1b = next(p for p in self.show.compilar(f) if p["slot"] == "1-12")
         s1 = next(p for p in self.pats if p["nome"] == "S1")
         self.assertEqual(s1b["ritmo"]["variacoes"], s1["ritmo"]["variacoes"])   # a mesma bateria
         self.assertEqual((s1b["bpm"], s1b["mundo"], s1b["shuffle"], s1b["kit_id"]), (90, "synth", 30, "KS"))

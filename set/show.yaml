@@ -40,7 +40,7 @@
 
 show:
   nome: "Show TR-1000 + Sub 37 + GM-800"
-  data: "2026-12-07 — show de ~1 h, 6 songs (banco 5 do projeto 16)"
+  data: "2026-12-07 — show de ~1 h, 6 songs (banco 1 do projeto 16)"
   projeto: 16                 # escrever só num projeto vazio (DOMINGO.md, T0)
   tom: "Fá menor (techno) · Ré, Lá e Fá menor (synthwave)"
   estilo_aba: "SHOW"          # o grupo na aba Ritmos do Controller
@@ -135,7 +135,7 @@ kits:
           bd.rvb: 120, oh.rvb: 150, cc.rvb: 400, delay.rvb_send: 200}
 
 # ── Os patterns ───────────────────────────────────────────────────────────────
-# slot = onde gravar no projeto 16 (o song n usa o pattern 5-0n). Variações:
+# slot = onde gravar no projeto 16 (o song n usa o pattern 1-0n). Variações:
 # A intro · B groove/verso · C principal/refrão · D pico/solo · E break/ponte ·
 # F saída (B reduzido, só no techno) · Fill 1 (virada).
 # chain "A": em modo pattern a máquina toca só a A; as songs escolhem a variação.
@@ -144,7 +144,7 @@ padroes:
   S1:
     nome: "Chillwave de abertura"
     mundo: synth
-    slot: "5-01"
+    slot: "1-01"
     bpm: 88
     tom: "Ré menor"
     kit: KS
@@ -180,7 +180,7 @@ padroes:
   T1:
     nome: "Dub techno"
     mundo: techno
-    slot: "5-02"
+    slot: "1-02"
     bpm: 120
     kit: KD
     last_trk: {RS: 12}           # o rim gira em 12 contra os 16 (3 compassos de 4)
@@ -219,7 +219,7 @@ padroes:
   T3:
     nome: "Techno hipnótico"
     mundo: techno
-    slot: "5-03"
+    slot: "1-03"
     bpm: 128
     kit: KD
     last_trk: {RS: 10}
@@ -257,7 +257,7 @@ padroes:
   S3:
     nome: "Darksynth em half-time"
     mundo: synth
-    slot: "5-04"
+    slot: "1-04"
     bpm: 128
     kit: KD                      # o mesmo kit e BPM do T3: o half-time entra sem corte
     variacoes:
@@ -291,7 +291,7 @@ padroes:
   T5:
     nome: "Pico com trance"
     mundo: techno
-    slot: "5-05"
+    slot: "1-05"
     bpm: 134
     kit: KH
     variacoes:
@@ -326,7 +326,7 @@ padroes:
   S5:
     nome: "Outrun"
     mundo: synth
-    slot: "5-06"
+    slot: "1-06"
     bpm: 116
     kit: KS
     variacoes:
@@ -358,7 +358,7 @@ padroes:
 
   TESTE:
     nome: "TESTE 4 steps (só BD)"
-    slot: "5-16"
+    slot: "1-16"
     bpm: 120
     kit: KD
     sem_mix: true

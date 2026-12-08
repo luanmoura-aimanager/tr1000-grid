@@ -4,14 +4,14 @@
  "ritmos": [
   {
    "id": "show_s1",
-   "nome": "5-01 · S1 Chillwave de abertura",
+   "nome": "1-01 · S1 Chillwave de abertura",
    "estilo": "SHOW",
    "bpm": 88,
    "kit": "707 Kit 1",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-01 do projeto 16, com o kit 057; Shuffle +30 no PTN SETTING (painel: nao vai pela serial); depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-01 do projeto 16, com o kit 057; Shuffle +30 no PTN SETTING (painel: nao vai pela serial); depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -640,14 +640,14 @@
   },
   {
    "id": "show_t1",
-   "nome": "5-02 · T1 Dub techno",
+   "nome": "1-02 · T1 Dub techno",
    "estilo": "SHOW",
    "bpm": 120,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-02 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-02 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -1366,14 +1366,14 @@
   },
   {
    "id": "show_t3",
-   "nome": "5-03 · T3 Techno hipnótico",
+   "nome": "1-03 · T3 Techno hipnótico",
    "estilo": "SHOW",
    "bpm": 128,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-03 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-03 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -1933,14 +1933,14 @@
   },
   {
    "id": "show_s3",
-   "nome": "5-04 · S3 Darksynth em half-time",
+   "nome": "1-04 · S3 Darksynth em half-time",
    "estilo": "SHOW",
    "bpm": 128,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-04 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-04 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -2495,14 +2495,14 @@
   },
   {
    "id": "show_t5",
-   "nome": "5-05 · T5 Pico com trance",
+   "nome": "1-05 · T5 Pico com trance",
    "estilo": "SHOW",
    "bpm": 134,
    "kit": "HardTechnoKit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-05 do projeto 16, com o kit 012; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-05 do projeto 16, com o kit 012; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -3063,14 +3063,14 @@
   },
   {
    "id": "show_s5",
-   "nome": "5-06 · S5 Outrun",
+   "nome": "1-06 · S5 Outrun",
    "estilo": "SHOW",
    "bpm": 116,
    "kit": "707 Kit 1",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-06 do projeto 16, com o kit 057; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-06 do projeto 16, com o kit 057; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [
@@ -3540,14 +3540,14 @@
   },
   {
    "id": "show_teste",
-   "nome": "5-16 · TESTE TESTE 4 steps (só BD)",
+   "nome": "1-16 · TESTE TESTE 4 steps (só BD)",
    "estilo": "SHOW",
    "bpm": 120,
    "kit": "Dub Techno Kit",
    "scale": "16th",
    "last": 16,
    "fonte": "set/show.yaml (show.py ritmos)",
-   "obs": "Grave no 5-16 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
+   "obs": "Grave no 1-16 do projeto 16, com o kit 001; depois WRITE no painel (DOMINGO.md).",
    "variacoes": {
     "A": {
      "BD": [

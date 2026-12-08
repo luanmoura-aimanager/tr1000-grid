@@ -4,13 +4,13 @@ Projeto 16 · gerado de `set/show.yaml` (não edite à mão). Tempos dos WAIT = 
 
 | # | song | mundo | entra por | início | dura | BPM | tom | pattern | kit | Sub 37 | GM-800 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Chillwave de abertura | synthwave | início | 0:00 | 10:00 | 88 | Ré menor | 5-01 | 057 707 Kit 1 | 16-01 CHILL REDONDO 1 / 15-01 CHILL REDONDO 2 | G01 1001 JUNO Str / 977 Delayed Lead |
-| 2 | Dub techno | techno | ponte de pad | 10:00 | 9:42 | 120 | Fá menor | 5-02 | 001 Dub Techno Kit ⚠ TROCA | 16-02 DUB CORDA 1 / 15-02 DUB CORDA 2 | G03 262 PWM Warm Pad |
-| 3 | Techno hipnótico | techno | direta | 19:42 | 9:32 | 128 | Fá menor | 5-03 | 001 Dub Techno Kit | 16-03 SEQ GLIDE / 15-03 SEQ GLIDE 32 | G05 1037 Bowed Glass |
-| 4 | Darksynth em half-time | synthwave | half-time | 29:14 | 9:32 | 128 | Fá menor | 5-04 | 001 Dub Techno Kit | 16-04 DARK 16 DIST / 15-04 DARK PULSO | G06 247 80s Syn Brass 1 / 241 Hoover Hard Lead |
-| 5 | Pico com trance | techno | ponte de pad | 38:46 | 9:25 | 134 | Fá menor | 5-05 | 012 HardTechnoKit ⚠ TROCA | 16-05 ROLANTE 3/TEMPO / 15-05 LEAD GATE GLIDE | G10 1024 Trance Saws |
-| 6 | Outrun de fechamento | synthwave | ponte de pad | 48:11 | 9:38 | 116 | Fá menor | 5-06 | 057 707 Kit 1 ⚠ TROCA | 16-06 OUTRUN OITAVAS 16 / 15-06 OUTRUN PULSO 16 | G08 305 Juno Saw Poly / 188 Classic Saw Lead |
-| 7 | Loop de segurança | techno | — | — | 0:00 | 120 | Fá menor | 5-02 | 001 Dub Techno Kit | 16-07 DRONE LONGO | G13 995 Warm Pad |
+| 1 | Chillwave de abertura | synthwave | início | 0:00 | 10:00 | 88 | Ré menor | 1-01 | 057 707 Kit 1 | 16-01 CHILL REDONDO 1 / 15-01 CHILL REDONDO 2 | G01 1001 JUNO Str / 977 Delayed Lead |
+| 2 | Dub techno | techno | ponte de pad | 10:00 | 9:42 | 120 | Fá menor | 1-02 | 001 Dub Techno Kit ⚠ TROCA | 16-02 DUB CORDA 1 / 15-02 DUB CORDA 2 | G03 262 PWM Warm Pad |
+| 3 | Techno hipnótico | techno | direta | 19:42 | 9:32 | 128 | Fá menor | 1-03 | 001 Dub Techno Kit | 16-03 SEQ GLIDE / 15-03 SEQ GLIDE 32 | G05 1037 Bowed Glass |
+| 4 | Darksynth em half-time | synthwave | half-time | 29:14 | 9:32 | 128 | Fá menor | 1-04 | 001 Dub Techno Kit | 16-04 DARK 16 DIST / 15-04 DARK PULSO | G06 247 80s Syn Brass 1 / 241 Hoover Hard Lead |
+| 5 | Pico com trance | techno | ponte de pad | 38:46 | 9:25 | 134 | Fá menor | 1-05 | 012 HardTechnoKit ⚠ TROCA | 16-05 ROLANTE 3/TEMPO / 15-05 LEAD GATE GLIDE | G10 1024 Trance Saws |
+| 6 | Outrun de fechamento | synthwave | ponte de pad | 48:11 | 9:38 | 116 | Fá menor | 1-06 | 057 707 Kit 1 ⚠ TROCA | 16-06 OUTRUN OITAVAS 16 / 15-06 OUTRUN PULSO 16 | G08 305 Juno Saw Poly / 188 Classic Saw Lead |
+| 7 | Loop de segurança | techno | — | — | 0:00 | 120 | Fá menor | 1-02 | 001 Dub Techno Kit | 16-07 DRONE LONGO | G13 995 Warm Pad |
 
 **Total planejado (songs 1–6): 57:49** — a song 7 é a de segurança.
 
@@ -29,7 +29,7 @@ Projeto 16 · gerado de `set/show.yaml` (não edite à mão). Tempos dos WAIT = 
 
 ## Song 1 — Chillwave de abertura
 
-synthwave · 88 BPM · Ré menor · pattern 5-01 (S1) · kit 057 707 Kit 1 · Shuffle +30 · Sub 37: 16-01, 15-01 · GM-800: G01 1001 JUNO Str / 977 Delayed Lead · entra por: início · ~10:00
+synthwave · 88 BPM · Ré menor · pattern 1-01 (S1) · kit 057 707 Kit 1 · Shuffle +30 · Sub 37: 16-01, 15-01 · GM-800: G01 1001 JUNO Str / 977 Delayed Lead · entra por: início · ~10:00
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -43,7 +43,7 @@ synthwave · 88 BPM · Ré menor · pattern 5-01 (S1) · kit 057 707 Kit 1 · Sh
 
 ## Song 2 — Dub techno
 
-techno · 120 BPM · Fá menor · pattern 5-02 (T1) · kit 001 Dub Techno Kit · Sub 37: 16-02, 15-02 · GM-800: G03 262 PWM Warm Pad · entra por: ponte de pad · ~9:42  ⚠ **TROCA DE KIT na entrada**
+techno · 120 BPM · Fá menor · pattern 1-02 (T1) · kit 001 Dub Techno Kit · Sub 37: 16-02, 15-02 · GM-800: G03 262 PWM Warm Pad · entra por: ponte de pad · ~9:42  ⚠ **TROCA DE KIT na entrada**
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@ techno · 120 BPM · Fá menor · pattern 5-02 (T1) · kit 001 Dub Techno Kit ·
 
 ## Song 3 — Techno hipnótico
 
-techno · 128 BPM · Fá menor · pattern 5-03 (T3) · kit 001 Dub Techno Kit · Sub 37: 16-03, 15-03 · GM-800: G05 1037 Bowed Glass · entra por: direta · ~9:32
+techno · 128 BPM · Fá menor · pattern 1-03 (T3) · kit 001 Dub Techno Kit · Sub 37: 16-03, 15-03 · GM-800: G05 1037 Bowed Glass · entra por: direta · ~9:32
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -71,7 +71,7 @@ techno · 128 BPM · Fá menor · pattern 5-03 (T3) · kit 001 Dub Techno Kit ·
 
 ## Song 4 — Darksynth em half-time
 
-synthwave · 128 BPM · Fá menor · pattern 5-04 (S3) · kit 001 Dub Techno Kit · Sub 37: 16-04, 15-04 · GM-800: G06 247 80s Syn Brass 1 / 241 Hoover Hard Lead · entra por: half-time · ~9:32
+synthwave · 128 BPM · Fá menor · pattern 1-04 (S3) · kit 001 Dub Techno Kit · Sub 37: 16-04, 15-04 · GM-800: G06 247 80s Syn Brass 1 / 241 Hoover Hard Lead · entra por: half-time · ~9:32
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -85,7 +85,7 @@ synthwave · 128 BPM · Fá menor · pattern 5-04 (S3) · kit 001 Dub Techno Kit
 
 ## Song 5 — Pico com trance
 
-techno · 134 BPM · Fá menor · pattern 5-05 (T5) · kit 012 HardTechnoKit · Sub 37: 16-05, 15-05 · GM-800: G10 1024 Trance Saws · entra por: ponte de pad · ~9:25  ⚠ **TROCA DE KIT na entrada**
+techno · 134 BPM · Fá menor · pattern 1-05 (T5) · kit 012 HardTechnoKit · Sub 37: 16-05, 15-05 · GM-800: G10 1024 Trance Saws · entra por: ponte de pad · ~9:25  ⚠ **TROCA DE KIT na entrada**
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ techno · 134 BPM · Fá menor · pattern 5-05 (T5) · kit 012 HardTechnoKit · 
 
 ## Song 6 — Outrun de fechamento
 
-synthwave · 116 BPM · Fá menor · pattern 5-06 (S5) · kit 057 707 Kit 1 · Sub 37: 16-06, 15-06 · GM-800: G08 305 Juno Saw Poly / 188 Classic Saw Lead · entra por: ponte de pad · ~9:38  ⚠ **TROCA DE KIT na entrada**
+synthwave · 116 BPM · Fá menor · pattern 1-06 (S5) · kit 057 707 Kit 1 · Sub 37: 16-06, 15-06 · GM-800: G08 305 Juno Saw Poly / 188 Classic Saw Lead · entra por: ponte de pad · ~9:38  ⚠ **TROCA DE KIT na entrada**
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ synthwave · 116 BPM · Fá menor · pattern 5-06 (S5) · kit 057 707 Kit 1 · S
 
 ## Song 7 — Loop de segurança
 
-techno · 120 BPM · Fá menor · pattern 5-02 (T1) · kit 001 Dub Techno Kit · Sub 37: 16-07 · GM-800: G13 995 Warm Pad · ~0:00
+techno · 120 BPM · Fá menor · pattern 1-02 (T1) · kit 001 Dub Techno Kit · Sub 37: 16-07 · GM-800: G13 995 Warm Pad · ~0:00
 
 | # | var | modo | papel | quanto | o que fazer |
 |---|---|---|---|---|---|

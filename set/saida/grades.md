@@ -4,7 +4,7 @@ Projeto 16 · gerado de `set/show.yaml` pelo `show.py` (não edite à mão).
 
 X = 127 (no TR-REC: step com ACCENT) · x = normal (80) · o = fraco (50) · g = fantasma (30; no TR-REC é fraco) · campos: p50 = PROB 50% · ½ ⅓ ¼ = SUB · F = Flam · c1/2 = CYCLE · +12 = START · A/B = só aquele layer · cinza = depois do LAST do track (não toca) · Shuffle = PTN SETTING no painel (não vai pela serial)
 
-## 5-01 · S1 — Chillwave de abertura
+## 1-01 · S1 — Chillwave de abertura
 
 **SYNTHWAVE** · **Shuffle +30 (painel)** · 88 BPM · Ré menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
 
@@ -102,7 +102,7 @@ RS  .... .... x... ....
 - `HT  fracos 9 11`
 - `RS  fortes 9`
 
-## 5-02 · T1 — Dub techno
+## 1-02 · T1 — Dub techno
 
 **TECHNO** · 120 BPM · Fá menor · kit 001 Dub Techno Kit · Scale 16th · LAST 16 · **LAST por track:** RS 12 · chain A
 
@@ -213,7 +213,7 @@ RS  ..x. .x.. ..x. ....
 - `LT  fracos 11 13 15 16 · campos 16:½`
 - `RS  fortes 3 6 11`
 
-## 5-03 · T3 — Techno hipnótico
+## 1-03 · T3 — Techno hipnótico
 
 **TECHNO** · 128 BPM · Fá menor · kit 001 Dub Techno Kit · Scale 16th · LAST 16 · **LAST por track:** RS 10 · chain A
 
@@ -320,7 +320,7 @@ SD  .... .... o.o. oxXX
 - `BD  fortes 1 5 9 13`
 - `SD  fortes 14 15 16 · fracos 9 11 13 · ACCENT 15 16 · campos 15:½ 16:½`
 
-## 5-04 · S3 — Darksynth em half-time
+## 1-04 · S3 — Darksynth em half-time
 
 **SYNTHWAVE** · 128 BPM · Fá menor · kit 001 Dub Techno Kit · Scale 16th · LAST 16 · chain A
 
@@ -420,7 +420,7 @@ HT  .... ..o. o.o. ....
 - `LT  fortes 14 15 16 · fracos 13 · ACCENT 16`
 - `HT  fracos 7 9 11`
 
-## 5-05 · T5 — Pico com trance
+## 1-05 · T5 — Pico com trance
 
 **TECHNO** · 134 BPM · Fá menor · kit 012 HardTechnoKit · Scale 16th · LAST 16 · chain A
 
@@ -527,7 +527,7 @@ SD  .... .... oooo xxXX
 - `BD  fortes 1 5 9`
 - `SD  fortes 13 14 15 16 · fracos 9 10 11 12 · ACCENT 15 16 · campos 15:½ 16:½`
 
-## 5-06 · S5 — Outrun
+## 1-06 · S5 — Outrun
 
 **SYNTHWAVE** · 116 BPM · Fá menor · kit 057 707 Kit 1 · Scale 16th · LAST 16 · chain A
 
@@ -621,7 +621,7 @@ HT  .... .... x.x. ....
 - `LT  fortes 13 15`
 - `HT  fortes 9 11`
 
-## 5-16 · TESTE — TESTE 4 steps (só BD)
+## 1-16 · TESTE — TESTE 4 steps (só BD)
 
 120 BPM · Fá menor · kit 001 Dub Techno Kit · Scale 16th · LAST 16 · chain A
 
